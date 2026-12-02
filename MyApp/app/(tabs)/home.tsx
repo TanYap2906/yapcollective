@@ -1,3 +1,4 @@
+import { getUnitProgress } from '@/storage/learning';
 import { Ionicons } from '@expo/vector-icons';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
@@ -12,9 +13,8 @@ import {
 } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { UserProfileBadge } from '@/components/UserProfileBadge';
-import { courses } from '@/data/courses';
+import { units } from '@/data/units';
 import {
-  getCourseProgress,
   getCurrentUser,
   UserProfile,
 } from '@/storage/database';
@@ -24,7 +24,7 @@ const drawerWidth = 340;
 export default function HomeScreen() {
   const router = useRouter();
   const [user, setUser] = useState<UserProfile | null>(null);
-  const [courseProgresses, setCourseProgresses] = useState<Record<string, number>>({});
+  const [unitProgresses, setUnitProgresses] = useState<Record<string, number>>({});
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const drawerX = useRef(new Animated.Value(-drawerWidth)).current;
 
@@ -41,7 +41,7 @@ export default function HomeScreen() {
 
       if (savedUser) {
         setUser(savedUser);
-        await loadCourseProgresses(savedUser.uid);
+        await loadUnitProgresses(savedUser.uid);
       } else {
         router.replace('/login');
       }
@@ -63,19 +63,19 @@ export default function HomeScreen() {
     }).start();
   }, [drawerX, isDrawerOpen]);
 
-  const loadCourseProgresses = async (userId: string) => {
+  const loadUnitProgresses = async (userId: string) => {
     const entries = await Promise.all(
-      courses.map(async (course) => [course.id, await getCourseProgress(userId, course.id)] as const)
+      units.map(async (unit) => [unit.id, await getUnitProgress(userId, unit.id)] as const)
     );
 
-    setCourseProgresses(Object.fromEntries(entries));
+    setUnitProgresses(Object.fromEntries(entries));
   };
 
-  const openCourse = (courseId: string) => {
+  const openUnit = (unitId: string) => {
     setIsDrawerOpen(false);
     router.push({
-      pathname: '/course',
-      params: { courseId },
+      pathname: '/unit',
+      params: { unitId },
     });
   };
 
@@ -91,9 +91,9 @@ export default function HomeScreen() {
 
   const firstName = user.fullName.split(' ')[0] || user.fullName;
   const initials = getInitials(user.fullName);
-  const featuredCourse =
-    courses.find((course) => (courseProgresses[course.id] ?? 0) < 100) ?? courses[courses.length - 1];
-  const featuredProgress = courseProgresses[featuredCourse.id] ?? 0;
+  const featuredUnit =
+    units.find((unit) => unit.totalLessons > 0 && (unitProgresses[unit.id] ?? 0) < 100) ?? units.filter((unit) => unit.totalLessons > 0).slice(-1)[0];
+  const featuredProgress = unitProgresses[featuredUnit.id] ?? 0;
 
   return (
     <SafeAreaView style={styles.container}>
@@ -115,15 +115,15 @@ export default function HomeScreen() {
           <Text style={styles.username}>{firstName}</Text>
         </View>
 
-        <View style={styles.coursesCard}>
-          <Text style={styles.sectionTitle}>Courses & Practice</Text>
+        <View style={styles.unitsCard}>
+          <Text style={styles.sectionTitle}>Units & Practice</Text>
 
           <View style={styles.lessonCard}>
             <View style={styles.lessonHeader}>
               <View style={styles.lessonNumber}>
-                <Text style={styles.lessonNumberText}>{featuredCourse.number}</Text>
+                <Text style={styles.lessonNumberText}>{featuredUnit.number}</Text>
               </View>
-              <Text style={styles.lessonTitle}>{featuredCourse.title}</Text>
+              <Text style={styles.lessonTitle}>{featuredUnit.title}</Text>
             </View>
 
             <ProgressBar progress={featuredProgress} trackStyle={styles.progressTrack} />
@@ -133,9 +133,9 @@ export default function HomeScreen() {
           <TouchableOpacity
             style={styles.pillButton}
             activeOpacity={0.85}
-            onPress={() => openCourse(featuredCourse.id)}
+            onPress={() => openUnit(featuredUnit.id)}
           >
-            <Text style={styles.pillButtonText}>Enter Course</Text>
+            <Text style={styles.pillButtonText}>Enter Unit</Text>
             <Ionicons name="arrow-forward" size={18} color="#64385c" />
           </TouchableOpacity>
         </View>
@@ -190,10 +190,10 @@ export default function HomeScreen() {
         <View style={styles.drawerNav}>
           <DrawerNavItem
             icon="library-outline"
-            label="Course Dashboard"
+            label="Units & Lessons"
             onPress={() => {
               setIsDrawerOpen(false);
-              router.push('/course-dashboard');
+              router.push('/unit-dashboard');
             }}
           />
           <DrawerNavItem
@@ -328,7 +328,7 @@ const styles = StyleSheet.create({
     fontSize: 33,
     lineHeight: 42,
   },
-  coursesCard: {
+  unitsCard: {
     backgroundColor: '#cb8ba6',
     borderRadius: 27,
     marginBottom: 10,

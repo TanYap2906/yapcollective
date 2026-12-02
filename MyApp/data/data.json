@@ -1,100 +1,3572 @@
 {
-    "Substantives": {
-        "name": "Substatives",
-        "total units" : 3,
-        "unit code": 1,
-        "progress" : 1,
-        "units": [
-            {
-                "unit number": 1.1,
-                "unit name" : "Introduction to Substantives",
-                "number of pages" : 4,
-                "pages progress" : 1,
-                "pages": [
-                    {
-                        "page number" : 1,
-                        "type": "content",
-                        "header1" : "What is a substantive?",
-                        "content1" : "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras a tristique nunc. Integer vulputate nisl non tristique semper. Donec vel justo in dolor ultrices finibus. Aliquam nec pulvinar metus. Phasellus bibendum libero sit amet ultrices molestie.",
-                        "example1" : "Mauris congue congue enim non posuere. Donec laoreet tempor suscipit."
-
-                    },
-                    {
-                        "page number" : 2,
-                        "type" : "mcq",
-                        "number of options" : 4,
-                        "question" : "Which of the following is true about substantives?",
-                        "options":[
-                            {
-                                "option number": 1,
-                                "option text": "Nulla vehicula convallis magna et hendrerit.",
-                                "correct or not" : false
-                            },
-                            {
-                                "option number": 2,
-                                "option text": "Nulla vehicula convallis magna et hendrerit.",
-                                "correct or not" : false
-                            },
-                            {
-                                "option number": 3,
-                                "option text": "Nulla vehicula convallis magna et hendrerit.",
-                                "correct or not" : true
-                            },
-                            {
-                                "option number": 4,
-                                "option text": "Nulla vehicula convallis magna et hendrerit.",
-                                "correct or not" : false
-                            }
-                        ]
-                    },
-                    {
-                        "page number" : 3,
-                        "type": "content",
-                        "header1" : "How do you structure a substantive?",
-                        "content1" : "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras a tristique nunc. Integer vulputate nisl non tristique semper. Donec vel justo in dolor ultrices finibus. Aliquam nec pulvinar metus. Phasellus bibendum libero sit amet ultrices molestie.",
-                        "example1" : "Mauris congue congue enim non posuere. Donec laoreet tempor suscipit."
-
-                    },
-                    {
-                        "page number" : 4,
-                        "type" : "ordering",
-                        "number of options" : 5,
-                        "question" : "Order the substantive!",
-                        "options":[
-                            {
-                                "option number": 1,
-                                "option text": "Nulla vehicula convallis magna et hendrerit.",
-                                "correct order": 3
-                            },
-                            {
-                                "option number": 2,
-                                "option text": "Nulla vehicula convallis magna et hendrerit.",
-                                "correct order": 2
-                            },
-                            {
-                                "option number": 3,
-                                "option text": "Nulla vehicula convallis magna et hendrerit.",
-                                "correct order": 5
-                                
-                            },
-                            {
-                                "option number": 4,
-                                "option text": "Nulla vehicula convallis magna et hendrerit.",
-                                "correct order": 1
-                            },
-                            {
-                                "option number": 5,
-                                "option text": "Nulla vehicula convallis magna et hendrerit.",
-                                "correct order": 4
-                            }
-                        ]
-                    }
-                ]
-                
-            }
-
+  "introduction-to-debate": {
+    "id": "introduction-to-debate",
+    "name": "Introduction to Debate",
+    "unit code": 0,
+    "description": "This unit teaches you the format and structure of debating relevant in the primary school debating circuit.",
+    "total lessons": 2,
+    "progress": 0,
+    "lessons": [
+      {
+        "id": "introduction-to-debate-0-1",
+        "lesson number": "0.1",
+        "lesson name": "Format",
+        "number of pages": 14,
+        "pages progress": 0,
+        "pages": [
+          {
+            "type": "content",
+            "section": "Start with a question",
+            "header1": "Start with a question",
+            "content1": "Your class is discussing whether school uniforms should be banned. One student supports a ban; another disagrees. What would make this a debate rather than just an argument?",
+            "extension": false,
+            "id": "introduction-to-debate-0-1-p001",
+            "page number": 1,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "Explanation",
+            "content1": "Debating is a formal, structured discussion or argument regarding a specific topic, where opposing viewpoints are presented. In this unit, we will use a three-speaker school debate format with reply speeches. Every debate has a motion, and two sides - Proposition and Opposition.\n\nA motion is a topic that the debate is based on. For example, a motion could be “This House would ban school uniforms”. The debate would then be about whether or not we should ban school uniforms, and the harms and benefits of school uniforms. Most motions you see would start with the words “This House”. This simply refers to the group considering the topic.\n\nProposition supports the motion, and opposition opposes the motion. Each side has three speakers, and each of these speakers have different roles. The debate is concluded with a reply speech from each side.\n\nThe flow of the debate goes like this:",
+            "extension": false,
+            "id": "introduction-to-debate-0-1-p002",
+            "page number": 2,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "Explanation",
+            "content1": "1st Prop → 1st Opp → 2nd Prop → 2nd Opp → 3rd Prop → 3rd Opp → Opp Reply → Prop Reply.\n\nProp opens and closes the debate. Reply speeches are only given by the First or Second speaker from each side.\n\nSpeech timings depend on the competition. For example, Wits & Words 2023 used 3-minute main speeches in preliminary rounds, 4-minute main speeches in break rounds, and 2-minute replies. Check your competition’s current rules.\n\nThe purpose and role of each speaker will be covered in the next lesson (0.2: Speaker Roles). POIs (Points of Information) are short questions or challenges during an opponent’s speech that the speaker can accept or turn down. We will cover how and when to use these separately.",
+            "extension": false,
+            "id": "introduction-to-debate-0-1-p003",
+            "page number": 3,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Worked example",
+            "header1": "Worked example",
+            "content1": "Motion: “This House would ban homework.”\n\nProposition might argue that students need more time to rest. Opposition might argue that homework helps students practise what they have learnt. Both are discussing the same motion, but supporting different sides.",
+            "extension": false,
+            "id": "introduction-to-debate-0-1-p004",
+            "page number": 4,
+            "xp": 0
+          },
+          {
+            "type": "matching",
+            "question": "For “This House would ban school uniforms”, match each statement to its side.",
+            "options": [
+              {
+                "option text": "Uniforms help students feel part of the school.",
+                "correct match": "Opposition",
+                "option number": 1
+              },
+              {
+                "option text": "Students should be able to choose what they wear.",
+                "correct match": "Proposition",
+                "option number": 2
+              }
+            ],
+            "targets": [
+              "Opposition",
+              "Proposition"
+            ],
+            "explanation": "Proposition supports banning uniforms. Opposition supports retaining them.",
+            "section": "Guided practice",
+            "id": "introduction-to-debate-0-1-p005",
+            "page number": 5,
+            "number of options": 2,
+            "xp": 5
+          },
+          {
+            "type": "writing",
+            "question": "Complete: “Proposition supports ______, while Opposition ______.”",
+            "model answer": "Proposition supports the motion, while Opposition opposes it.",
+            "rubric": [
+              "Identify the motion as the position being debated.",
+              "Assign the two sides correctly."
+            ],
+            "explanation": "There is more than one reasonable answer. Compare your reasoning with the example and use the checklist to revise your response.",
+            "section": "Guided practice",
+            "id": "introduction-to-debate-0-1-p006",
+            "page number": 6,
+            "xp": 0
+          },
+          {
+            "type": "mcq",
+            "question": "Which description best explains what makes a discussion a debate?",
+            "options": [
+              {
+                "option text": "A group votes on a topic after each person states a preference.",
+                "correct or not": false,
+                "option number": 1
+              },
+              {
+                "option text": "People give different opinions until they reach a shared view.",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "Opposing sides present reasons about a motion and respond to one another.",
+                "correct or not": true,
+                "option number": 3
+              },
+              {
+                "option text": "Speakers explain a topic to an audience without defending different sides.",
+                "correct or not": false,
+                "option number": 4
+              }
+            ],
+            "explanation": "A debate involves opposing cases and reasons, not just different opinions, a presentation or a vote.",
+            "section": "Independent practice",
+            "id": "introduction-to-debate-0-1-p007",
+            "page number": 7,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "mcq",
+            "question": "Which best describes a motion?",
+            "options": [
+              {
+                "option text": "The first argument that Proposition chooses to present.",
+                "correct or not": false,
+                "option number": 1
+              },
+              {
+                "option text": "The topic or position the two sides are asked to debate.",
+                "correct or not": true,
+                "option number": 2
+              },
+              {
+                "option text": "The plan that both teams must agree to implement.",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "The main disagreement identified at the end of the round.",
+                "correct or not": false,
+                "option number": 4
+              }
+            ],
+            "explanation": "The motion sets the question for the entire debate. An argument, policy or clash is only part of the debate.",
+            "section": "Independent practice",
+            "id": "introduction-to-debate-0-1-p008",
+            "page number": 8,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "Select all statements that give a debate motion rather than only a topic.",
+            "options": [
+              {
+                "option text": "This House believes that school uniforms do more harm than good.",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "The advantages and disadvantages of homework.",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "This House would ban zoos.",
+                "correct or not": true,
+                "option number": 3
+              },
+              {
+                "option text": "How school rules have changed.",
+                "correct or not": false,
+                "option number": 4
+              },
+              {
+                "option text": "This House prefers individual sports to team sports.",
+                "correct or not": true,
+                "option number": 5
+              }
+            ],
+            "explanation": "These three statements give a position that one side can defend and the other oppose. The other options describe subjects without setting a position.",
+            "section": "Independent practice",
+            "id": "introduction-to-debate-0-1-p009",
+            "page number": 9,
+            "number of options": 5,
+            "xp": 5
+          },
+          {
+            "type": "mcq",
+            "question": "Opposition supports the motion, but uses different arguments from Proposition.",
+            "options": [
+              {
+                "option text": "True",
+                "correct or not": false,
+                "option number": 1
+              },
+              {
+                "option text": "False",
+                "correct or not": true,
+                "option number": 2
+              }
+            ],
+            "explanation": "Opposition opposes the motion. Having different arguments alone does not make a team Opposition.",
+            "section": "Independent practice",
+            "id": "introduction-to-debate-0-1-p010",
+            "page number": 10,
+            "number of options": 2,
+            "xp": 5
+          },
+          {
+            "type": "mcq",
+            "question": "Proposition Reply is delivered before Opposition Reply.",
+            "options": [
+              {
+                "option text": "False",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "True",
+                "correct or not": false,
+                "option number": 2
+              }
+            ],
+            "explanation": "Opposition Reply comes first, so Proposition closes the debate.",
+            "section": "Independent practice",
+            "id": "introduction-to-debate-0-1-p011",
+            "page number": 11,
+            "number of options": 2,
+            "xp": 5
+          },
+          {
+            "type": "ordering",
+            "question": "Put the speeches in order for the format taught in this lesson.",
+            "options": [
+              {
+                "option text": "First Proposition",
+                "correct order": 1,
+                "option number": 1
+              },
+              {
+                "option text": "Third Opposition",
+                "correct order": 6,
+                "option number": 2
+              },
+              {
+                "option text": "Third Proposition",
+                "correct order": 5,
+                "option number": 3
+              },
+              {
+                "option text": "Second Opposition",
+                "correct order": 4,
+                "option number": 4
+              },
+              {
+                "option text": "Second Proposition",
+                "correct order": 3,
+                "option number": 5
+              },
+              {
+                "option text": "First Opposition",
+                "correct order": 2,
+                "option number": 6
+              },
+              {
+                "option text": "Opposition Reply",
+                "correct order": 7,
+                "option number": 7
+              },
+              {
+                "option text": "Proposition Reply",
+                "correct order": 8,
+                "option number": 8
+              }
+            ],
+            "explanation": "The main speeches alternate, beginning with Proposition. The two replies reverse that final order.",
+            "section": "Independent practice",
+            "id": "introduction-to-debate-0-1-p012",
+            "page number": 12,
+            "number of options": 8,
+            "xp": 5
+          },
+          {
+            "type": "content",
+            "section": "Feedback on guided practice",
+            "header1": "Feedback on guided practice",
+            "content1": "A supports Proposition; B supports Opposition. Proposition supports the motion, while Opposition opposes it. The side depends on the motion, not whether the sentence sounds positive or negative.",
+            "extension": false,
+            "id": "introduction-to-debate-0-1-p013",
+            "page number": 13,
+            "xp": 0
+          },
+          {
+            "type": "reflection",
+            "section": "Before the next lesson",
+            "question": "Choose one side of the homework motion and write: “Our team believes ______ because ______.”",
+            "model answer": "Return to the relevant explanation or worked example, then revise your own answer. Different arguments can be reasonable if the links are explained.",
+            "rubric": [
+              "Answer each part of the task.",
+              "Use the skill from this lesson.",
+              "Explain rather than only state a claim."
+            ],
+            "explanation": "This is a reflection task. Save your response and use it when continuing to the next lesson.",
+            "id": "introduction-to-debate-0-1-p014",
+            "page number": 14,
+            "xp": 0
+          }
         ]
-        
-    }
-
+      },
+      {
+        "id": "introduction-to-debate-0-2",
+        "lesson number": "0.2",
+        "lesson name": "Speaker Roles",
+        "number of pages": 19,
+        "pages progress": 0,
+        "pages": [
+          {
+            "type": "content",
+            "section": "Start with a question",
+            "header1": "Start with a question",
+            "content1": "If every speaker on a team gave the same speech, what would the team be missing?",
+            "extension": false,
+            "id": "introduction-to-debate-0-2-p001",
+            "page number": 1,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "Explanation",
+            "content1": "Different speakers have different jobs to do, based on their position. Speakers take turns giving arguments and responding to the previous speaker’s arguments.\n\nA case is your team’s set of arguments. A substantive is a main argument, a rebuttal is a response to an opposing argument, and a policy is a plan for what your side would do. The outlines below are guides; the number of arguments depends on your team’s plan and speech timings.",
+            "extension": false,
+            "id": "introduction-to-debate-0-2-p002",
+            "page number": 2,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "1st Prop:",
+            "content1": "The role of any first speaker is always to open their team’s case. The special thing about 1st proposition is that there are no previous speakers, thus there are no responses or rebuttals to give. A 1st prop speech often goes like this:\n\n1. Intro - introduce your stance (the side you support)\n\n2. Definitions - define terms in the motion\n\n3. Problem Setup - explain the problem in the status quo (the current situation)\n\n4. Policy (if needed)\n\n5. Case Divide - summarise the substantives you and your teammates are giving\n\n6. 1st Substantive - we will cover how to build these arguments in Unit 2\n\n7. 2nd Substantive\n\n8. Conclusion",
+            "extension": false,
+            "id": "introduction-to-debate-0-2-p003",
+            "page number": 3,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "1st Opp:",
+            "content1": "A 1st Opp speech usually also goes similarly to a 1st Prop speech, with some minor changes. Since 1st Opp goes after 1st Prop, they would usually have to give responses to a 1st prop speech. However, they also still have to set up their case in a similar fashion. A 1st opp speech often goes like this:\n\n1. Intro - introduce your stance (the side you support)\n\n2. Response - Rebut the opponent substantive\n\n3. Problem Setup - explain the problem in the status quo (the current situation)\n\n4. Counter Policy (if needed)\n\n5. Case Divide - summarise the substantives you and your teammates are giving\n\n6. 1st Substantive - we will cover how to build these arguments in Unit 2\n\n7. 2nd Substantive\n\n8. Conclusion",
+            "extension": false,
+            "id": "introduction-to-debate-0-2-p004",
+            "page number": 4,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "1st Opp:",
+            "content1": "Note: You might have observed that a 1st opp speech does not contain definitions. This is usually because it is up to the proposition team to define terms of the debate. However, if you observe that proposition has unfair definitions (i.e. they narrow the debate in an unfair way), feel free to challenge their definitions after your responses. Do note that you have to give justification as to why your definition fits the motion more fairly.",
+            "extension": false,
+            "id": "introduction-to-debate-0-2-p005",
+            "page number": 5,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "2nd Prop:",
+            "content1": "Generally, 2nd Prop’s role is to respond to 1st Opp, and introduce 1 new substantive. It is important to note that 2nd Prop should strive to respond to 1st Opp’s important claims, rather than leaving all of them for 3rd Prop. A 2nd prop speech often goes like this:\n\n1. Intro - introduce your stance (the side you support)\n\n2. Response - Rebut the opponent substantive\n\n3. 1st Substantive - we will cover how to build these arguments in Unit 2\n\n4. Conclusion",
+            "extension": false,
+            "id": "introduction-to-debate-0-2-p006",
+            "page number": 6,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "2nd Opp:",
+            "content1": "2nd opp’s speech is generally structured in the same way as 2nd prop.\n\n1. Intro - introduce your stance (the side you support)\n\n2. Response - Rebut the opponent substantive\n\n3. 1st Substantive - we will cover how to build these arguments in Unit 2\n\n4. Conclusion",
+            "extension": false,
+            "id": "introduction-to-debate-0-2-p007",
+            "page number": 7,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "3rd prop/opp:",
+            "content1": "Third speakers have a special role, which is to provide rebuttals and provide a clear summary of the entire round rather than introducing new main arguments in the beginner structure taught here.\n\n1. Intro - introduce your stance (the side you support)\n\n2. Rebuttals\n\n3. Conclusion",
+            "extension": false,
+            "id": "introduction-to-debate-0-2-p008",
+            "page number": 8,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "Reply",
+            "content1": "Reply speakers have to give a summary to the debate, but cannot introduce any new material. Your role is more or less to identify the clashes (main disagreements) in the debate and to remind the judge of your material and responses. Structure of a reply speech is up to the individual speaker, and only 1st and 2nd Speakers can be the reply.",
+            "extension": false,
+            "id": "introduction-to-debate-0-2-p009",
+            "page number": 9,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Worked example",
+            "header1": "Worked example",
+            "content1": "On “This House would ban homework”, 1st Prop could explain the ban and give an argument about rest. 2nd Prop could respond to Opposition and add an argument about time for hobbies. 3rd Prop could defend these arguments and respond to the main opposing claims.",
+            "extension": false,
+            "id": "introduction-to-debate-0-2-p010",
+            "page number": 10,
+            "xp": 0
+          },
+          {
+            "type": "matching",
+            "question": "Match each task to the appropriate speaker.",
+            "options": [
+              {
+                "option text": "Summarise why Proposition should win without a new argument.",
+                "correct match": "Proposition Reply",
+                "option number": 1
+              },
+              {
+                "option text": "Respond to First Opposition and introduce another substantive.",
+                "correct match": "Second Proposition",
+                "option number": 2
+              },
+              {
+                "option text": "Explain the meaning of the motion at the start.",
+                "correct match": "First Proposition",
+                "option number": 3
+              }
+            ],
+            "targets": [
+              "First Proposition",
+              "Second Proposition",
+              "Proposition Reply"
+            ],
+            "explanation": "First speakers set up; second speakers respond and develop; reply speakers summarise.",
+            "section": "Guided practice",
+            "id": "introduction-to-debate-0-2-p011",
+            "page number": 11,
+            "number of options": 3,
+            "xp": 5
+          },
+          {
+            "type": "mcq",
+            "question": "What should a problem setup explain?",
+            "options": [
+              {
+                "option text": "The exact wording the reply speaker will use to conclude.",
+                "correct or not": false,
+                "option number": 1
+              },
+              {
+                "option text": "Every argument that both sides might use during the debate.",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "The current situation and the relevant problem in it.",
+                "correct or not": true,
+                "option number": 3
+              },
+              {
+                "option text": "The personal reason a speaker chose to join the team.",
+                "correct or not": false,
+                "option number": 4
+              }
+            ],
+            "explanation": "A problem setup gives the judge the relevant starting situation. It is not the whole case or the speaker's personal story.",
+            "section": "Independent practice",
+            "id": "introduction-to-debate-0-2-p012",
+            "page number": 12,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "In the beginner structure taught here, which speakers introduce the main new substantives?",
+            "options": [
+              {
+                "option text": "Second Proposition",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "Opposition Reply",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "First Proposition",
+                "correct or not": true,
+                "option number": 3
+              },
+              {
+                "option text": "Third Proposition",
+                "correct or not": false,
+                "option number": 4
+              },
+              {
+                "option text": "First Opposition",
+                "correct or not": true,
+                "option number": 5
+              },
+              {
+                "option text": "Second Opposition",
+                "correct or not": true,
+                "option number": 6
+              }
+            ],
+            "explanation": "First and second speakers develop the main new arguments. Third speakers focus on responses and defence; replies summarise without new arguments.",
+            "section": "Independent practice",
+            "id": "introduction-to-debate-0-2-p013",
+            "page number": 13,
+            "number of options": 6,
+            "xp": 5
+          },
+          {
+            "type": "mcq",
+            "question": "First Opposition may challenge Proposition's definition if it unfairly narrows the debate and Opposition explains why.",
+            "options": [
+              {
+                "option text": "True",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "False",
+                "correct or not": false,
+                "option number": 2
+              }
+            ],
+            "explanation": "A justified challenge addresses unfair scope. A definition should not be challenged simply because it makes your side difficult.",
+            "section": "Independent practice",
+            "id": "introduction-to-debate-0-2-p014",
+            "page number": 14,
+            "number of options": 2,
+            "xp": 5
+          },
+          {
+            "type": "ordering",
+            "question": "Arrange the First Proposition outline used in this lesson.",
+            "options": [
+              {
+                "option text": "Second substantive",
+                "correct order": 7,
+                "option number": 1
+              },
+              {
+                "option text": "Introduction and stance",
+                "correct order": 1,
+                "option number": 2
+              },
+              {
+                "option text": "Policy, if needed",
+                "correct order": 4,
+                "option number": 3
+              },
+              {
+                "option text": "Conclusion",
+                "correct order": 8,
+                "option number": 4
+              },
+              {
+                "option text": "Definitions",
+                "correct order": 2,
+                "option number": 5
+              },
+              {
+                "option text": "Case divide",
+                "correct order": 5,
+                "option number": 6
+              },
+              {
+                "option text": "First substantive",
+                "correct order": 6,
+                "option number": 7
+              },
+              {
+                "option text": "Problem setup",
+                "correct order": 3,
+                "option number": 8
+              }
+            ],
+            "explanation": "The audience needs the terms, starting situation and proposal before it can assess the arguments.",
+            "section": "Independent practice",
+            "id": "introduction-to-debate-0-2-p015",
+            "page number": 15,
+            "number of options": 8,
+            "xp": 5
+          },
+          {
+            "type": "mcq",
+            "question": "Proposition defines “ban zoos” as “close only zoos that cannot provide adequate animal care”. What should First Opposition consider first?",
+            "options": [
+              {
+                "option text": "Whether this definition leaves a fair debate about the motion.",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "Whether challenging it would give Opposition more speaking time.",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "Whether the definition uses exactly the same words as a dictionary.",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "Whether Proposition has already given two substantives.",
+                "correct or not": false,
+                "option number": 4
+              }
+            ],
+            "explanation": "Definitions should fit the motion fairly. The challenge needs a reason about scope, not a tactical preference.",
+            "section": "Independent practice",
+            "id": "introduction-to-debate-0-2-p016",
+            "page number": 16,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "writing",
+            "question": "You are Second Proposition. First Opposition has challenged your teammate's argument. What should you do before moving to your own new substantive?",
+            "model answer": "I should respond to the important challenge and defend our first speaker's reasoning. I can then introduce my new substantive, so our team develops its case without leaving the earlier argument unanswered.",
+            "rubric": [
+              "Identify the important opposing claim.",
+              "Explain how you would defend your team's argument.",
+              "Recognise that your new substantive is still part of your role."
+            ],
+            "explanation": "There is more than one reasonable answer. Compare your reasoning with the example and use the checklist to revise your response.",
+            "section": "Independent practice",
+            "id": "introduction-to-debate-0-2-p017",
+            "page number": 17,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Feedback on guided practice",
+            "header1": "Feedback on guided practice",
+            "content1": "A—1st Prop; B—2nd Prop; C—Prop Reply. Repeating the same speech would leave the team without properly developing its case or responding to the other side.",
+            "extension": false,
+            "id": "introduction-to-debate-0-2-p018",
+            "page number": 18,
+            "xp": 0
+          },
+          {
+            "type": "reflection",
+            "section": "Before the next lesson",
+            "question": "Return to your stance on homework. Add a definition explaining what your proposed ban would cover.",
+            "model answer": "Return to the relevant explanation or worked example, then revise your own answer. Different arguments can be reasonable if the links are explained.",
+            "rubric": [
+              "Answer each part of the task.",
+              "Use the skill from this lesson.",
+              "Explain rather than only state a claim."
+            ],
+            "explanation": "This is a reflection task. Save your response and use it when continuing to the next lesson.",
+            "id": "introduction-to-debate-0-2-p019",
+            "page number": 19,
+            "xp": 0
+          }
+        ]
+      }
+    ]
+  },
+  "motions": {
+    "id": "motions",
+    "name": "Motions",
+    "unit code": 1,
+    "description": "This unit teaches you motion types and how to approach a debate motion.",
+    "total lessons": 2,
+    "progress": 0,
+    "lessons": [
+      {
+        "id": "motions-1-1",
+        "lesson number": "1.1",
+        "lesson name": "Motion Types",
+        "number of pages": 20,
+        "pages progress": 0,
+        "pages": [
+          {
+            "type": "content",
+            "section": "Start with a question",
+            "header1": "Start with a question",
+            "content1": "“This House would ban school uniforms” and “This House believes that school uniforms do more harm than good” are about the same topic. Are they asking you to prove the same thing?",
+            "extension": false,
+            "id": "motions-1-1-p001",
+            "page number": 1,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "Explanation",
+            "content1": "Motions are often daunting, and sometimes they don't make complete sense, especially when you’re new to debating. Thus, it is important to understand the different motion types and what they mean.\n\nNote: Most, if not all motions, start with the words “This House”. This refers to the person or group considering the decision or judging the topic.\n\nWe can generalise motions into 5 main types:",
+            "extension": false,
+            "id": "motions-1-1-p002",
+            "page number": 2,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "Policy Motions",
+            "content1": "these motions mainly start with THW, i.e. This House would ban sugary drinks. These are the debates in which you have to give a policy (a plan for making the change) in 1st Proposition (and possibly a counterpolicy in 1st Opposition). Proposition has to defend why this policy does necessary good. Opposition has to show why it should not happen, usually by defending the status quo (the world right now), or a clearly explained alternative where the debate permits it. The counterfactual is the alternative world you are comparing with.",
+            "extension": false,
+            "id": "motions-1-1-p003",
+            "page number": 3,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "Value Judgement",
+            "content1": "these motions mainly start with THBT, i.e. This House Believes That school uniforms do more harm than good. This is slightly different from policy debates as you have to judge whether a certain statement is useful or morally right without necessarily having to put a policy into action.",
+            "extension": false,
+            "id": "motions-1-1-p004",
+            "page number": 4,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "Actor Motions",
+            "content1": "these motions are quite specific, structured like TH, as xxx, W, i.e. This House, as a college student, would drop out of school to work full time. These debates require you not only to analyse how an action benefits people or whether it is morally right, but also what the person you are acting as wants and can realistically do. Keep in mind that what benefits this person might be different from what benefits society as a whole.",
+            "extension": false,
+            "id": "motions-1-1-p005",
+            "page number": 5,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "Regrets Motions",
+            "content1": "these motions start with THR, i.e. This House Regrets the rise of tuition centres. In regrets motions about something that has already happened, you have to analyse why this event or trend has done more harm, as opposed to a counterfactual (alternate reality) where the event did not occur. Regrets motions can be quite challenging, even for more advanced debaters, as comparing what happened with an alternative past can be harder than comparing possible future changes.",
+            "extension": false,
+            "id": "motions-1-1-p006",
+            "page number": 6,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "Preference Motions",
+            "content1": "these motions start with THP, i.e. This House prefers “gentle parenting” to helicopter parenting. Instead of arguing for the status quo or an imagined policy, you compare 2 scenarios, and have to prove why yours does more good than your opponents’.\n\nIn the parenting example, gentle parenting means guiding children with empathy and clear boundaries; helicopter parenting means closely supervising or controlling their decisions.",
+            "extension": false,
+            "id": "motions-1-1-p007",
+            "page number": 7,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Worked example",
+            "header1": "Worked example",
+            "content1": "For “This House would ban school uniforms”, Proposition needs to explain the ban and why it should happen.\n\nFor “This House believes that school uniforms do more harm than good”, Proposition needs to compare the harms and benefits of uniforms. It does not need to design a ban.",
+            "extension": false,
+            "id": "motions-1-1-p008",
+            "page number": 8,
+            "xp": 0
+          },
+          {
+            "type": "matching",
+            "question": "Identify the main motion type.",
+            "options": [
+              {
+                "option text": "This House would make public transport free.",
+                "correct match": "Policy",
+                "option number": 1
+              },
+              {
+                "option text": "This House, as a student, would report a friend for cheating.",
+                "correct match": "Actor",
+                "option number": 2
+              },
+              {
+                "option text": "This House regrets the rise of tuition centres.",
+                "correct match": "Regrets",
+                "option number": 3
+              }
+            ],
+            "targets": [
+              "Policy",
+              "Actor",
+              "Regrets"
+            ],
+            "explanation": "Identify the question being asked, including whose interests matter.",
+            "section": "Guided practice",
+            "id": "motions-1-1-p009",
+            "page number": 9,
+            "number of options": 3,
+            "xp": 5
+          },
+          {
+            "type": "writing",
+            "question": "Choose one of those three motions. Complete: “Proposition needs to prove ______.”",
+            "model answer": "For the actor motion, Proposition needs to show why reporting is the better decision for the student, considering their interests, risks and realistic choices.",
+            "rubric": [
+              "Name the chosen motion.",
+              "Explain what its wording asks Proposition to defend."
+            ],
+            "explanation": "There is more than one reasonable answer. Compare your reasoning with the example and use the checklist to revise your response.",
+            "section": "Guided practice",
+            "id": "motions-1-1-p010",
+            "page number": 10,
+            "xp": 0
+          },
+          {
+            "type": "matching",
+            "question": "Match each motion to its main motion type.",
+            "options": [
+              {
+                "option text": "This House would ban sugary drinks.",
+                "correct match": "Policy",
+                "option number": 1
+              },
+              {
+                "option text": "This House, as a college student, would leave college to work full time.",
+                "correct match": "Actor",
+                "option number": 2
+              },
+              {
+                "option text": "This House regrets the rise of tuition centres.",
+                "correct match": "Regrets",
+                "option number": 3
+              },
+              {
+                "option text": "This House believes school uniforms do more harm than good.",
+                "correct match": "Value judgement",
+                "option number": 4
+              },
+              {
+                "option text": "This House prefers gentle parenting to helicopter parenting.",
+                "correct match": "Preference",
+                "option number": 5
+              }
+            ],
+            "targets": [
+              "Policy",
+              "Value judgement",
+              "Actor",
+              "Preference",
+              "Regrets"
+            ],
+            "explanation": "Look at what the motion asks you to do: implement, judge, choose as a person, reconsider a past trend or compare alternatives.",
+            "section": "Independent practice",
+            "id": "motions-1-1-p011",
+            "page number": 11,
+            "number of options": 5,
+            "xp": 5
+          },
+          {
+            "type": "mcq",
+            "question": "A value judgement motion always requires Proposition to design a policy.",
+            "options": [
+              {
+                "option text": "True",
+                "correct or not": false,
+                "option number": 1
+              },
+              {
+                "option text": "False",
+                "correct or not": true,
+                "option number": 2
+              }
+            ],
+            "explanation": "A value judgement asks whether a statement is right or worthwhile. It does not necessarily ask for a policy.",
+            "section": "Independent practice",
+            "id": "motions-1-1-p012",
+            "page number": 12,
+            "number of options": 2,
+            "xp": 5
+          },
+          {
+            "type": "mcq",
+            "question": "In a regrets debate, what is the counterfactual?",
+            "options": [
+              {
+                "option text": "A realistic alternative situation where the regretted event did not occur.",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "The same situation with every disadvantage removed.",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "The rule that decides which speaker can respond next.",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "The strongest argument Opposition has already delivered.",
+                "correct or not": false,
+                "option number": 4
+              }
+            ],
+            "explanation": "The alternative must be explained realistically. It is not a perfect world created by deleting every problem.",
+            "section": "Independent practice",
+            "id": "motions-1-1-p013",
+            "page number": 13,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "mcq",
+            "question": "What does THP stand for?",
+            "options": [
+              {
+                "option text": "This House proposes",
+                "correct or not": false,
+                "option number": 1
+              },
+              {
+                "option text": "This House prefers",
+                "correct or not": true,
+                "option number": 2
+              },
+              {
+                "option text": "This House permits",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "This House predicts",
+                "correct or not": false,
+                "option number": 4
+              }
+            ],
+            "explanation": "THP asks the teams to compare alternatives through a preference.",
+            "section": "Independent practice",
+            "id": "motions-1-1-p014",
+            "page number": 14,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "mcq",
+            "question": "What does “This House” usually refer to in a motion?",
+            "options": [
+              {
+                "option text": "The group or actor considering the question in the debate.",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "Only the three speakers defending Proposition.",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "The audience after it has voted for a winning team.",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "The school organising the tournament in every round.",
+                "correct or not": false,
+                "option number": 4
+              }
+            ],
+            "explanation": "“This House” frames who is considering the question. An actor motion can identify a particular person or group.",
+            "section": "Independent practice",
+            "id": "motions-1-1-p015",
+            "page number": 15,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "mcq",
+            "question": "“This House, as a student offered a scholarship overseas, would accept it.” Which approach best fits the motion?",
+            "options": [
+              {
+                "option text": "Design a law requiring all students to study overseas.",
+                "correct or not": false,
+                "option number": 1
+              },
+              {
+                "option text": "Consider the student's goals, constraints and likely opportunities.",
+                "correct or not": true,
+                "option number": 2
+              },
+              {
+                "option text": "Compare only how the decision affects the student's country.",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "Explain whether overseas education is good for everyone.",
+                "correct or not": false,
+                "option number": 4
+              }
+            ],
+            "explanation": "The actor's own interests and capacity matter. The question is not a universal rule for society.",
+            "section": "Independent practice",
+            "id": "motions-1-1-p016",
+            "page number": 16,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "mcq",
+            "question": "“This House regrets the rise of tuition centres.” What comparison does this require?",
+            "options": [
+              {
+                "option text": "The best present tuition centre against the worst school.",
+                "correct or not": false,
+                "option number": 1
+              },
+              {
+                "option text": "A ban introduced tomorrow against a ban introduced next year.",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "Two tuition centres competing for the same group of students.",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "The present tuition industry against an explained world where its rise did not occur.",
+                "correct or not": true,
+                "option number": 4
+              }
+            ],
+            "explanation": "This wording asks about an alternative past, not merely whether to ban centres now.",
+            "section": "Independent practice",
+            "id": "motions-1-1-p017",
+            "page number": 17,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "mcq",
+            "question": "“This House prefers a world where schools emphasise cooperation over competition.” What should Proposition primarily defend?",
+            "options": [
+              {
+                "option text": "A specific school timetable that removes every competitive activity.",
+                "correct or not": false,
+                "option number": 1
+              },
+              {
+                "option text": "Why cooperation has at least one benefit regardless of its costs.",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "Why students currently cooperate more than they compete.",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "Why the described world is better than the relevant alternative world.",
+                "correct or not": true,
+                "option number": 4
+              }
+            ],
+            "explanation": "A preference needs a comparison between worlds, not just one benefit or an assertion about current behaviour.",
+            "section": "Independent practice",
+            "id": "motions-1-1-p018",
+            "page number": 18,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "content",
+            "section": "Feedback on guided practice",
+            "header1": "Feedback on guided practice",
+            "content1": "A—policy; B—regrets; C—actor. For C, consider the student’s interests and circumstances, rather than only whether reporting cheating benefits the whole school.",
+            "extension": false,
+            "id": "motions-1-1-p019",
+            "page number": 19,
+            "xp": 0
+          },
+          {
+            "type": "reflection",
+            "section": "Before the next lesson",
+            "question": "Choose a motion and explain its type in one sentence. In the next lesson, use that to decide how to prepare.",
+            "model answer": "Return to the relevant explanation or worked example, then revise your own answer. Different arguments can be reasonable if the links are explained.",
+            "rubric": [
+              "Answer each part of the task.",
+              "Use the skill from this lesson.",
+              "Explain rather than only state a claim."
+            ],
+            "explanation": "This is a reflection task. Save your response and use it when continuing to the next lesson.",
+            "id": "motions-1-1-p020",
+            "page number": 20,
+            "xp": 0
+          }
+        ]
+      },
+      {
+        "id": "motions-1-2",
+        "lesson number": "1.2",
+        "lesson name": "Approaching Motions",
+        "number of pages": 23,
+        "pages progress": 0,
+        "pages": [
+          {
+            "type": "content",
+            "section": "Start with a question",
+            "header1": "Start with a question",
+            "content1": "Now that you understand the different types of motions, what do we actually do when we get a motion?",
+            "extension": false,
+            "id": "motions-1-2-p001",
+            "page number": 1,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "Explanation",
+            "content1": "Usually, you are with your teams when in a debate impromptu round (you are not aware of the motion beforehand, and have a set amount of preparation time). A good practice, if time allows, is to spend around 5 minutes doing silent prep (i.e. do not speak to your teammates and individually prepare for 5 minutes). This makes your discussion later more productive.\n\n1. Identify motion type. (Use your skills from the last lesson)\n\n2. Look for key words in the motion and clearly define them. (Especially important if you are 1st Proposition)\n\n3. Identify stakeholders (i.e. people who are affected in the motion).\n\n4. Establish the status quo. (What does the world look like now?)\n\n5. Identify policy (if needed)\n\n6. Create your team’s case, and predict the opponent's case.",
+            "extension": false,
+            "id": "motions-1-2-p002",
+            "page number": 2,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Worked example",
+            "header1": "Worked example",
+            "content1": "This might sound confusing in theory. Let’s understand how this would work with a real motion.\n\nExample: “This House would ban zoos”. Suppose we are on proposition.\n\n1. Identify motion type - This motion has the prefix “This house would”. This tells us that this is a policy debate where we have to write a clear policy to outline how we would ban zoos.",
+            "extension": false,
+            "id": "motions-1-2-p003",
+            "page number": 3,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Worked example",
+            "header1": "Worked example",
+            "content1": "2. Look for key words and define them - This motion is relatively simple, so the only key word we really have to pay attention to is zoo. Check what reference materials your tournament allows. A working definition of a zoo is “a park or facility where live wild animals are kept in enclosures so the public can view, study, and learn about them”. Notice how this is clearly different from a wildlife sanctuary, for example. This is important as both sides need to know whether the debate includes wildlife sanctuaries that protect endangered species. Your definition should be fair, rather than simply exclude everything that helps the other side.\n\n3. Identify stakeholders (people affected by the motion) - We can clearly see that animals would be affected in this motion. Let’s think deeper and brainstorm who else could be affected. People who own/run zoos, people employed by zoos, the general public, governments, animal researchers, could all be affected by a ban on zoos.",
+            "extension": false,
+            "id": "motions-1-2-p004",
+            "page number": 4,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Worked example",
+            "header1": "Worked example",
+            "content1": "4. Establish the status quo - To understand why we should ban zoos, we first need to know what the world looks like right now. Clearly, zoos are not banned in the status quo. What do zoos look like right now? On proposition, you would like to explain what is unsatisfactory about the status quo, without actually twisting the truth. You could discuss cramped conditions or poor animal care where you have evidence, for example. Remember that conditions differ between zoos.",
+            "extension": false,
+            "id": "motions-1-2-p005",
+            "page number": 5,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Worked example",
+            "header1": "Worked example",
+            "content1": "5. Identify policy - given that in the first step, we have already identified the motion as a policy debate, we now need to create a satisfactory policy. Remember that your opponent can claim that the sudden ban of zoos, for instance, could leave many captive animals without suitable care and put zoo workers’ jobs at risk. Rather, you should try to define something that is gradual rather than a sudden drastic change. For example, your side would be better off establishing something such as a five-year timeline to ban commercial public animal exhibitions, halt captive breeding, and transition eligible facilities into non-profit wildlife sanctuaries.\n\n6. After doing all of this preparation, you can finally start developing your substantives, which we will cover in the next unit.",
+            "extension": false,
+            "id": "motions-1-2-p006",
+            "page number": 6,
+            "xp": 0
+          },
+          {
+            "type": "writing",
+            "question": "In the zoo-ban example, name one stakeholder besides animals and explain how a ban affects them.",
+            "model answer": "Zoo workers may lose income, so the transition needs to consider realistic alternative jobs or retraining.",
+            "rubric": [
+              "Name an affected group.",
+              "Explain a direct connection to the ban."
+            ],
+            "explanation": "There is more than one reasonable answer. Compare your reasoning with the example and use the checklist to revise your response.",
+            "section": "Guided practice",
+            "id": "motions-1-2-p007",
+            "page number": 7,
+            "xp": 0
+          },
+          {
+            "type": "mcq",
+            "question": "Why might a sudden zoo ban cause practical problems?",
+            "options": [
+              {
+                "option text": "Animals may need continuing care and workers may lose income.",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "The motion no longer has a Proposition and Opposition.",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "The ban can only affect visitors, not zoo facilities.",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "A gradual plan removes the need to explain any costs.",
+                "correct or not": false,
+                "option number": 4
+              }
+            ],
+            "explanation": "Captive animals cannot simply be assumed safe to release, and workers may rely on their jobs.",
+            "section": "Guided practice",
+            "id": "motions-1-2-p008",
+            "page number": 8,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "writing",
+            "question": "What is one question Opposition could ask about the five-year zoo plan?",
+            "model answer": "Who will pay for long-term care for animals that cannot safely return to the wild?",
+            "rubric": [
+              "Ask about a concrete part of the policy.",
+              "Explain or identify a practical gap."
+            ],
+            "explanation": "There is more than one reasonable answer. Compare your reasoning with the example and use the checklist to revise your response.",
+            "section": "Guided practice",
+            "id": "motions-1-2-p009",
+            "page number": 9,
+            "xp": 0
+          },
+          {
+            "type": "ordering",
+            "question": "Order the preparation checklist taught in this lesson.",
+            "options": [
+              {
+                "option text": "Identify the motion type.",
+                "correct order": 1,
+                "option number": 1
+              },
+              {
+                "option text": "Identify the stakeholders.",
+                "correct order": 3,
+                "option number": 2
+              },
+              {
+                "option text": "Explain the policy, if needed.",
+                "correct order": 5,
+                "option number": 3
+              },
+              {
+                "option text": "Establish the status quo.",
+                "correct order": 4,
+                "option number": 4
+              },
+              {
+                "option text": "Define the key words.",
+                "correct order": 2,
+                "option number": 5
+              },
+              {
+                "option text": "Build your case and predict the opponent's case.",
+                "correct order": 6,
+                "option number": 6
+              }
+            ],
+            "explanation": "This checklist helps you understand the debate before constructing arguments. You can revisit an earlier step if needed.",
+            "section": "Independent practice",
+            "id": "motions-1-2-p010",
+            "page number": 10,
+            "number of options": 6,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "For “This House would ban commercial zoos”, which terms particularly need their meaning or scope clarified?",
+            "options": [
+              {
+                "option text": "This",
+                "correct or not": false,
+                "option number": 1
+              },
+              {
+                "option text": "House",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "ban",
+                "correct or not": true,
+                "option number": 3
+              },
+              {
+                "option text": "commercial zoos",
+                "correct or not": true,
+                "option number": 4
+              },
+              {
+                "option text": "would",
+                "correct or not": false,
+                "option number": 5
+              }
+            ],
+            "explanation": "The scope of the ban and the facilities covered affect what each side must defend. The other words frame the motion.",
+            "section": "Independent practice",
+            "id": "motions-1-2-p011",
+            "page number": 11,
+            "number of options": 5,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "For “This House would make public transport free for students”, which terms particularly need clarification?",
+            "options": [
+              {
+                "option text": "This House",
+                "correct or not": false,
+                "option number": 1
+              },
+              {
+                "option text": "public transport",
+                "correct or not": true,
+                "option number": 2
+              },
+              {
+                "option text": "free",
+                "correct or not": true,
+                "option number": 3
+              },
+              {
+                "option text": "students",
+                "correct or not": true,
+                "option number": 4
+              },
+              {
+                "option text": "would",
+                "correct or not": false,
+                "option number": 5
+              }
+            ],
+            "explanation": "You need to explain covered services, whether users pay fares, and who qualifies as a student.",
+            "section": "Independent practice",
+            "id": "motions-1-2-p012",
+            "page number": 12,
+            "number of options": 5,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "For “This House would abolish numerical grades in primary schools”, which terms particularly need clarification?",
+            "options": [
+              {
+                "option text": "primary schools",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "numerical grades",
+                "correct or not": true,
+                "option number": 2
+              },
+              {
+                "option text": "abolish",
+                "correct or not": true,
+                "option number": 3
+              },
+              {
+                "option text": "This",
+                "correct or not": false,
+                "option number": 4
+              },
+              {
+                "option text": "House",
+                "correct or not": false,
+                "option number": 5
+              }
+            ],
+            "explanation": "Clarify what is removed, which assessments count, and the institutions covered.",
+            "section": "Independent practice",
+            "id": "motions-1-2-p013",
+            "page number": 13,
+            "number of options": 5,
+            "xp": 5
+          },
+          {
+            "type": "mcq",
+            "question": "What type of motion is “This House would ban commercial zoos”?",
+            "options": [
+              {
+                "option text": "Policy",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "Value judgement",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "Preference",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "Regrets",
+                "correct or not": false,
+                "option number": 4
+              }
+            ],
+            "explanation": "The motion asks for a change that needs a plan.",
+            "section": "Independent practice",
+            "id": "motions-1-2-p014",
+            "page number": 14,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "mcq",
+            "question": "What is the main type of “This House believes homework does more harm than good”?",
+            "options": [
+              {
+                "option text": "Policy",
+                "correct or not": false,
+                "option number": 1
+              },
+              {
+                "option text": "Regrets",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "Actor",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "Value judgement",
+                "correct or not": true,
+                "option number": 4
+              }
+            ],
+            "explanation": "It asks for a judgement about harms and benefits without explicitly demanding a ban.",
+            "section": "Independent practice",
+            "id": "motions-1-2-p015",
+            "page number": 15,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "mcq",
+            "question": "What type is “This House, as a zoo worker, would support a gradual closure of commercial zoos”?",
+            "options": [
+              {
+                "option text": "Actor",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "Retrospective regrets",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "Preference between two worlds",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "A topic without a motion",
+                "correct or not": false,
+                "option number": 4
+              }
+            ],
+            "explanation": "The named worker's interests and practical choices are central, even though the choice concerns a policy.",
+            "section": "Independent practice",
+            "id": "motions-1-2-p016",
+            "page number": 16,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "mcq",
+            "question": "Which statement describes the status quo for a debate about banning zoos?",
+            "options": [
+              {
+                "option text": "The conditions and rules under which zoos currently operate.",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "The single best outcome Proposition hopes to achieve.",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "The world after every zoo has already closed.",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "A five-year plan to convert every zoo into a sanctuary.",
+                "correct or not": false,
+                "option number": 4
+              }
+            ],
+            "explanation": "The status quo is the starting situation, not the policy or its hoped-for result.",
+            "section": "Independent practice",
+            "id": "motions-1-2-p017",
+            "page number": 17,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "Which groups have a direct stake in a proposed zoo ban?",
+            "options": [
+              {
+                "option text": "Zoo workers",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "Researchers using zoo facilities",
+                "correct or not": true,
+                "option number": 2
+              },
+              {
+                "option text": "Visitors who use zoos",
+                "correct or not": true,
+                "option number": 3
+              },
+              {
+                "option text": "Animals kept in zoos",
+                "correct or not": true,
+                "option number": 4
+              },
+              {
+                "option text": "People whose only connection is working in an unrelated business abroad",
+                "correct or not": false,
+                "option number": 5
+              }
+            ],
+            "explanation": "Each selected group has a clear link to the policy. A distant effect should not be assumed without explanation.",
+            "section": "Independent practice",
+            "id": "motions-1-2-p018",
+            "page number": 18,
+            "number of options": 5,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "Which stakeholders should you consider in a debate on banning school uniforms?",
+            "options": [
+              {
+                "option text": "Students wearing the uniform",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "Uniform suppliers",
+                "correct or not": true,
+                "option number": 2
+              },
+              {
+                "option text": "Schools setting clothing rules",
+                "correct or not": true,
+                "option number": 3
+              },
+              {
+                "option text": "Parents paying for clothing",
+                "correct or not": true,
+                "option number": 4
+              },
+              {
+                "option text": "People choosing uniforms for an unrelated professional sports league",
+                "correct or not": false,
+                "option number": 5
+              }
+            ],
+            "explanation": "These groups are directly involved in school clothing. Sharing the word “uniform” is not enough to establish a link.",
+            "section": "Independent practice",
+            "id": "motions-1-2-p019",
+            "page number": 19,
+            "number of options": 5,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "Who is directly affected by making public transport free for students?",
+            "options": [
+              {
+                "option text": "Transport operators",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "Other passengers sharing the services",
+                "correct or not": true,
+                "option number": 2
+              },
+              {
+                "option text": "Students using the services",
+                "correct or not": true,
+                "option number": 3
+              },
+              {
+                "option text": "The body funding the policy",
+                "correct or not": true,
+                "option number": 4
+              },
+              {
+                "option text": "Tourists who will never use the transport network",
+                "correct or not": false,
+                "option number": 5
+              }
+            ],
+            "explanation": "Costs, access and crowding can affect these groups. The last group has no stated link to the network.",
+            "section": "Independent practice",
+            "id": "motions-1-2-p020",
+            "page number": 20,
+            "number of options": 5,
+            "xp": 5
+          },
+          {
+            "type": "writing",
+            "question": "Prepare a simple plan for a gradual zoo ban. Explain one practical problem and how your plan addresses it.",
+            "model answer": "A five-year phase-out could allow eligible facilities to become sanctuaries. Animals that cannot safely return to the wild would still receive care. The plan needs funding and suitable places for them, rather than assuming a ban means releasing all animals.",
+            "rubric": [
+              "Define what closes and when.",
+              "Identify a practical consequence.",
+              "Explain a plausible way to address it."
+            ],
+            "explanation": "There is more than one reasonable answer. Compare your reasoning with the example and use the checklist to revise your response.",
+            "section": "Independent practice",
+            "id": "motions-1-2-p021",
+            "page number": 21,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Feedback on guided practice",
+            "header1": "Feedback on guided practice",
+            "content1": "Zoo workers may lose their jobs, and captive animals may need long-term care. Opposition could ask who pays for the transition, where animals go, or which facilities become sanctuaries. Different answers are possible if you explain the connection.",
+            "extension": false,
+            "id": "motions-1-2-p022",
+            "page number": 22,
+            "xp": 0
+          },
+          {
+            "type": "reflection",
+            "section": "Before the next lesson",
+            "question": "Prepare the same six steps for “This House would ban school uniforms”. Keep one argument idea for Unit 2.\n\n1. ",
+            "model answer": "Return to the relevant explanation or worked example, then revise your own answer. Different arguments can be reasonable if the links are explained.",
+            "rubric": [
+              "Answer each part of the task.",
+              "Use the skill from this lesson.",
+              "Explain rather than only state a claim."
+            ],
+            "explanation": "This is a reflection task. Save your response and use it when continuing to the next lesson.",
+            "id": "motions-1-2-p023",
+            "page number": 23,
+            "xp": 0
+          }
+        ]
+      }
+    ]
+  },
+  "substantives": {
+    "id": "substantives",
+    "name": "Substantives",
+    "unit code": 2,
+    "description": "This unit teaches you how to create a substantive",
+    "total lessons": 4,
+    "progress": 0,
+    "lessons": [
+      {
+        "id": "substantives-2-1",
+        "lesson number": "2.1",
+        "lesson name": "Structuring Substantives",
+        "number of pages": 19,
+        "pages progress": 0,
+        "pages": [
+          {
+            "type": "content",
+            "section": "Start with a question",
+            "header1": "Start with a question",
+            "content1": "Is “school uniforms are bad” a complete argument? What else would the judge need you to explain?",
+            "extension": false,
+            "id": "substantives-2-1-p001",
+            "page number": 1,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "What is a substantive?",
+            "content1": "In a debate, a substantive is a new argument and explanation that builds a case for or against the motion. We mainly use this to justify our case and provide reasoning to prove to the judge why our side matters more, or is better in general. As you have seen in Lesson 0.2, primarily 1st and 2nd speakers give substantives.",
+            "extension": false,
+            "id": "substantives-2-1-p002",
+            "page number": 2,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "How should we structure a substantive?",
+            "content1": "1. Label - Basically a title you give to your argument\n\n2. Characterisation - Describe how different stakeholders (people or groups affected) behave and what they are like\n\n3. Mechanisation - Prove how your argument will take place, and what are the intermediate steps between your argument and the outcome\n\n4. Impacts - What are the results of your argument (might be positive or negative)\n\nWe will dive deep into each of these components in the later lessons.",
+            "extension": false,
+            "id": "substantives-2-1-p003",
+            "page number": 3,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Worked example",
+            "header1": "Worked example",
+            "content1": "This framework might sound confusing in theory. Let’s understand how this would work with a real motion.\n\nExample: “This House Would ban school uniforms” Suppose we are on proposition\n\n1. Label - Labels should be short and sweet to help the judge, your opponents, and your teammates understand what your argument is about. My label is “school uniforms reduce students’ self-expression”\n\n2. Characterisation - We now have to consider different stakeholders. The main stakeholder in this situation is students, who are still developing their identity, and may develop or express their identity in the clothes that they wear. Schools also have to be considered, where they might be institutions that prefer familiar rules and avoid risks, prioritising simple administration, discipline and a shared school identity over individual self-expression. This explains to the judge why schools might be inclined to keep school uniforms.",
+            "extension": false,
+            "id": "substantives-2-1-p004",
+            "page number": 4,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Worked example",
+            "header1": "Worked example",
+            "content1": "3. Mechanisation - you need to prove how school uniforms reduce individuality. Mandatory uniforms reduce students’ opportunities to express their individuality through their clothing. This could make fitting in seem more important than expressing individual preferences.\n\n4. Impacts - this could make some students less confident in expressing their own identity or questioning what others expect of them, which can be bad for both students and society.",
+            "extension": false,
+            "id": "substantives-2-1-p005",
+            "page number": 5,
+            "xp": 0
+          },
+          {
+            "type": "matching",
+            "question": "Match each sentence to its part of a substantive.",
+            "options": [
+              {
+                "option text": "Removing homework frees time otherwise spent completing it.",
+                "correct match": "Mechanisation",
+                "option number": 1
+              },
+              {
+                "option text": "More rest can reduce exhaustion and help students feel better.",
+                "correct match": "Impact",
+                "option number": 2
+              },
+              {
+                "option text": "More time to rest.",
+                "correct match": "Label",
+                "option number": 3
+              },
+              {
+                "option text": "Some students have little free time after school.",
+                "correct match": "Characterisation",
+                "option number": 4
+              }
+            ],
+            "targets": [
+              "Mechanisation",
+              "Characterisation",
+              "Label",
+              "Impact"
+            ],
+            "explanation": "The label names the idea; characterisation explains the group; the mechanism explains how; the impact explains why it matters.",
+            "section": "Guided practice",
+            "id": "substantives-2-1-p006",
+            "page number": 6,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "writing",
+            "question": "Complete: “Banning homework gives students more time for hobbies because ______.”",
+            "model answer": "Time previously spent completing assignments becomes available, and students who have access to activities can use some of it to practise a hobby.",
+            "rubric": [
+              "Connect removal of work to available time.",
+              "Explain how the time can be used."
+            ],
+            "explanation": "There is more than one reasonable answer. Compare your reasoning with the example and use the checklist to revise your response.",
+            "section": "Guided practice",
+            "id": "substantives-2-1-p007",
+            "page number": 7,
+            "xp": 0
+          },
+          {
+            "type": "mcq",
+            "question": "What should a label do in a substantive?",
+            "options": [
+              {
+                "option text": "State the argument's main idea briefly.",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "Repeat the full wording of the motion.",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "List every step in the mechanism.",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "Predict every response from Opposition.",
+                "correct or not": false,
+                "option number": 4
+              }
+            ],
+            "explanation": "A label is a short title. The rest of the substantive explains and supports it.",
+            "section": "Independent practice",
+            "id": "substantives-2-1-p008",
+            "page number": 8,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "On Proposition for banning uniforms, which details help characterise affected students?",
+            "options": [
+              {
+                "option text": "A short title helps the judge follow the speech.",
+                "correct or not": false,
+                "option number": 1
+              },
+              {
+                "option text": "Students differ in what they can afford.",
+                "correct or not": true,
+                "option number": 2
+              },
+              {
+                "option text": "Students may want peer approval.",
+                "correct or not": true,
+                "option number": 3
+              },
+              {
+                "option text": "Uniforms must therefore be banned.",
+                "correct or not": false,
+                "option number": 4
+              },
+              {
+                "option text": "Some students use clothing to express interests.",
+                "correct or not": true,
+                "option number": 5
+              }
+            ],
+            "explanation": "The selected details describe the group and its circumstances. The other statements are a conclusion and a presentation tip.",
+            "section": "Independent practice",
+            "id": "substantives-2-1-p009",
+            "page number": 9,
+            "number of options": 5,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "For a zoo closure debate, which details help characterise zoo workers?",
+            "options": [
+              {
+                "option text": "Some have specialist skills that may not easily transfer to another job.",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "Some could work in a sanctuary if training and jobs are available.",
+                "correct or not": true,
+                "option number": 2
+              },
+              {
+                "option text": "Closing zoos is the fairest outcome.",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "The speech should end with a conclusion.",
+                "correct or not": false,
+                "option number": 4
+              },
+              {
+                "option text": "Some depend on their wages to support a family.",
+                "correct or not": true,
+                "option number": 5
+              }
+            ],
+            "explanation": "Characterisation explains motivations and constraints relevant to the change.",
+            "section": "Independent practice",
+            "id": "substantives-2-1-p010",
+            "page number": 10,
+            "number of options": 5,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "For a debate about student feedback on teaching, which details help characterise teachers?",
+            "options": [
+              {
+                "option text": "The policy is better because feedback is useful.",
+                "correct or not": false,
+                "option number": 1
+              },
+              {
+                "option text": "Every student score accurately measures teaching.",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "Some changes require resources the teacher does not control.",
+                "correct or not": true,
+                "option number": 3
+              },
+              {
+                "option text": "Teachers have limited preparation time.",
+                "correct or not": true,
+                "option number": 4
+              },
+              {
+                "option text": "Teachers want students to understand lessons.",
+                "correct or not": true,
+                "option number": 5
+              }
+            ],
+            "explanation": "The selected details explain teachers' interests and capacity. The last two are claims that need separate justification.",
+            "section": "Independent practice",
+            "id": "substantives-2-1-p011",
+            "page number": 11,
+            "number of options": 5,
+            "xp": 5
+          },
+          {
+            "type": "ordering",
+            "question": "Order the mechanism about school uniforms and expression.",
+            "options": [
+              {
+                "option text": "Those students have another opportunity to communicate their identity.",
+                "correct order": 4,
+                "option number": 1
+              },
+              {
+                "option text": "Students who value clothing as expression can make choices reflecting their interests.",
+                "correct order": 3,
+                "option number": 2
+              },
+              {
+                "option text": "Students may choose clothing within the remaining school rules.",
+                "correct order": 2,
+                "option number": 3
+              },
+              {
+                "option text": "The school removes the compulsory uniform requirement.",
+                "correct order": 1,
+                "option number": 4
+              }
+            ],
+            "explanation": "Each step explains how the change creates the next opportunity.",
+            "section": "Independent practice",
+            "id": "substantives-2-1-p012",
+            "page number": 12,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "ordering",
+            "question": "Order the mechanism about homework and hobbies.",
+            "options": [
+              {
+                "option text": "Time previously used on homework becomes available.",
+                "correct order": 2,
+                "option number": 1
+              },
+              {
+                "option text": "Students with access to activities can use some of that time for a hobby.",
+                "correct order": 3,
+                "option number": 2
+              },
+              {
+                "option text": "They gain more opportunities to practise an interest.",
+                "correct order": 4,
+                "option number": 3
+              },
+              {
+                "option text": "Compulsory homework is removed.",
+                "correct order": 1,
+                "option number": 4
+              }
+            ],
+            "explanation": "Time must become available before students can use it; access to activities still matters.",
+            "section": "Independent practice",
+            "id": "substantives-2-1-p013",
+            "page number": 13,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "ordering",
+            "question": "Order the mechanism about useful feedback on teaching.",
+            "options": [
+              {
+                "option text": "Students explain which parts of a lesson they find difficult.",
+                "correct order": 1,
+                "option number": 1
+              },
+              {
+                "option text": "The teacher adjusts the explanation to address that gap.",
+                "correct order": 3,
+                "option number": 2
+              },
+              {
+                "option text": "Students have a better opportunity to understand the topic.",
+                "correct order": 4,
+                "option number": 3
+              },
+              {
+                "option text": "The teacher identifies a gap in understanding.",
+                "correct order": 2,
+                "option number": 4
+              }
+            ],
+            "explanation": "Feedback must identify a problem and lead to a useful change before learning can improve.",
+            "section": "Independent practice",
+            "id": "substantives-2-1-p014",
+            "page number": 14,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "If a uniform ban gives students meaningful clothing choices, which are plausible impacts to explain?",
+            "options": [
+              {
+                "option text": "Some students feel their preferences are recognised.",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "Some students feel more able to express their identity.",
+                "correct or not": true,
+                "option number": 2
+              },
+              {
+                "option text": "School uniform requirements are removed.",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "Every student will become confident in every situation.",
+                "correct or not": false,
+                "option number": 4
+              }
+            ],
+            "explanation": "The first two explain why the choice might matter. The third overclaims, while the fourth is the policy itself.",
+            "section": "Independent practice",
+            "id": "substantives-2-1-p015",
+            "page number": 15,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "If students with overloaded schedules gain time for rest, which are plausible impacts?",
+            "options": [
+              {
+                "option text": "Guaranteed higher marks for every student",
+                "correct or not": false,
+                "option number": 1
+              },
+              {
+                "option text": "A better opportunity to concentrate after resting",
+                "correct or not": true,
+                "option number": 2
+              },
+              {
+                "option text": "Reduced exhaustion",
+                "correct or not": true,
+                "option number": 3
+              },
+              {
+                "option text": "A timetable with fewer homework assignments",
+                "correct or not": false,
+                "option number": 4
+              }
+            ],
+            "explanation": "The first two concern students' lives. Fewer assignments describe the change, not why it matters.",
+            "section": "Independent practice",
+            "id": "substantives-2-1-p016",
+            "page number": 16,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "If a teacher successfully addresses a learning difficulty, which are plausible impacts?",
+            "options": [
+              {
+                "option text": "Every pupil now enjoys every subject.",
+                "correct or not": false,
+                "option number": 1
+              },
+              {
+                "option text": "The teacher receives a score from students.",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "Students may feel more confident attempting similar problems.",
+                "correct or not": true,
+                "option number": 3
+              },
+              {
+                "option text": "Students understand the topic more clearly.",
+                "correct or not": true,
+                "option number": 4
+              }
+            ],
+            "explanation": "The first two follow from effective changes. Receiving a score is an earlier step, not the final educational benefit.",
+            "section": "Independent practice",
+            "id": "substantives-2-1-p017",
+            "page number": 17,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "content",
+            "section": "Feedback on guided practice",
+            "header1": "Feedback on guided practice",
+            "content1": "A—label; B—characterisation; C—mechanisation; D—impact. For the missing explanation, show how removing homework creates time that students can use for hobbies. Simply saying “hobbies are good” does not explain the link.",
+            "extension": false,
+            "id": "substantives-2-1-p018",
+            "page number": 18,
+            "xp": 0
+          },
+          {
+            "type": "reflection",
+            "section": "Before the next lesson",
+            "question": "Write a first draft of a uniform argument using the four parts. You will improve one part in each of the next lessons.",
+            "model answer": "Return to the relevant explanation or worked example, then revise your own answer. Different arguments can be reasonable if the links are explained.",
+            "rubric": [
+              "Answer each part of the task.",
+              "Use the skill from this lesson.",
+              "Explain rather than only state a claim."
+            ],
+            "explanation": "This is a reflection task. Save your response and use it when continuing to the next lesson.",
+            "id": "substantives-2-1-p019",
+            "page number": 19,
+            "xp": 0
+          }
+        ]
+      },
+      {
+        "id": "substantives-2-2",
+        "lesson number": "2.2",
+        "lesson name": "Characterisation",
+        "number of pages": 14,
+        "pages progress": 0,
+        "pages": [
+          {
+            "type": "content",
+            "section": "Start with a question",
+            "header1": "Start with a question",
+            "content1": "Two students have an extra hour after school. Will they necessarily use it in the same way? What could affect their choices?",
+            "extension": false,
+            "id": "substantives-2-2-p001",
+            "page number": 1,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "What is characterisation?",
+            "content1": "Characterisation, as you have learnt in the previous lesson, is the process of describing a group, person, object, or the status quo so the judge and audience can clearly picture how it acts, thinks, or changes. Instead of just listing abstract facts, you paint a realistic scene of what the world looks like now or what it will look like after your change is put into place.\n\nOften, it can be difficult to imagine how a certain group of people might act. We can make this easier by considering 2 main things -\n\n1. What are these people’s traits? - What are some of their features, habits, or “personality”?\n\n2. Why do these people act in a certain way? - What are some of their incentives, which means what pushes them to do certain things? What are they interested in?",
+            "extension": false,
+            "id": "substantives-2-2-p002",
+            "page number": 2,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Worked example",
+            "header1": "Worked example",
+            "content1": "Let’s look at a clear example to see how this may apply in the scope of a real debate.\n\nExample: Characterising Students\n\nWhat are students’ personality traits?: Students can behave very differently based on their background and interests. Think about the people in your school and consider how they respond to different situations differently. Some students may act without thinking or try to avoid extra work, while others might be hardworking and driven. However, we should explain what causes this behaviour in the situation, rather than assume all students act the same way.\n\nWhy do students act in a certain way?: Students may be driven by grades, university admissions, peer approval, free time, or personal interests. Heavy workloads, exams, financial stress, family expectations, or school rules can shape how they respond to new rules.",
+            "extension": false,
+            "id": "substantives-2-2-p003",
+            "page number": 3,
+            "xp": 0
+          },
+          {
+            "type": "writing",
+            "question": "A student wants to join debate, but the club ends after the last school bus leaves. Complete: “The student wants ______, but ______ makes this difficult. They may therefore ______.”",
+            "model answer": "The student wants to join debate, but limited transport home makes this difficult. They may therefore be unable to attend even though they are interested.",
+            "rubric": [
+              "Identify the motivation.",
+              "Identify the transport constraint.",
+              "Connect the constraint to a possible decision."
+            ],
+            "explanation": "There is more than one reasonable answer. Compare your reasoning with the example and use the checklist to revise your response.",
+            "section": "Guided practice",
+            "id": "substantives-2-2-p004",
+            "page number": 4,
+            "xp": 0
+          },
+          {
+            "type": "writing",
+            "question": "Improve “Parents do not like spending money” for a school-uniform debate.",
+            "model answer": "Some parents have tight household budgets and want clothing to be affordable and practical. Their view may depend on the price of uniforms compared with alternatives and how often clothes need replacing.",
+            "rubric": [
+              "Describe relevant circumstances.",
+              "Explain a motivation without stereotyping every parent."
+            ],
+            "explanation": "There is more than one reasonable answer. Compare your reasoning with the example and use the checklist to revise your response.",
+            "section": "Guided practice",
+            "id": "substantives-2-2-p005",
+            "page number": 5,
+            "xp": 0
+          },
+          {
+            "type": "mcq",
+            "question": "Which best describes characterisation?",
+            "options": [
+              {
+                "option text": "Giving a real example instead of explaining how the group behaves.",
+                "correct or not": false,
+                "option number": 1
+              },
+              {
+                "option text": "Listing every possible group without explaining their role.",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "Describing relevant traits, circumstances and motivations to explain behaviour.",
+                "correct or not": true,
+                "option number": 3
+              },
+              {
+                "option text": "Choosing favourable adjectives so the judge likes the stakeholder.",
+                "correct or not": false,
+                "option number": 4
+              }
+            ],
+            "explanation": "Good characterisation explains relevant behaviour, rather than simply praising, naming or stereotyping a group.",
+            "section": "Independent practice",
+            "id": "substantives-2-2-p006",
+            "page number": 6,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "Which details are useful when characterising parents concerned about school-clothing costs?",
+            "options": [
+              {
+                "option text": "They oppose every change to school rules.",
+                "correct or not": false,
+                "option number": 1
+              },
+              {
+                "option text": "They never care about what their children prefer.",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "They want clothing that is affordable and practical.",
+                "correct or not": true,
+                "option number": 3
+              },
+              {
+                "option text": "They may need to replace clothes as children grow.",
+                "correct or not": true,
+                "option number": 4
+              },
+              {
+                "option text": "Their household budget is limited.",
+                "correct or not": true,
+                "option number": 5
+              }
+            ],
+            "explanation": "The selected details explain costs and choices. The other options assume uniform attitudes without reasons.",
+            "section": "Independent practice",
+            "id": "substantives-2-2-p007",
+            "page number": 7,
+            "number of options": 5,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "Which details are useful when characterising students offered a free after-school club?",
+            "options": [
+              {
+                "option text": "They may depend on a school bus.",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "All students will attend because the club is free.",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "Students without transport must dislike the activity.",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "They may want to explore an interest.",
+                "correct or not": true,
+                "option number": 4
+              },
+              {
+                "option text": "They may have responsibilities at home.",
+                "correct or not": true,
+                "option number": 5
+              }
+            ],
+            "explanation": "Interest, time and transport explain access. A free place does not guarantee that a student can use it.",
+            "section": "Independent practice",
+            "id": "substantives-2-2-p008",
+            "page number": 8,
+            "number of options": 5,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "Which details are useful when characterising zoo workers facing a closure?",
+            "options": [
+              {
+                "option text": "They will all immediately find equivalent work.",
+                "correct or not": false,
+                "option number": 1
+              },
+              {
+                "option text": "They may face limits on where they can travel for a new job.",
+                "correct or not": true,
+                "option number": 2
+              },
+              {
+                "option text": "They may have skills specific to animal care.",
+                "correct or not": true,
+                "option number": 3
+              },
+              {
+                "option text": "They are necessarily opposed to animal welfare.",
+                "correct or not": false,
+                "option number": 4
+              },
+              {
+                "option text": "They may need a stable income.",
+                "correct or not": true,
+                "option number": 5
+              }
+            ],
+            "explanation": "Relevant motivations and constraints do not imply indifference to animals or automatic access to another job.",
+            "section": "Independent practice",
+            "id": "substantives-2-2-p009",
+            "page number": 9,
+            "number of options": 5,
+            "xp": 5
+          },
+          {
+            "type": "writing",
+            "question": "You are Proposition on banning school uniforms. Characterise students who use clothing to express their interests.",
+            "model answer": "Some students are still exploring their identity and use clothing to express their interests. Because they spend much of the day in school, compulsory uniforms limit one regular opportunity to make those choices. Their response to a ban may depend on affordability and school clothing rules.",
+            "rubric": [
+              "Identify relevant traits or circumstances.",
+              "Explain a motivation.",
+              "Connect it to the motion without assuming all students are identical."
+            ],
+            "explanation": "There is more than one reasonable answer. Compare your reasoning with the example and use the checklist to revise your response.",
+            "section": "Independent practice",
+            "id": "substantives-2-2-p010",
+            "page number": 10,
+            "xp": 0
+          },
+          {
+            "type": "writing",
+            "question": "You are Proposition on a gradual zoo ban. Characterise zoo workers when planning the transition.",
+            "model answer": "Some zoo workers rely on their wages and have specialist animal-care skills. They may be concerned about losing work even if they care about animal welfare. A gradual transition may help if it provides realistic jobs or retraining, rather than simply promising that new work will appear.",
+            "rubric": [
+              "Explain a relevant motivation.",
+              "Identify a practical constraint.",
+              "Connect the description to a gradual closure."
+            ],
+            "explanation": "There is more than one reasonable answer. Compare your reasoning with the example and use the checklist to revise your response.",
+            "section": "Independent practice",
+            "id": "substantives-2-2-p011",
+            "page number": 11,
+            "xp": 0
+          },
+          {
+            "type": "writing",
+            "question": "You are Proposition on a student feedback system for teachers. Characterise teachers who receive the feedback.",
+            "model answer": "Teachers may want students to learn but not notice every difficulty in a class. Useful feedback helps identify those gaps. However, their ability to respond depends on preparation time, resources and support, so receiving a low score alone does not guarantee improvement.",
+            "rubric": [
+              "Explain the teacher's interest in learning.",
+              "Identify a limit on what they can do.",
+              "Use the description to explain a likely response."
+            ],
+            "explanation": "There is more than one reasonable answer. Compare your reasoning with the example and use the checklist to revise your response.",
+            "section": "Independent practice",
+            "id": "substantives-2-2-p012",
+            "page number": 12,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Feedback on guided practice",
+            "header1": "Feedback on guided practice",
+            "content1": "The student wants to join, but may lack transport home. This explains why interest alone may not lead to joining. A stronger description of parents could explain that some have tight budgets and want to keep school clothing affordable.",
+            "extension": false,
+            "id": "substantives-2-2-p013",
+            "page number": 13,
+            "xp": 0
+          },
+          {
+            "type": "reflection",
+            "section": "Before the next lesson",
+            "question": "Return to your uniform argument. Improve the characterisation by explaining what one stakeholder wants and what affects their choices.\n\n1. ",
+            "model answer": "Return to the relevant explanation or worked example, then revise your own answer. Different arguments can be reasonable if the links are explained.",
+            "rubric": [
+              "Answer each part of the task.",
+              "Use the skill from this lesson.",
+              "Explain rather than only state a claim."
+            ],
+            "explanation": "This is a reflection task. Save your response and use it when continuing to the next lesson.",
+            "id": "substantives-2-2-p014",
+            "page number": 14,
+            "xp": 0
+          }
+        ]
+      },
+      {
+        "id": "substantives-2-3",
+        "lesson number": "2.3",
+        "lesson name": "Mechanisation",
+        "number of pages": 18,
+        "pages progress": 0,
+        "pages": [
+          {
+            "type": "content",
+            "section": "Start with a question",
+            "header1": "Start with a question",
+            "content1": "“Students give teachers feedback, so teaching improves.” What steps are missing between these two statements?",
+            "extension": false,
+            "id": "substantives-2-3-p001",
+            "page number": 1,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "What is mechanisation?",
+            "content1": "Mechanisation is the step-by-step logical explanation of how and why a claim or policy change produces a specific outcome. This includes all the intermediate steps between your policy and your desired outcome.\n\nA way we can make our intended outcome clear to the judge is through clearly showing why each step leads to the next. We can also give real-life examples to illustrate this clearly.",
+            "extension": false,
+            "id": "substantives-2-3-p002",
+            "page number": 2,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Worked example",
+            "header1": "Worked example",
+            "content1": "Let’s take a look at an example of this:\n\nMotion: “This House Supports a teacher grading system in schools”. Suppose we are on proposition.\n\nLabel: Improved Quality of Teaching\n\n1. When students are required to give their teacher a grade and feedback, if they face any issues in class, believe there are areas of improvement for teaching, or think there are positive aspects of the teacher’s methods, they will give feedback through the grading system.\n\n2. The teacher reads the grading given by students, and learns what struggles certain students face.\n\n3. The teacher sees their score and feedback, and has a reason to improve their teaching.\n\n4. To do so, they act on useful feedback in class, with the time and support needed, and thus improve students’ learning.\n\n5. Positive change is reflected in the next grading.\n\n6. This creates a cycle of feedback and improvement that allows the teacher to fill the gaps in their teaching and improve students’ education as a whole.",
+            "extension": false,
+            "id": "substantives-2-3-p003",
+            "page number": 3,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Worked example",
+            "header1": "Worked example",
+            "content1": "Each step has a natural and intuitive link to the next. This makes our argument more logical and effective.\n\nThis argument assumes that students give useful feedback and teachers can act on it. If either step fails, the final improvement may not happen.",
+            "extension": false,
+            "id": "substantives-2-3-p004",
+            "page number": 4,
+            "xp": 0
+          },
+          {
+            "type": "mcq",
+            "question": "Students vote for activities → ______ → more students participate. Which link is strongest?",
+            "options": [
+              {
+                "option text": "The activities better match students' interests, so more students want to attend.",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "Voting is important.",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "The school receives more votes than before.",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "Students become happier.",
+                "correct or not": false,
+                "option number": 4
+              }
+            ],
+            "explanation": "The correct link explains both what changes and why students respond.",
+            "section": "Guided practice",
+            "id": "substantives-2-3-p005",
+            "page number": 5,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "writing",
+            "question": "Give one reason a teacher could receive feedback without improving teaching.",
+            "model answer": "The feedback might be too vague to identify what should change, or the teacher might lack time or resources to act on it.",
+            "rubric": [
+              "Identify a break in the causal chain.",
+              "Explain why feedback alone is insufficient."
+            ],
+            "explanation": "There is more than one reasonable answer. Compare your reasoning with the example and use the checklist to revise your response.",
+            "section": "Guided practice",
+            "id": "substantives-2-3-p006",
+            "page number": 6,
+            "xp": 0
+          },
+          {
+            "type": "mcq",
+            "question": "What is mechanisation?",
+            "options": [
+              {
+                "option text": "A list of benefits arranged from most to least important.",
+                "correct or not": false,
+                "option number": 1
+              },
+              {
+                "option text": "A step-by-step explanation of how and why an outcome happens.",
+                "correct or not": true,
+                "option number": 2
+              },
+              {
+                "option text": "A short title that helps listeners remember the argument.",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "A description of what stakeholders are like before the policy.",
+                "correct or not": false,
+                "option number": 4
+              }
+            ],
+            "explanation": "Mechanisation supplies the causal links. Labels, characterisation and weighing have different jobs.",
+            "section": "Independent practice",
+            "id": "substantives-2-3-p007",
+            "page number": 7,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "For a teacher feedback system, which links are reasonably explained?",
+            "options": [
+              {
+                "option text": "A higher score proves that every student has learnt more.",
+                "correct or not": false,
+                "option number": 1
+              },
+              {
+                "option text": "A teacher with time and support can change an explanation after identifying the problem.",
+                "correct or not": true,
+                "option number": 2
+              },
+              {
+                "option text": "Specific comments can help a teacher identify a misunderstood topic.",
+                "correct or not": true,
+                "option number": 3
+              },
+              {
+                "option text": "Any criticism necessarily makes the teacher use better methods.",
+                "correct or not": false,
+                "option number": 4
+              }
+            ],
+            "explanation": "The first two give a plausible process and conditions. A score alone does not prove learning or guarantee a useful change.",
+            "section": "Independent practice",
+            "id": "substantives-2-3-p008",
+            "page number": 8,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "For banning homework, which links are reasonably explained?",
+            "options": [
+              {
+                "option text": "Every student uses all extra time to sleep.",
+                "correct or not": false,
+                "option number": 1
+              },
+              {
+                "option text": "Less exhaustion guarantees that every academic difficulty disappears.",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "A student who uses that time to rest may be less exhausted.",
+                "correct or not": true,
+                "option number": 3
+              },
+              {
+                "option text": "Removing an assignment frees time previously spent completing it.",
+                "correct or not": true,
+                "option number": 4
+              }
+            ],
+            "explanation": "The first two explain a plausible chain. The other links assume outcomes that do not necessarily follow.",
+            "section": "Independent practice",
+            "id": "substantives-2-3-p009",
+            "page number": 9,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "For free public transport, which links are reasonably explained?",
+            "options": [
+              {
+                "option text": "Removing fares reduces the travel cost for students who paid them.",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "Every eligible student will travel more often.",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "Removing fares creates a route to every activity.",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "Lower travel costs can make an existing route more affordable for a student with a tight budget.",
+                "correct or not": true,
+                "option number": 4
+              }
+            ],
+            "explanation": "Free fares address price, not every limit on routes, interest or time.",
+            "section": "Independent practice",
+            "id": "substantives-2-3-p010",
+            "page number": 10,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "ordering",
+            "question": "Order the teacher feedback mechanism.",
+            "options": [
+              {
+                "option text": "The teacher reads the comments and identifies a gap.",
+                "correct order": 2,
+                "option number": 1
+              },
+              {
+                "option text": "Students find that part of the topic easier to follow.",
+                "correct order": 4,
+                "option number": 2
+              },
+              {
+                "option text": "Students describe difficulties with a lesson.",
+                "correct order": 1,
+                "option number": 3
+              },
+              {
+                "option text": "The teacher changes the lesson to address the gap.",
+                "correct order": 3,
+                "option number": 4
+              }
+            ],
+            "explanation": "Identification of a problem needs to lead to a relevant teaching change.",
+            "section": "Independent practice",
+            "id": "substantives-2-3-p011",
+            "page number": 11,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "ordering",
+            "question": "Order the mechanism about free travel and access to a club.",
+            "options": [
+              {
+                "option text": "Student fares are removed from an existing route.",
+                "correct order": 1,
+                "option number": 1
+              },
+              {
+                "option text": "A student previously unable to afford that journey can attend.",
+                "correct order": 3,
+                "option number": 2
+              },
+              {
+                "option text": "The cost of travelling to the club falls.",
+                "correct order": 2,
+                "option number": 3
+              },
+              {
+                "option text": "The student has opportunities to practise with the club.",
+                "correct order": 4,
+                "option number": 4
+              }
+            ],
+            "explanation": "The example assumes there is a suitable route and the student has time to attend.",
+            "section": "Independent practice",
+            "id": "substantives-2-3-p012",
+            "page number": 12,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "ordering",
+            "question": "Order the mechanism about choosing school activities.",
+            "options": [
+              {
+                "option text": "The school uses the results to choose activities.",
+                "correct order": 2,
+                "option number": 1
+              },
+              {
+                "option text": "More interested students decide to participate.",
+                "correct order": 4,
+                "option number": 2
+              },
+              {
+                "option text": "The choices better reflect students' interests.",
+                "correct order": 3,
+                "option number": 3
+              },
+              {
+                "option text": "Students vote for activities they are interested in.",
+                "correct order": 1,
+                "option number": 4
+              }
+            ],
+            "explanation": "The school must act on the vote before the options can change.",
+            "section": "Independent practice",
+            "id": "substantives-2-3-p013",
+            "page number": 13,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "writing",
+            "question": "For a teacher feedback motion, explain how useful student comments can improve teaching.",
+            "model answer": "Students explain where they struggle. The teacher reads those comments and identifies a gap in the explanation. With time and support, the teacher adapts the lesson. Students then have a better opportunity to understand that topic.",
+            "rubric": [
+              "Give connected intermediate steps.",
+              "Explain why the teacher responds.",
+              "Recognise that useful feedback and capacity to act are needed."
+            ],
+            "explanation": "There is more than one reasonable answer. Compare your reasoning with the example and use the checklist to revise your response.",
+            "section": "Independent practice",
+            "id": "substantives-2-3-p014",
+            "page number": 14,
+            "xp": 0
+          },
+          {
+            "type": "writing",
+            "question": "For banning homework, explain how removing assignments could reduce exhaustion for some students.",
+            "model answer": "Some students stay up to complete homework after other responsibilities. Removing those assignments frees time. If they can use that time to sleep rather than take on other work, they may be less exhausted the next day.",
+            "rubric": [
+              "Identify the relevant students.",
+              "Explain how the policy changes their time.",
+              "Explain why rest is likely rather than automatic."
+            ],
+            "explanation": "There is more than one reasonable answer. Compare your reasoning with the example and use the checklist to revise your response.",
+            "section": "Independent practice",
+            "id": "substantives-2-3-p015",
+            "page number": 15,
+            "xp": 0
+          },
+          {
+            "type": "writing",
+            "question": "For free public transport, explain how the policy could help a student attend an after-school activity.",
+            "model answer": "A student wants to attend a club but cannot afford the fare on an existing route. Free travel removes that cost, making the journey affordable. If the student also has time and a suitable service home, they can attend and practise the activity.",
+            "rubric": [
+              "Show the cost barrier.",
+              "Explain how the policy removes it.",
+              "Recognise a remaining practical condition."
+            ],
+            "explanation": "There is more than one reasonable answer. Compare your reasoning with the example and use the checklist to revise your response.",
+            "section": "Independent practice",
+            "id": "substantives-2-3-p016",
+            "page number": 16,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Feedback on guided practice",
+            "header1": "Feedback on guided practice",
+            "content1": "B explains why voting could change participation. A does not clearly explain the link, and C does not show an effect. A teacher may receive unclear feedback or lack the time or support to act on it.",
+            "extension": false,
+            "id": "substantives-2-3-p017",
+            "page number": 17,
+            "xp": 0
+          },
+          {
+            "type": "reflection",
+            "section": "Before the next lesson",
+            "question": "Improve the mechanism in your uniform argument. At each step, ask: “Why would this lead to the next step?”",
+            "model answer": "Return to the relevant explanation or worked example, then revise your own answer. Different arguments can be reasonable if the links are explained.",
+            "rubric": [
+              "Answer each part of the task.",
+              "Use the skill from this lesson.",
+              "Explain rather than only state a claim."
+            ],
+            "explanation": "This is a reflection task. Save your response and use it when continuing to the next lesson.",
+            "id": "substantives-2-3-p018",
+            "page number": 18,
+            "xp": 0
+          }
+        ]
+      },
+      {
+        "id": "substantives-2-4",
+        "lesson number": "2.4",
+        "lesson name": "Impacting",
+        "number of pages": 16,
+        "pages progress": 0,
+        "pages": [
+          {
+            "type": "content",
+            "section": "Start with a question",
+            "header1": "Start with a question",
+            "content1": "“Banning homework gives students more free time.” Why should the judge care about that extra time?",
+            "extension": false,
+            "id": "substantives-2-4-p001",
+            "page number": 1,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "What are impacts?",
+            "content1": "Impacts are real-world consequences of your argument/policy and why it matters. This helps justify to the judge why your argument matters in people’s lives and in the debate. This is the final step of your argument.\n\nIn characterisation and mechanisation, you effectively convinced the judge why your outcome is likely to occur. Now, you have to convince the judge that this outcome is good or bad depending on your side. Sometimes, a single argument can have multiple impacts.",
+            "extension": false,
+            "id": "substantives-2-4-p002",
+            "page number": 2,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "Extension: judging the importance of an impact",
+            "content1": "We can measure our impacts with a few criteria. Start by explaining who is affected and why it matters; use these criteria when you are ready to go further.\n\n1. Magnitude - The scale of your effect, measured by scope (how many people/stakeholders are affected) and severity (how deeply they are harmed/helped)\n\n2. Probability - How likely your effect is to happen\n\n3. Timeframe - How soon your impact happens, and how long your impact lasts (Long-term/Short-term)\n\n4. Reversibility - Whether the consequence can be undone",
+            "extension": true,
+            "id": "substantives-2-4-p003",
+            "page number": 3,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Worked example",
+            "header1": "Worked example",
+            "content1": "Let’s take a look at an example of this.\n\nMotion: “This house would ban homework.”\n\nArgument: Banning homework allows students to have more free time and flexibility outside of school.\n\nA possible impact of this could be:\n\nStudents feel less pressure outside of school to rush for deadlines, complete assignments etc. which may improve their mental health.\n\n1. Magnitude - Many students may face less pressure, with a greater benefit for those whose schedules are already overloaded.\n\n2. Probability - This may be more likely for students whose current workload is already creating a lot of pressure, provided they can use the extra time to rest\n\n3. Timeframe - Students gain free time once the ban begins; any longer-term benefit depends on how that time is used\n\n4. Reversibility - The extra free time could be lost if homework is reintroduced. A separate concern is whether heavier school-time workloads would reduce the benefit",
+            "extension": false,
+            "id": "substantives-2-4-p004",
+            "page number": 4,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Worked example",
+            "header1": "Worked example",
+            "content1": "The final impact of allowing youth to have improved mental health is thus more convincing to the judge and allows the judge to understand why your argument matters and find your claim more convincing.",
+            "extension": false,
+            "id": "substantives-2-4-p005",
+            "page number": 5,
+            "xp": 0
+          },
+          {
+            "type": "mcq",
+            "question": "Which explains an impact more clearly?",
+            "options": [
+              {
+                "option text": "Students have more time.",
+                "correct or not": false,
+                "option number": 1
+              },
+              {
+                "option text": "Students have a different timetable.",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "Homework is no longer compulsory.",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "Students who stay up completing homework can use the extra time to rest, reducing exhaustion.",
+                "correct or not": true,
+                "option number": 4
+              }
+            ],
+            "explanation": "The answer explains why the change matters to an affected group.",
+            "section": "Guided practice",
+            "id": "substantives-2-4-p006",
+            "page number": 6,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "writing",
+            "question": "For your homework argument, complete: “This matters to students with overloaded schedules because ______.” Add how large, likely or lasting the benefit could be.",
+            "model answer": "This matters to students who regularly miss sleep because having time to rest may reduce exhaustion. It is more likely where homework was the reason they stayed up, rather than another responsibility.",
+            "rubric": [
+              "Identify who benefits.",
+              "Explain why the consequence matters.",
+              "Justify one claim about size, likelihood or duration."
+            ],
+            "explanation": "There is more than one reasonable answer. Compare your reasoning with the example and use the checklist to revise your response.",
+            "section": "Guided practice",
+            "id": "substantives-2-4-p007",
+            "page number": 7,
+            "xp": 0
+          },
+          {
+            "type": "mcq",
+            "question": "Which statement best explains impacting?",
+            "options": [
+              {
+                "option text": "Showing who is helped or harmed and why that consequence matters.",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "Naming the policy immediately before the conclusion.",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "Repeating the label after every step in the argument.",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "Describing the stakeholder without discussing any consequence.",
+                "correct or not": false,
+                "option number": 4
+              }
+            ],
+            "explanation": "An impact explains the significance of a consequence, beyond naming the change or the group.",
+            "section": "Independent practice",
+            "id": "substantives-2-4-p008",
+            "page number": 8,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "If banning homework lets overloaded students rest, which impacts could be explained?",
+            "options": [
+              {
+                "option text": "A better chance of concentrating after adequate rest",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "Improved wellbeing for some students",
+                "correct or not": true,
+                "option number": 2
+              },
+              {
+                "option text": "The removal of compulsory assignments",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "Guaranteed perfect test results",
+                "correct or not": false,
+                "option number": 4
+              },
+              {
+                "option text": "Reduced exhaustion",
+                "correct or not": true,
+                "option number": 5
+              }
+            ],
+            "explanation": "The first three describe meaningful possible consequences. The fourth overclaims; the fifth names the policy.",
+            "section": "Independent practice",
+            "id": "substantives-2-4-p009",
+            "page number": 9,
+            "number of options": 5,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "If a uniform ban gives students meaningful freedom of expression, which impacts could be explained?",
+            "options": [
+              {
+                "option text": "Some students become more comfortable expressing their interests.",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "Students may gain confidence in making personal choices.",
+                "correct or not": true,
+                "option number": 2
+              },
+              {
+                "option text": "Every form of social pressure disappears.",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "The school removes its uniform requirement.",
+                "correct or not": false,
+                "option number": 4
+              },
+              {
+                "option text": "Some students feel more recognised as individuals.",
+                "correct or not": true,
+                "option number": 5
+              }
+            ],
+            "explanation": "These are possible benefits to explain and qualify. The policy does not erase all pressure.",
+            "section": "Independent practice",
+            "id": "substantives-2-4-p010",
+            "page number": 10,
+            "number of options": 5,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "If feedback helps a teacher address a learning gap, which impacts could follow?",
+            "options": [
+              {
+                "option text": "Some students are more willing to ask for help when they see useful responses.",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "Every student immediately achieves the same score.",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "Students submit a feedback form.",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "Students may feel more confident trying similar work.",
+                "correct or not": true,
+                "option number": 4
+              },
+              {
+                "option text": "Students understand the affected topic better.",
+                "correct or not": true,
+                "option number": 5
+              }
+            ],
+            "explanation": "The first three concern learning and confidence. The score claim is too broad, while the form is an earlier action.",
+            "section": "Independent practice",
+            "id": "substantives-2-4-p011",
+            "page number": 11,
+            "number of options": 5,
+            "xp": 5
+          },
+          {
+            "type": "writing",
+            "question": "For banning homework, write three possible impacts of giving students with overloaded schedules more time to rest.",
+            "model answer": "Students may feel less exhausted. Adequate rest can make concentrating in school easier. Having time to recover may also improve wellbeing. These benefits depend on their existing workload and how the extra time is used.",
+            "rubric": [
+              "Give three distinct consequences.",
+              "Connect each to rest or reduced overload.",
+              "Avoid claiming every student benefits equally."
+            ],
+            "explanation": "There is more than one reasonable answer. Compare your reasoning with the example and use the checklist to revise your response.",
+            "section": "Independent practice",
+            "id": "substantives-2-4-p012",
+            "page number": 12,
+            "xp": 0
+          },
+          {
+            "type": "writing",
+            "question": "For banning school uniforms, write three possible impacts of giving students meaningful clothing choices.",
+            "model answer": "Some students may feel their identity is recognised, become more comfortable expressing their interests, and gain confidence making personal choices. These effects may be smaller where cost or peer pressure limits the choices available.",
+            "rubric": [
+              "Give three distinguishable consequences.",
+              "Explain who could experience them.",
+              "Recognise limits rather than assume universal effects."
+            ],
+            "explanation": "There is more than one reasonable answer. Compare your reasoning with the example and use the checklist to revise your response.",
+            "section": "Independent practice",
+            "id": "substantives-2-4-p013",
+            "page number": 13,
+            "xp": 0
+          },
+          {
+            "type": "writing",
+            "question": "For a teacher feedback system, write three possible impacts of successfully addressing students' learning difficulties.",
+            "model answer": "Students can understand the topic more clearly, feel more confident attempting similar work, and become more willing to raise difficulties because they have seen feedback used constructively. These depend on useful changes, not just on collecting scores.",
+            "rubric": [
+              "Give three consequences beyond collecting feedback.",
+              "Connect them to improved teaching.",
+              "Distinguish a possible benefit from a guaranteed one."
+            ],
+            "explanation": "There is more than one reasonable answer. Compare your reasoning with the example and use the checklist to revise your response.",
+            "section": "Independent practice",
+            "id": "substantives-2-4-p014",
+            "page number": 14,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Feedback on guided practice",
+            "header1": "Feedback on guided practice",
+            "content1": "B identifies a consequence and why it matters. The benefit depends on the students’ current workload and how they use the time. Your extension should explain a reason, not just say the impact is “big” or “likely”.",
+            "extension": false,
+            "id": "substantives-2-4-p015",
+            "page number": 15,
+            "xp": 0
+          },
+          {
+            "type": "reflection",
+            "section": "Before the next lesson",
+            "question": "Add an impact to your uniform argument, then read all four parts together. Finally, try a new argument on “This House would make public transport free”.\n\n1. ",
+            "model answer": "Return to the relevant explanation or worked example, then revise your own answer. Different arguments can be reasonable if the links are explained.",
+            "rubric": [
+              "Answer each part of the task.",
+              "Use the skill from this lesson.",
+              "Explain rather than only state a claim."
+            ],
+            "explanation": "This is a reflection task. Save your response and use it when continuing to the next lesson.",
+            "id": "substantives-2-4-p016",
+            "page number": 16,
+            "xp": 0
+          }
+        ]
+      }
+    ]
+  },
+  "rebuttals": {
+    "id": "rebuttals",
+    "name": "Rebuttals",
+    "unit code": 3,
+    "description": "This unit teaches you the use and formats of rebuttals.",
+    "total lessons": 1,
+    "progress": 0,
+    "lessons": [
+      {
+        "id": "rebuttals-3-1",
+        "lesson number": "3.1",
+        "lesson name": "Rebuttals in Debates",
+        "number of pages": 20,
+        "pages progress": 0,
+        "pages": [
+          {
+            "type": "content",
+            "section": "Start with a question",
+            "header1": "Start with a question",
+            "content1": "Your opponent says grades motivate children to learn. Is “I disagree” enough to disprove the argument?",
+            "extension": false,
+            "id": "rebuttals-3-1-p001",
+            "page number": 1,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "Explanation",
+            "content1": "In a debate, we cannot present only our arguments as though the other side has said nothing. We need to respond to the claims made by our opponents so that we can take down their arguments to win the debate. We do this through rebuttals.",
+            "extension": false,
+            "id": "rebuttals-3-1-p002",
+            "page number": 2,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "What is a rebuttal?",
+            "content1": "A rebuttal is a direct response to an opponent's argument that explains why their claim is flawed, weak, or less important than your own.\n\nThis is often done through this structure:\n\n1. Not true - Explain why the opponent’s claim is fundamentally untrue.\n\n2. Even if - Explain why even if part of the opponent’s claim is true, the final effect that they claim is still untrue.\n\n3. So what - Explain why that, even if everything they claim still occurs, their final impact still matters less than the impact that you present on your side.\n\nYou do not have to use all three layers in every rebuttal. Choose the ones that help you respond to the actual argument.",
+            "extension": false,
+            "id": "rebuttals-3-1-p003",
+            "page number": 3,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Explanation",
+            "header1": "Extension: Furthermore",
+            "content1": "Sometimes, there can still be an additional fourth tier - Furthermore. If we can claim that their argument actually benefits our side or that their negative impact happens on their side (and is furthermore worse on their side of the house), then we can effectively use our opponent’s argument against them. This is often difficult to justify and not always applicable for all arguments.",
+            "extension": true,
+            "id": "rebuttals-3-1-p004",
+            "page number": 4,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Worked example",
+            "header1": "Worked example",
+            "content1": "Let’s look at an example of a rebuttal:\n\nMotion: “This House Would abolish grading in primary schools”.\n\nFor this example, abolishing grades means replacing numerical or letter grades with descriptive feedback, rather than stopping assessment altogether.\n\nSuppose you are on proposition. Opp argues “Grades allow children to become better learners as they are more motivated to improve or change when receiving concrete grading.”\n\nA possible response to this argument could be:",
+            "extension": false,
+            "id": "rebuttals-3-1-p005",
+            "page number": 5,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Worked example",
+            "header1": "Worked example",
+            "content1": "1. Not true - Some primary school children may respond to grades differently from older students. Rather than encouraging change or encouraging children to learn from mistakes, grading at a young age could create more stress on a child when they are not achieving perfection/not showing improvement. This also encourages parents to place higher expectations on children’s learning when their learning is represented by a score. Rather than focusing on building fundamental skills, especially in primary school, some children may develop a dislike of learning as grading and tests increase their academic pressure at a young age, making learning harder.\n\n2. Even if some children are inspired to work harder, that does not necessarily make them better learners. Some may fear imperfection and mistakes rather than approaching school as a learning experience, and learn that chasing the last mark is more important than understanding their mistakes.",
+            "extension": false,
+            "id": "rebuttals-3-1-p006",
+            "page number": 6,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Worked example",
+            "header1": "Worked example",
+            "content1": "3. So what? The fundamental purpose of primary education is not for children to already be top scorers or chasing perfection. Rather, it serves as a space before secondary education for children to develop a range of skills and understand the fundamentals of subjects which they only cover in depth in secondary school. Realistically even if a child is a “perfect scorer” in primary school they are not guaranteed to succeed in secondary school and beyond later in life, given that the content and materials are fundamentally different. Thus we can argue that a willingness to learn and a healthy attitude towards mistakes matter more than a short-term improvement in test scores.",
+            "extension": false,
+            "id": "rebuttals-3-1-p007",
+            "page number": 7,
+            "xp": 0
+          },
+          {
+            "type": "matching",
+            "question": "Opponent: “Uniforms stop bullying because students cannot compare clothes.” Match each response to the layer it mainly uses.",
+            "options": [
+              {
+                "option text": "Even if clothing differences shrink, students may compare shoes and bags, limiting the protection.",
+                "correct match": "Even if",
+                "option number": 1
+              },
+              {
+                "option text": "Bullying can also be about accents or interests, so matching clothes alone does not stop it.",
+                "correct match": "Not true",
+                "option number": 2
+              },
+              {
+                "option text": "Even if pressure falls, compare that protection with the value of students' expression.",
+                "correct match": "So what",
+                "option number": 3
+              }
+            ],
+            "targets": [
+              "Even if",
+              "Not true",
+              "So what"
+            ],
+            "explanation": "The layers challenge the starting claim, the later result or the relative importance. In practice some responses overlap.",
+            "section": "Guided practice",
+            "id": "rebuttals-3-1-p008",
+            "page number": 8,
+            "number of options": 3,
+            "xp": 5
+          },
+          {
+            "type": "mcq",
+            "question": "Which response is a rebuttal?",
+            "options": [
+              {
+                "option text": "Explaining a weakness in an opposing argument and why it matters.",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "Asking the judge to prefer your team's speaking style.",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "Giving an unrelated new benefit so the judge has more material.",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "Restating your own label after the opponent has spoken.",
+                "correct or not": false,
+                "option number": 4
+              }
+            ],
+            "explanation": "A rebuttal directly engages with the opponent's reasoning.",
+            "section": "Independent practice",
+            "id": "rebuttals-3-1-p009",
+            "page number": 9,
+            "number of options": 4,
+            "xp": 5
+          },
+          {
+            "type": "ordering",
+            "question": "Arrange these layers of a rebuttal about grades in the order taught here.",
+            "options": [
+              {
+                "option text": "Even if scores motivate effort, effort spent chasing marks need not improve understanding.",
+                "correct order": 2,
+                "option number": 1
+              },
+              {
+                "option text": "So what: explain why lasting willingness to learn can matter more than a short-term score gain.",
+                "correct order": 3,
+                "option number": 2
+              },
+              {
+                "option text": "Not true: some children feel discouraged rather than motivated by a low score.",
+                "correct order": 1,
+                "option number": 3
+              }
+            ],
+            "explanation": "The layers move from challenging the premise to questioning the result and comparing importance. Not every rebuttal needs all three.",
+            "section": "Independent practice",
+            "id": "rebuttals-3-1-p010",
+            "page number": 10,
+            "number of options": 3,
+            "xp": 5
+          },
+          {
+            "type": "ordering",
+            "question": "Order these layers of a response to “uniforms remove clothing pressure”.",
+            "options": [
+              {
+                "option text": "So what: compare the size of that protection with the value of meaningful expression.",
+                "correct order": 3,
+                "option number": 1
+              },
+              {
+                "option text": "Even if differences are reduced, pressure can move to shoes or bags.",
+                "correct order": 2,
+                "option number": 2
+              },
+              {
+                "option text": "Not true: students can still compare clothing accessories.",
+                "correct order": 1,
+                "option number": 3
+              }
+            ],
+            "explanation": "This is the teaching framework, rather than a compulsory script for every response.",
+            "section": "Independent practice",
+            "id": "rebuttals-3-1-p011",
+            "page number": 11,
+            "number of options": 3,
+            "xp": 5
+          },
+          {
+            "type": "ordering",
+            "question": "Order these layers of a response to “every zoo visit protects wildlife”.",
+            "options": [
+              {
+                "option text": "So what: compare the demonstrated conservation benefit with the animal-welfare harm.",
+                "correct order": 3,
+                "option number": 1
+              },
+              {
+                "option text": "Not true: visitors do not all learn or respond in the same way.",
+                "correct order": 1,
+                "option number": 2
+              },
+              {
+                "option text": "Even if visitors learn facts, that does not ensure they act to protect wildlife.",
+                "correct order": 2,
+                "option number": 3
+              }
+            ],
+            "explanation": "Each layer challenges a different part of the reasoning.",
+            "section": "Independent practice",
+            "id": "rebuttals-3-1-p012",
+            "page number": 12,
+            "number of options": 3,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "Opposition says “grades motivate every child to learn”. Which are relevant Not true responses?",
+            "options": [
+              {
+                "option text": "Some children interpret a low score as proof they cannot improve.",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "A score may increase anxiety rather than encourage another attempt.",
+                "correct or not": true,
+                "option number": 2
+              },
+              {
+                "option text": "Even motivated revision may focus on memorisation rather than understanding.",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "Curiosity matters more than a single test result.",
+                "correct or not": false,
+                "option number": 4
+              },
+              {
+                "option text": "A child may care more about the teacher's comments than the numerical mark.",
+                "correct or not": true,
+                "option number": 5
+              }
+            ],
+            "explanation": "The first three challenge the claim about motivation. The fourth compares importance, and the fifth accepts motivation but challenges its effect.",
+            "section": "Independent practice",
+            "id": "rebuttals-3-1-p013",
+            "page number": 13,
+            "number of options": 5,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "Opposition says “uniforms stop bullying because students cannot compare clothes”. Which directly challenge that premise?",
+            "options": [
+              {
+                "option text": "Bullying may concern accents or interests rather than clothes.",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "Even less bullying may not guarantee better grades.",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "Expression matters more than a small reduction in pressure.",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "Students may still compare shoes and bags.",
+                "correct or not": true,
+                "option number": 4
+              },
+              {
+                "option text": "Matching clothing does not remove every basis for comparison.",
+                "correct or not": true,
+                "option number": 5
+              }
+            ],
+            "explanation": "These challenge the claim that uniforms remove comparison or stop bullying. The other options address different stages or priorities.",
+            "section": "Independent practice",
+            "id": "rebuttals-3-1-p014",
+            "page number": 14,
+            "number of options": 5,
+            "xp": 5
+          },
+          {
+            "type": "multi-select",
+            "question": "Opposition says “all visitors become interested in conservation after visiting a zoo”. Which are relevant Not true responses?",
+            "options": [
+              {
+                "option text": "Some visitors focus on entertainment rather than conservation information.",
+                "correct or not": true,
+                "option number": 1
+              },
+              {
+                "option text": "Even interested visitors may not change their behaviour.",
+                "correct or not": false,
+                "option number": 2
+              },
+              {
+                "option text": "Animal welfare should take priority over entertainment.",
+                "correct or not": false,
+                "option number": 3
+              },
+              {
+                "option text": "Visitors differ in their reasons for attending.",
+                "correct or not": true,
+                "option number": 4
+              },
+              {
+                "option text": "Exposure to an exhibition does not show that every visitor becomes interested.",
+                "correct or not": true,
+                "option number": 5
+              }
+            ],
+            "explanation": "The first three challenge the universal interest claim. The fourth accepts interest but challenges later action; the fifth compares priorities.",
+            "section": "Independent practice",
+            "id": "rebuttals-3-1-p015",
+            "page number": 15,
+            "number of options": 5,
+            "xp": 5
+          },
+          {
+            "type": "writing",
+            "question": "You are Proposition on abolishing numerical grades. Rebut “grades motivate every child to learn”.",
+            "model answer": "Some children may see a low mark as proof they cannot succeed, rather than a reason to try again. A score also does not tell them what to improve. Descriptive feedback could identify a next step, so Opposition must explain why a numerical grade is needed for motivation.",
+            "rubric": [
+              "Restate or directly address the actual claim.",
+              "Explain a relevant weakness.",
+              "Connect it to the debate without claiming all children react alike."
+            ],
+            "explanation": "There is more than one reasonable answer. Compare your reasoning with the example and use the checklist to revise your response.",
+            "section": "Independent practice",
+            "id": "rebuttals-3-1-p016",
+            "page number": 16,
+            "xp": 0
+          },
+          {
+            "type": "writing",
+            "question": "You are Proposition on banning zoos. Rebut “zoo visits teach facts, which guarantees that visitors protect wildlife”.",
+            "model answer": "Even if visitors learn facts, that does not guarantee later action. They may enjoy the visit without changing purchases, donating or supporting conservation. Opposition needs to explain that next step before claiming a guaranteed conservation benefit.",
+            "rubric": [
+              "Engage with the claimed link.",
+              "Explain why learning and action are different.",
+              "Avoid denying all possible conservation benefits."
+            ],
+            "explanation": "There is more than one reasonable answer. Compare your reasoning with the example and use the checklist to revise your response.",
+            "section": "Independent practice",
+            "id": "rebuttals-3-1-p017",
+            "page number": 17,
+            "xp": 0
+          },
+          {
+            "type": "writing",
+            "question": "You are Proposition on banning homework. Rebut “homework builds responsibility, so children cannot learn responsibility without it”.",
+            "model answer": "Even if homework gives practice at meeting deadlines, it is not the only way to learn responsibility. Students can take responsibility for classroom tasks or commitments outside school. Opposition must explain why those alternatives cannot provide similar learning.",
+            "rubric": [
+              "Identify the unsupported necessity claim.",
+              "Give a relevant alternative and explain it.",
+              "Return to why homework is not the only route."
+            ],
+            "explanation": "There is more than one reasonable answer. Compare your reasoning with the example and use the checklist to revise your response.",
+            "section": "Independent practice",
+            "id": "rebuttals-3-1-p018",
+            "page number": 18,
+            "xp": 0
+          },
+          {
+            "type": "content",
+            "section": "Feedback on guided practice",
+            "header1": "Feedback on guided practice",
+            "content1": "A—Not true; B—Even if; C—So what. In real debates these can overlap. What matters is that you identify which part of the argument you are challenging and explain the reason.",
+            "extension": false,
+            "id": "rebuttals-3-1-p019",
+            "page number": 19,
+            "xp": 0
+          },
+          {
+            "type": "reflection",
+            "section": "Before the next lesson",
+            "question": "Return to your uniform argument. Write one reasonable opposing claim, then choose a rebuttal approach and respond to it.\n\n1. ",
+            "model answer": "Return to the relevant explanation or worked example, then revise your own answer. Different arguments can be reasonable if the links are explained.",
+            "rubric": [
+              "Answer each part of the task.",
+              "Use the skill from this lesson.",
+              "Explain rather than only state a claim."
+            ],
+            "explanation": "This is a reflection task. Save your response and use it when continuing to the next lesson.",
+            "id": "rebuttals-3-1-p020",
+            "page number": 20,
+            "xp": 0
+          }
+        ]
+      }
+    ]
+  },
+  "advanced-skills": {
+    "id": "advanced-skills",
+    "name": "Advanced Skills",
+    "unit code": 4,
+    "description": "Clashes and weighing will be added here.",
+    "status": "coming-soon",
+    "total lessons": 0,
+    "progress": 0,
+    "lessons": [],
+    "roadmap": [
+      "4.1: Clashes",
+      "4.2: Weighing"
+    ]
+  }
 }

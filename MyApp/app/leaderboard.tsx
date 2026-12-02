@@ -82,7 +82,7 @@ export default function LeaderboardScreen() {
         </View>
 
         <Text style={styles.footerText}>
-          Complete courses, read general knowledge pages, and submit cases for practice motions to gain xp!
+          Complete lessons, read general knowledge pages, and submit cases for practice motions to gain xp!
         </Text>
       </ScrollView>
     </SafeAreaView>

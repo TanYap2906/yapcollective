@@ -10,7 +10,17 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npm install
    ```
 
-2. Start the app
+2. Create your local environment file
+
+   Copy `.env.example` to `.env`, then replace the placeholder values with your own keys.
+
+   ```bash
+   copy .env.example .env
+   ```
+
+   Expo inlines variables that start with `EXPO_PUBLIC_` into the app bundle. Do not commit `.env`.
+
+3. Start the app
 
    ```bash
    npx expo start
