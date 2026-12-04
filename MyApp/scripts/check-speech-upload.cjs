@@ -48,7 +48,9 @@ function load({ platform = 'android', host = '192.168.1.20:8081', override, dev 
   const apiExports = {};
   vm.runInNewContext(compile('services/api.ts'), { ...context, exports: apiExports });
   const originalRequire = context.require;
-  context.require = name => name === './api' ? apiExports : originalRequire(name);
+  context.require = name => name === './api' ? apiExports : name === './firebase'
+    ? { firebaseAuth: () => ({ authStateReady: async () => {}, currentUser: { getIdToken: async () => 'test-user-token' } }) }
+    : originalRequire(name);
   vm.runInNewContext(compile('services/speech.ts'), context);
   return { ...exports, calls };
 }
@@ -61,6 +63,7 @@ function load({ platform = 'android', host = '192.168.1.20:8081', override, dev 
     const uri = platform === 'web' ? 'blob:recording' : `file:///recording.${platform === 'android' ? 'm4a' : 'wav'}`;
     assert.equal(await client.transcribeSpeech(uri), 'Test argument.');
     assert.equal(client.calls[0].url, platform === 'web' ? '/api/transcribe' : 'http://192.168.1.20:8081/api/transcribe');
+    assert.equal(client.calls[0].options.headers.Authorization, 'Bearer test-user-token');
   }
   for (const [config, expected] of [
     [{ host: '192.168.1.20:8090' }, 'http://192.168.1.20:8090/api/transcribe'],

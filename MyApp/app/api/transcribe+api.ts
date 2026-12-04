@@ -1,7 +1,14 @@
+import { verifiedUser, UserDataError } from '../../server/accountRepository';
+
 const MAX_AUDIO_BYTES = 25 * 1024 * 1024;
 const TYPES = /\.(flac|mp3|mp4|mpeg|mpga|m4a|ogg|wav|webm)$/i;
 
 export async function POST(request: Request) {
+  try { await verifiedUser(request); }
+  catch (error) {
+    return Response.json({ error: error instanceof UserDataError ? error.message : 'Sign-in could not be verified.' },
+      { status: error instanceof UserDataError ? error.status : 503, headers: { 'Cache-Control': 'no-store' } });
+  }
   const key = process.env.GROQ_API_KEY?.trim();
   if (!key) return Response.json({ error: 'Speech server is missing GROQ_API_KEY. Add it to .env and restart Expo.' }, { status: 503 });
   if (Number(request.headers.get('content-length')) > MAX_AUDIO_BYTES + 65536) {
@@ -57,3 +64,4 @@ export async function POST(request: Request) {
     return Response.json({ error: 'The speech service timed out or could not be reached. Please try again.' }, { status: 504 });
   }
 }
+

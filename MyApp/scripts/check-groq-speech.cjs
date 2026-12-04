@@ -5,9 +5,11 @@ const ts = require('typescript');
 const source = fs.readFileSync('app/api/transcribe+api.ts', 'utf8');
 const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
 
-function loadRoute(key, fetchImpl) {
+function loadRoute(key, fetchImpl, authorized = true) {
   const exports = {};
+  class UserDataError extends Error { constructor(message, status) { super(message); this.status = status; } }
   vm.runInNewContext(compiled, { exports, process: { env: { GROQ_API_KEY: key } }, fetch: fetchImpl,
+    require: () => ({ UserDataError, verifiedUser: async () => { if (!authorized) throw new UserDataError('Please sign in.', 401); return { uid: 'test-user' }; } }),
     Request, Response, FormData, AbortSignal });
   return exports.POST;
 }
@@ -19,6 +21,7 @@ function request(bytes = 'audio', name = 'test.wav') {
 (async () => {
   let calls = 0;
   const never = () => { calls++; throw new Error('Unexpected upstream request'); };
+  assert.equal((await loadRoute('fake-key', never, false)(request())).status, 401);
   assert.equal((await loadRoute('', never)(request())).status, 503);
   assert.equal((await loadRoute('fake-key', never)(request(''))).status, 400);
   assert.equal((await loadRoute('fake-key', never)(request('audio', 'test.3gp'))).status, 400);

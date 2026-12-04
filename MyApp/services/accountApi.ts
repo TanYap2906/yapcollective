@@ -15,9 +15,9 @@ export async function accountRequest<T>(operation?: string, payload?: unknown, s
       method: operation ? 'POST' : 'GET',
       headers: { Authorization: `Bearer ${token}`, ...(operation ? { 'Content-Type': 'application/json' } : {}) },
       body: operation ? JSON.stringify({ operation, payload }) : undefined,
-      signal: AbortSignal.timeout(operation === 'judgeMotion' ? 120000 : 30000),
+      signal: AbortSignal.timeout(operation === 'judgeMotion' ? 180000 : 90000),
     });
-  } catch { throw new AccountError('Could not reach your account server. Keep Expo running and check your connection. Your saved data has not been deleted.', 'account/network'); }
+  } catch { throw new AccountError('Could not reach your account server. Check your connection and try again; the server may be waking up. Your saved data has not been deleted.', 'account/network'); }
   const result = await response.json().catch(() => null);
   if (!response.ok) throw new AccountError(result?.error ?? 'Your account could not be loaded. Please try again.', result?.code);
   return result as T;
