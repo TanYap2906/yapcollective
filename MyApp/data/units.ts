@@ -54,8 +54,8 @@ export type Unit = {
   status?: 'coming-soon';
 };
 
-export const unitData = rawData as unknown as Record<string, UnitContent>;
-export const units: Unit[] = Object.values(unitData).map((unit) => ({
+export let unitData = rawData as unknown as Record<string, UnitContent>;
+const summarizeUnits = (data: Record<string, UnitContent>): Unit[] => Object.values(data).map((unit) => ({
   id: unit.id,
   number: unit['unit code'],
   title: unit.name,
@@ -63,6 +63,12 @@ export const units: Unit[] = Object.values(unitData).map((unit) => ({
   description: unit.description,
   status: unit.status,
 }));
+export let units = summarizeUnits(unitData);
+
+export function replaceUnitData(data: Record<string, UnitContent>) {
+  unitData = data;
+  units = summarizeUnits(data);
+}
 
 export function getUnitById(unitId?: string | string[]) {
   const id = Array.isArray(unitId) ? unitId[0] : unitId;

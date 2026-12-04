@@ -1,556 +1,147 @@
-import { getUnitProgress } from '@/storage/learning';
-import { Ionicons } from '@expo/vector-icons';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  Animated,
-  Pressable,
-  SafeAreaView,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
+import { ActivityIndicator, Alert, Animated, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { Halftone, ComicBackdrop, ComicHeading } from '@/components/Comic';
+import { comic } from '@/components/comicTheme';
+import { LearningProgressBar } from '@/components/LearningProgressBar';
 import { UserProfileBadge } from '@/components/UserProfileBadge';
+import { getLearningOverview } from '@/storage/learning';
+import { getCurrentUser, type UserProfile } from '@/storage/database';
 import { units } from '@/data/units';
-import {
-  getCurrentUser,
-  UserProfile,
-} from '@/storage/database';
+import { useContent } from '@/services/content';
+import { featuredContent } from '@/data/contentTypes';
 
-const drawerWidth = 340;
-
+type Overview = Awaited<ReturnType<typeof getLearningOverview>>;
+const drawerWidth = 320;
 export default function HomeScreen() {
+  const catalog = useContent();
+  const gk = featuredContent(catalog.gk);
+  const motion = featuredContent(catalog.motions);
   const router = useRouter();
-  const [user, setUser] = useState<UserProfile | null>(null);
-  const [unitProgresses, setUnitProgresses] = useState<Record<string, number>>({});
+  const { width } = useWindowDimensions();
+  const [state, setState] = useState<{ user: UserProfile; learning: Overview } | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const drawerX = useRef(new Animated.Value(-drawerWidth)).current;
-
-  useFocusEffect(
-    useCallback(() => {
-      let isActive = true;
-
-      async function loadUser() {
-      const savedUser = await getCurrentUser();
-
-      if (!isActive) {
-        return;
-      }
-
-      if (savedUser) {
-        setUser(savedUser);
-        await loadUnitProgresses(savedUser.uid);
-      } else {
-        router.replace('/login');
-      }
-    }
-
-      loadUser();
-
-      return () => {
-        isActive = false;
-      };
-    }, [router])
-  );
-
+  const [drawerX] = useState(() => new Animated.Value(-drawerWidth));
+  useFocusEffect(useCallback(() => {
+    let active = true;
+    (async () => {
+      const user = await getCurrentUser();
+      if (!user) { router.replace('/login'); return; }
+      const learning = await getLearningOverview(user.uid);
+      if (active) setState({ user, learning });
+    })().catch(() => { if (active) Alert.alert('Could not load progress', 'Please reopen the home screen to try again.'); });
+    return () => { active = false; };
+  }, [router, catalog]));
   useEffect(() => {
-    Animated.timing(drawerX, {
-      duration: 280,
-      toValue: isDrawerOpen ? 0 : -drawerWidth,
-      useNativeDriver: true,
-    }).start();
+    const animation = Animated.timing(drawerX, { duration: 240, toValue: isDrawerOpen ? 0 : -drawerWidth, useNativeDriver: true });
+    animation.start(); return () => animation.stop();
   }, [drawerX, isDrawerOpen]);
-
-  const loadUnitProgresses = async (userId: string) => {
-    const entries = await Promise.all(
-      units.map(async (unit) => [unit.id, await getUnitProgress(userId, unit.id)] as const)
-    );
-
-    setUnitProgresses(Object.fromEntries(entries));
-  };
-
-  const openUnit = (unitId: string) => {
-    setIsDrawerOpen(false);
-    router.push({
-      pathname: '/unit',
-      params: { unitId },
-    });
-  };
-
-  if (!user) {
-    return (
-      <SafeAreaView style={styles.container}>
-        <View style={styles.centerContent}>
-          <Text style={styles.loadingText}>Loading...</Text>
-        </View>
-      </SafeAreaView>
-    );
-  }
-
-  const firstName = user.fullName.split(' ')[0] || user.fullName;
-  const initials = getInitials(user.fullName);
-  const featuredUnit =
-    units.find((unit) => unit.totalLessons > 0 && (unitProgresses[unit.id] ?? 0) < 100) ?? units.filter((unit) => unit.totalLessons > 0).slice(-1)[0];
-  const featuredProgress = unitProgresses[featuredUnit.id] ?? 0;
-
-  return (
-    <SafeAreaView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={styles.topBar}>
-          <TouchableOpacity
-            style={styles.iconButton}
-            activeOpacity={0.8}
-            onPress={() => setIsDrawerOpen(true)}
-          >
-            <Ionicons name="menu" size={36} color="#cb8ba6" />
-          </TouchableOpacity>
-
-          <UserProfileBadge initials={initials} profileImageUri={user.profileImageUri} xp={user.xp ?? 0} />
-        </View>
-
-        <View style={styles.greetingBlock}>
-          <Text style={styles.greeting}>Good Morning,</Text>
-          <Text style={styles.username}>{firstName}</Text>
-        </View>
-
-        <View style={styles.unitsCard}>
-          <Text style={styles.sectionTitle}>Units & Practice</Text>
-
-          <View style={styles.lessonCard}>
-            <View style={styles.lessonHeader}>
-              <View style={styles.lessonNumber}>
-                <Text style={styles.lessonNumberText}>{featuredUnit.number}</Text>
-              </View>
-              <Text style={styles.lessonTitle}>{featuredUnit.title}</Text>
-            </View>
-
-            <ProgressBar progress={featuredProgress} trackStyle={styles.progressTrack} />
-            <Text style={styles.progressText}>{featuredProgress}% completed</Text>
-          </View>
-
-          <TouchableOpacity
-            style={styles.pillButton}
-            activeOpacity={0.85}
-            onPress={() => openUnit(featuredUnit.id)}
-          >
-            <Text style={styles.pillButtonText}>Enter Unit</Text>
-            <Ionicons name="arrow-forward" size={18} color="#64385c" />
-          </TouchableOpacity>
-        </View>
-
-        <View style={styles.gkCard}>
-          <Text style={styles.smallHeading}>{"This week's general knowledge topic is:"}</Text>
-          <View style={styles.topicBox}>
-            <Text style={styles.topicText}>Historical Dictatorships</Text>
-          </View>
-          <TouchableOpacity
-            style={styles.smallPillButton}
-            activeOpacity={0.85}
-            onPress={() => router.push('/gk')}
-          >
-            <Text style={styles.smallPillText}>Learn More</Text>
-            <Ionicons name="arrow-forward" size={15} color="#f9eeee" />
-          </TouchableOpacity>
-        </View>
-
-        <View style={styles.motionCard}>
-          <Text style={styles.motionHeading}>{"This week's practice motion is:"}</Text>
-          <View style={styles.motionBox}>
-            <Text style={styles.motionText}>THS amnesty for dictators</Text>
-          </View>
-          <TouchableOpacity
-            style={styles.motionPillButton}
-            activeOpacity={0.85}
-            onPress={() => router.push('/motion')}
-          >
-            <Text style={styles.motionPillText}>Info Slide</Text>
-            <Ionicons name="arrow-forward" size={15} color="#64385c" />
-          </TouchableOpacity>
-        </View>
-
-        <Text style={styles.rewardText}>Log in daily for extra rewards!</Text>
-      </ScrollView>
-
-      {isDrawerOpen && (
-        <Pressable style={styles.scrim} onPress={() => setIsDrawerOpen(false)} />
-      )}
-
-      <Animated.View style={[styles.drawer, { transform: [{ translateX: drawerX }] }]}>
-        <View style={styles.drawerTopBar}>
-          <TouchableOpacity style={styles.iconButton} activeOpacity={0.8} onPress={() => setIsDrawerOpen(false)}>
-            <Ionicons name="close-circle-outline" size={34} color="#64385c" />
-          </TouchableOpacity>
-          <UserProfileBadge initials={initials} profileImageUri={user.profileImageUri} xp={user.xp ?? 0} />
-        </View>
-
-        <Text style={styles.drawerTitle}>Menu</Text>
-
-        <View style={styles.drawerNav}>
-          <DrawerNavItem
-            icon="library-outline"
-            label="Units & Lessons"
-            onPress={() => {
-              setIsDrawerOpen(false);
-              router.push('/unit-dashboard');
-            }}
-          />
-          <DrawerNavItem
-            icon="trophy-outline"
-            label="Leaderboard"
-            onPress={() => {
-              setIsDrawerOpen(false);
-              router.push('/leaderboard');
-            }}
-          />
-          <DrawerNavItem
-            icon="options-outline"
-            label="Settings"
-            onPress={() => {
-              setIsDrawerOpen(false);
-              router.push('/settings');
-            }}
-          />
-        </View>
-      </Animated.View>
-    </SafeAreaView>
-  );
-}
-
-type ProgressBarProps = {
-  progress: number;
-  trackStyle: object;
-};
-
-function ProgressBar({ progress, trackStyle }: ProgressBarProps) {
-  const animatedProgress = useRef(new Animated.Value(0)).current;
-
-  useEffect(() => {
-    Animated.timing(animatedProgress, {
-      duration: 650,
-      toValue: progress,
-      useNativeDriver: false,
-    }).start();
-  }, [animatedProgress, progress]);
-
-  return (
-    <View style={trackStyle}>
-      <Animated.View
-        style={[
-          styles.progressFill,
-          {
-            width: animatedProgress.interpolate({
-              inputRange: [0, 100],
-              outputRange: ['0%', '100%'],
-            }),
-          },
-        ]}
-      />
-    </View>
-  );
-}
-
-type DrawerNavItemProps = {
-  icon: keyof typeof Ionicons.glyphMap;
-  label: string;
-  onPress: () => void;
-};
-
-function DrawerNavItem({ icon, label, onPress }: DrawerNavItemProps) {
-  return (
-    <TouchableOpacity style={styles.drawerNavItem} activeOpacity={0.85} onPress={onPress}>
-      <View style={styles.drawerNavIcon}>
-        <Ionicons name={icon} size={24} color="#64385c" />
+  if (!state) return <SafeAreaView style={styles.loading}><ComicBackdrop /><ActivityIndicator color={comic.yellow} /><Text style={styles.loadingText}>Loading...</Text></SafeAreaView>;
+  const { user, learning } = state;
+  const available = units.filter((unit) => unit.totalLessons > 0 && learning.access.units[unit.id]?.unlocked);
+  if (!available.length) return <SafeAreaView style={styles.loading}><ComicBackdrop /><Text style={styles.loadingText}>Loading your unlocked units...</Text><Action label="View Units" onPress={() => router.push('/unit-dashboard')} /></SafeAreaView>;
+  const featured = available.find((unit) => (learning.summaries[unit.id]?.progress ?? 0) < 100)
+    ?? available.find((unit) => unit.id === learning.recentUnitId)
+    ?? available.find((unit) => (learning.summaries[unit.id]?.completedPages ?? 0) > 0 && (learning.summaries[unit.id]?.progress ?? 0) < 100)
+    ?? available.find((unit) => (learning.summaries[unit.id]?.progress ?? 0) < 100)
+    ?? available[available.length - 1];
+  const summary = learning.summaries[featured.id] ?? { totalPages: 0, completedPages: 0, progress: 0, completedLessons: 0 };
+  const progress = summary.totalPages ? summary.completedPages / summary.totalPages * 100 : 0;
+  const initials = user.fullName.split(' ').map((part) => part[0]).join('').slice(0, 2).toUpperCase();
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Good Morning,' : hour < 18 ? 'Good Afternoon,' : 'Good Evening,';
+  const openUnit = () => router.push({ pathname: '/unit', params: { unitId: featured.id } });
+  const navigate = (path: '/unit-dashboard' | '/leaderboard' | '/settings') => { setIsDrawerOpen(false); router.push(path); };
+  return <SafeAreaView style={styles.screen}><ComicBackdrop />
+    <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <View style={styles.topBar}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Open menu" onPress={() => setIsDrawerOpen(true)} style={styles.iconButton}><Ionicons name="menu" size={30} color={comic.yellow} /></Pressable>
+        <UserProfileBadge initials={initials} profileImageUri={user.profileImageUri} xp={user.xp ?? 0} />
       </View>
-      <Text style={styles.drawerNavText}>{label}</Text>
-      <Ionicons name="chevron-forward-circle-outline" size={24} color="#64385c" />
-    </TouchableOpacity>
-  );
+      <View style={styles.greetingBlock}><ComicHeading outline="strong" style={styles.greeting}>{greeting}</ComicHeading><ComicHeading outline="heavy" style={styles.username}>{user.fullName.split(' ')[0]}</ComicHeading></View>
+      <View style={styles.panelGroup}>
+        <ComicHeading outline="strong" style={[styles.sectionTitle, styles.unitsLabel]}>Units & Practice</ComicHeading>
+        <View style={styles.panel}>
+          <View style={styles.lessonContent}>
+            <View style={styles.unitHeading}><View style={styles.unitNumber}><Text style={styles.unitNumberText}>{featured.number}</Text></View><Text style={[styles.lessonTitle, width < 360 && { fontSize: 24, lineHeight: 32 }]}>{featured.title}</Text></View>
+            <LearningProgressBar key={featured.id} progress={progress} label={`${featured.title} completion`} color={comic.red} style={styles.progressTrack} />
+            <View style={styles.actionRow}>
+              <Text style={styles.progressText}>{summary.progress}% completed | {summary.completedPages}/{summary.totalPages} pages</Text>
+              <Action label="Enter Unit" onPress={openUnit} />
+            </View>
+          </View>
+        </View>
+      </View>
+      <View style={styles.panelGroup}>
+        <ComicHeading outline="strong" style={[styles.sectionTitle, styles.weeklyHeader]}>This week&apos;s general knowledge topic is:</ComicHeading>
+        <View style={[styles.panel, styles.knowledgePanel]}>
+          <View style={styles.topicContent}>
+            <View pointerEvents="none" style={styles.knowledgeDots}><Halftone pattern="corner" color="#bc3c28" opacity={0.48} style={{ width: 180, height: 180, right: 0, top: 0 }} /></View>
+            <Text style={[styles.topicTypography, styles.topicTitle, width < 360 && styles.compactTopicTypography]}>{gk.title}</Text>
+            <View style={styles.rightAction}><Action label="Learn More" onPress={() => router.push({ pathname: '/gk', params: { topicId: gk.id } })} /></View>
+          </View>
+        </View>
+      </View>
+      <View style={styles.panelGroup}>
+        <ComicHeading outline="strong" style={[styles.sectionTitle, styles.weeklyHeader]}>This week&apos;s practice motion is:</ComicHeading>
+        <View style={[styles.panel, styles.motionPanel]}>
+          <View style={styles.topicContent}>
+            <View pointerEvents="none" style={styles.motionDots}><Halftone pattern="corner" color={comic.white} opacity={0.4} style={{ width: 180, height: 180, left: 0, bottom: 0, transform: [{ rotate: '180deg' }] }} /></View>
+            <ComicHeading outline="heavy" style={[styles.topicTypography, styles.motionTitle, width < 360 && styles.compactTopicTypography]}>{motion.title}</ComicHeading>
+            <View style={styles.motionFooter}><Action label="Practice" onPress={() => router.push({ pathname: '/motion', params: { motionId: motion.id } })} /></View>
+          </View>
+        </View>
+      </View>
+    </ScrollView>
+    {isDrawerOpen && <Pressable accessibilityRole="button" accessibilityLabel="Close menu" style={styles.scrim} onPress={() => setIsDrawerOpen(false)} />}
+    <Animated.View accessibilityElementsHidden={!isDrawerOpen} importantForAccessibility={isDrawerOpen ? 'auto' : 'no-hide-descendants'} style={[styles.drawer, { transform: [{ translateX: drawerX }] }]}>
+      <View style={styles.drawerTop}><Text style={styles.drawerTitle}>Menu</Text><Pressable accessibilityRole="button" accessibilityLabel="Close menu" onPress={() => setIsDrawerOpen(false)} style={styles.iconButton}><Ionicons name="close" size={30} color={comic.yellow} /></Pressable></View>
+      <DrawerItem label="Units & Lessons" icon="library-outline" onPress={() => navigate('/unit-dashboard')} />
+      <DrawerItem label="Leaderboard" icon="trophy-outline" onPress={() => navigate('/leaderboard')} />
+      <DrawerItem label="Settings" icon="options-outline" onPress={() => navigate('/settings')} />
+    </Animated.View>
+  </SafeAreaView>;
 }
-
-function getInitials(name: string) {
-  return name
-    .split(' ')
-    .map((namePart) => namePart[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
+function Action({ label, onPress }: { label: string; onPress: () => void }) {
+  return <Pressable hitSlop={5} accessibilityRole="button" onPress={onPress} style={({ pressed }) => [styles.action, pressed && { transform: [{ translateX: 2 }, { translateY: 2 }], boxShadow: '1px 1px 0px #171710' }]}><Text style={styles.actionText}>{label}</Text><Ionicons name="arrow-forward" size={18} color={comic.ink} /></Pressable>;
 }
-
+function DrawerItem({ label, icon, onPress }: { label: string; icon: React.ComponentProps<typeof Ionicons>['name']; onPress: () => void }) {
+  return <Pressable accessibilityRole="button" onPress={onPress} style={styles.drawerItem}><Ionicons name={icon} size={26} color={comic.yellow} /><Text style={styles.drawerItemText}>{label}</Text><Ionicons name="chevron-forward" size={20} color={comic.yellow} /></Pressable>;
+}
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#3a2b3e' },
-  centerContent: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  loadingText: { color: '#f9eeee', fontFamily: 'Alata_400Regular', fontSize: 20 },
-  content: {
-    alignSelf: 'center',
-    flexGrow: 1,
-    maxWidth: 430,
-    paddingBottom: 24,
-    paddingHorizontal: 22,
-    paddingTop: 34,
-    width: '100%',
-  },
-  topBar: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 30,
-  },
-  iconButton: {
-    height: 48,
-    justifyContent: 'center',
-    width: 52,
-  },
-  profileButton: {
-    alignItems: 'center',
-    backgroundColor: '#eab8b9',
-    borderRadius: 26,
-    height: 52,
-    justifyContent: 'center',
-    width: 52,
-  },
-  profileInitials: {
-    color: '#3a2b3e',
-    fontFamily: 'Alata_400Regular',
-    fontSize: 18,
-  },
-  greetingBlock: { marginBottom: 34 },
-  greeting: {
-    color: '#eab8b9',
-    fontFamily: 'Alata_400Regular',
-    fontSize: 27,
-    marginBottom: 4,
-  },
-  username: {
-    color: '#f9eeee',
-    fontFamily: 'Alata_400Regular',
-    fontSize: 33,
-    lineHeight: 42,
-  },
-  unitsCard: {
-    backgroundColor: '#cb8ba6',
-    borderRadius: 27,
-    marginBottom: 10,
-    paddingBottom: 12,
-    paddingHorizontal: 11,
-    paddingTop: 8,
-  },
-  sectionTitle: {
-    color: '#3a2b3e',
-    fontFamily: 'Alata_400Regular',
-    fontSize: 27,
-    textAlign: 'center',
-  },
-  lessonCard: {
-    backgroundColor: '#eab8b9',
-    borderRadius: 15,
-    marginTop: 6,
-    padding: 12,
-  },
-  lessonHeader: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: 9,
-    marginBottom: 10,
-  },
-  lessonNumber: {
-    alignItems: 'center',
-    backgroundColor: '#64385c',
-    borderRadius: 24,
-    height: 47,
-    justifyContent: 'center',
-    width: 47,
-  },
-  lessonNumberText: {
-    color: '#f9eeee',
-    fontFamily: 'Alata_400Regular',
-    fontSize: 25,
-  },
-  lessonTitle: {
-    color: '#3a2b3e',
-    fontFamily: 'Alata_400Regular',
-    fontSize: 27,
-  },
-  progressTrack: {
-    backgroundColor: '#cb8ba6',
-    borderRadius: 12,
-    height: 26,
-    overflow: 'hidden',
-  },
-  progressFill: {
-    backgroundColor: '#64385c',
-    borderRadius: 12,
-    height: '100%',
-  },
-  progressText: {
-    alignSelf: 'flex-end',
-    color: '#3a2b3e',
-    fontFamily: 'Alata_400Regular',
-    fontSize: 15,
-    marginTop: 5,
-  },
-  pillButton: {
-    alignItems: 'center',
-    alignSelf: 'flex-end',
-    backgroundColor: '#f9eeee',
-    borderRadius: 16,
-    flexDirection: 'row',
-    gap: 4,
-    justifyContent: 'center',
-    marginTop: 9,
-    paddingHorizontal: 12,
-    paddingVertical: 3,
-  },
-  pillButtonText: {
-    color: '#64385c',
-    fontFamily: 'Alata_400Regular',
-    fontSize: 16,
-  },
-  gkCard: {
-    backgroundColor: '#eab8b9',
-    borderRadius: 22,
-    marginBottom: 10,
-    padding: 12,
-  },
-  smallHeading: {
-    color: '#64385c',
-    fontFamily: 'Alata_400Regular',
-    fontSize: 16,
-    marginBottom: 8,
-    textAlign: 'center',
-  },
-  topicBox: {
-    alignItems: 'center',
-    backgroundColor: '#cb8ba6',
-    borderRadius: 13,
-    justifyContent: 'center',
-    minHeight: 58,
-    paddingHorizontal: 10,
-  },
-  topicText: {
-    color: '#f9eeee',
-    fontFamily: 'Alata_400Regular',
-    fontSize: 25,
-    textAlign: 'center',
-  },
-  smallPillButton: {
-    alignItems: 'center',
-    alignSelf: 'flex-end',
-    backgroundColor: '#64385c',
-    borderRadius: 15,
-    flexDirection: 'row',
-    gap: 4,
-    marginTop: 9,
-    paddingHorizontal: 12,
-    paddingVertical: 3,
-  },
-  smallPillText: {
-    color: '#f9eeee',
-    fontFamily: 'Alata_400Regular',
-    fontSize: 14,
-  },
-  motionCard: {
-    backgroundColor: '#64385c',
-    borderRadius: 22,
-    marginBottom: 18,
-    padding: 12,
-  },
-  motionHeading: {
-    color: '#f9eeee',
-    fontFamily: 'Alata_400Regular',
-    fontSize: 16,
-    marginBottom: 8,
-    textAlign: 'center',
-  },
-  motionBox: {
-    alignItems: 'center',
-    backgroundColor: '#cb8ba6',
-    borderRadius: 13,
-    justifyContent: 'center',
-    minHeight: 57,
-    paddingHorizontal: 10,
-  },
-  motionText: {
-    color: '#f9eeee',
-    fontFamily: 'Alata_400Regular',
-    fontSize: 23,
-    textAlign: 'center',
-  },
-  motionPillButton: {
-    alignItems: 'center',
-    alignSelf: 'flex-end',
-    backgroundColor: '#eab8b9',
-    borderRadius: 15,
-    flexDirection: 'row',
-    gap: 4,
-    marginTop: 9,
-    paddingHorizontal: 12,
-    paddingVertical: 3,
-  },
-  motionPillText: {
-    color: '#64385c',
-    fontFamily: 'Alata_400Regular',
-    fontSize: 14,
-  },
-  rewardText: {
-    color: '#eab8b9',
-    fontFamily: 'Alata_400Regular',
-    fontSize: 16,
-    textAlign: 'center',
-  },
-  scrim: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(58, 43, 62, 0.52)',
-  },
-  drawer: {
-    backgroundColor: '#cb8ba6',
-    bottom: 0,
-    left: 0,
-    paddingBottom: 24,
-    paddingHorizontal: 18,
-    paddingTop: 58,
-    position: 'absolute',
-    top: 0,
-    width: drawerWidth,
-  },
-  drawerTopBar: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 22,
-  },
-  drawerTitle: {
-    color: '#3a2b3e',
-    fontFamily: 'Alata_400Regular',
-    fontSize: 33,
-    marginBottom: 18,
-  },
-  drawerNav: {
-    gap: 2,
-  },
-  drawerNavItem: {
-    alignItems: 'center',
-    borderBottomColor: '#eab8b9',
-    borderBottomWidth: 1,
-    flexDirection: 'row',
-    gap: 14,
-    minHeight: 58,
-    paddingHorizontal: 4,
-    paddingVertical: 10,
-  },
-  drawerNavIcon: {
-    alignItems: 'center',
-    backgroundColor: '#f9eeee',
-    borderRadius: 20,
-    height: 40,
-    justifyContent: 'center',
-    width: 40,
-  },
-  drawerNavText: {
-    color: '#3a2b3e',
-    flex: 1,
-    fontFamily: 'Alata_400Regular',
-    fontSize: 22,
-  },
+  screen: { flex: 1 }, loading: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 14 }, loadingText: { fontFamily: comic.body, color: comic.white },
+  content: { width: '100%', maxWidth: 740, alignSelf: 'center', paddingHorizontal: 20, paddingTop: 22, paddingBottom: 32 },
+  topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 14, marginBottom: 12 },
+  iconButton: { width: 40, height: 40, backgroundColor: comic.ink, borderWidth: 3, borderColor: comic.yellow, justifyContent: 'center', alignItems: 'center', boxShadow: '3px 3px 0px #171710' },
+  greetingBlock: { marginBottom: 14, paddingLeft: 6 }, greeting: { fontFamily: comic.strong, color: comic.yellow, fontSize: 17, lineHeight: 22, textTransform: 'uppercase' },
+  username: { fontFamily: comic.masthead, color: comic.white, fontSize: 44, lineHeight: 46, textTransform: 'uppercase', textShadowColor: comic.ink, textShadowOffset: { width: 3, height: 3 }, textShadowRadius: 0 },
+  panelGroup: { marginBottom: 16 },
+  panel: { marginTop: -7, backgroundColor: comic.white, borderWidth: 7, borderColor: comic.ink, boxShadow: '4px 5px 0px rgba(23,20,16,0.65)' },
+  sectionTitle: { zIndex: 2, alignSelf: 'stretch', marginLeft: 0, marginBottom: 0, paddingHorizontal: 10, paddingVertical: 7, backgroundColor: comic.ink, color: comic.white, fontFamily: comic.caption, fontSize: 34, lineHeight: 39, textTransform: 'uppercase', letterSpacing: -0.2 },
+  unitsLabel: { color: comic.yellow }, weeklyHeader: { fontSize: 28, lineHeight: 33 },
+  lessonContent: { paddingHorizontal: 16, paddingTop: 18, paddingBottom: 18 }, unitHeading: { flexDirection: 'row', alignItems: 'center', gap: 13, marginBottom: 12 },
+  unitNumber: { width: 38, height: 38, borderWidth: 4, borderColor: comic.ink, backgroundColor: comic.yellow, justifyContent: 'center', alignItems: 'center', transform: [{ rotate: '7deg' }] },
+  unitNumberText: { fontFamily: comic.strong, fontWeight: '700', color: comic.ink, fontSize: 27, lineHeight: 32, includeFontPadding: false },
+  lessonTitle: { flex: 1, minWidth: 0, fontFamily: comic.strong, fontSize: 30, lineHeight: 36, textTransform: 'uppercase', color: comic.ink },
+  progressTrack: { height: 14, backgroundColor: comic.paper, borderWidth: 4, borderColor: comic.ink, borderRadius: 0 },
+  progressText: { flex: 1, minWidth: 85, fontFamily: comic.body, fontSize: 10, lineHeight: 14, color: comic.ink, textTransform: 'uppercase' },
+  actionRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8, marginTop: 8, flexWrap: 'wrap' },
+  action: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, paddingHorizontal: 10, paddingVertical: 4, minHeight: 34, backgroundColor: comic.yellow, borderWidth: 3, borderColor: comic.ink, boxShadow: '3px 3px 0px #171710' },
+  actionText: { fontFamily: comic.strong, textTransform: 'uppercase', fontSize: 15, color: comic.ink },
+  knowledgeDots: { position: 'absolute', top: 0, right: 0, width: 180, height: 180, overflow: 'hidden' },
+  motionFooter: { minHeight: 34, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'flex-end', gap: 12 },
+  motionDots: { position: 'absolute', left: 0, bottom: 0, width: 180, height: 180, overflow: 'hidden' },
+  knowledgePanel: { backgroundColor: comic.yellow }, topicContent: { paddingHorizontal: 16, paddingTop: 20, paddingBottom: 18, overflow: 'hidden' },
+  topicTypography: { fontFamily: comic.masthead, fontSize: 32, lineHeight: 38, textTransform: 'uppercase' },
+  compactTopicTypography: { fontSize: 28, lineHeight: 34 },
+  topicTitle: { color: comic.ink, marginBottom: 12, maxWidth: 480 },
+  rightAction: { alignItems: 'flex-end' }, motionPanel: { backgroundColor: comic.red },
+  motionTitle: { color: comic.white, marginBottom: 12 },
+  scrim: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0,0,0,0.7)' },
+  drawer: { position: 'absolute', left: 0, top: 0, bottom: 0, width: drawerWidth, maxWidth: '90%', backgroundColor: '#3c1612', paddingHorizontal: 20, paddingTop: 35, borderRightWidth: 5, borderColor: comic.ink },
+  drawerTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 32 },
+  drawerTitle: { fontFamily: comic.display, fontSize: 35, textTransform: 'uppercase', color: comic.yellow },
+  drawerItem: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 66, borderBottomWidth: 2, borderColor: comic.red },
+  drawerItemText: { flex: 1, color: comic.white, fontFamily: comic.body, fontSize: 19 },
 });

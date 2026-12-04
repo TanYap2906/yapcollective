@@ -1,0 +1,76 @@
+{
+  "historical-dictatorships": {
+    "id": "historical-dictatorships",
+    "title": "Brexit",
+    "featured": true,
+    "articles": [
+      "Brexit (/ˈbrɛksɪt, ˈbrɛɡzɪt/;[1] a portmanteau of \"Britain\" and \"exit\") was the withdrawal of the United Kingdom (UK) from the European Union (EU).",
+      "Brexit took place at 23:00 GMT on 31 January 2020 (00:00 1 February 2020 CET).[a] The UK, which joined the EU precursor, the European Communities (EC), on 1 January 1973, is the only EU member state to have withdrawn, although four overseas territories of member states had previously ceased to exercise membership. Following Brexit, EU law and the Court of Justice of the European Union no longer have primacy over British law, but the UK remains bound by obligations in treaties it has with other countries around the world, including many with EU member states and with the EU itself. The European Union (Withdrawal) Act 2018 retains relevant EU law as domestic law, which the UK can amend or repeal.",
+      "The EU and its institutions developed gradually after their establishment. Throughout the period of British membership, Eurosceptic groups had existed in the UK, opposing aspects of the EU and its predecessors. The Labour prime minister Harold Wilson's pro-EC government held a referendum on continued EC membership in 1975, in which 67.2% voted to stay. Despite growing political opposition by a minority of UK politicians to further European integration aimed at \"ever closer union\" between 1975 and 2016, from factions of the Conservative Party in the 1980s–2000s, no further referendums on the issue were held.",
+      "By the mid-2010s, the growing popularity of the UK Independence Party (UKIP), as well as pressure from Eurosceptics within his own party, persuaded the Conservative prime minister David Cameron to promise a referendum on British membership of the EU if the Conservatives were returned to government in 2015. Following the 2015 general election, which produced a small and unexpected Conservative majority, the government renogiated terms of EU membership and held the promised referendum on continued EU membership on 23 June 2016. Supporters of the Remain campaign included Cameron, the future prime ministers Theresa May, Liz Truss, Keir Starmer and Andy Burnham, and the former prime ministers John Major, Tony Blair and Gordon Brown; supporters of the Leave campaign included the future prime ministers Boris Johnson and Rishi Sunak. The electorate voted to leave the EU by a slight margin, with a 51.9% share of the vote, all regions of England and Wales except Greater London voting in favour of Brexit, and Scotland, Northern Ireland and the British Overseas Territory of Gibraltar voting to remain. The result led to Cameron's sudden resignation, his replacement by May, and four years of negotiations with the EU over the terms of departure and future relations, completed under a Johnson-led government, with the Conservatives in office.",
+      "The negotiation was both politically challenging and deeply divisive, leading to two snap general elections in 2017 and 2019. One proposal under the second May ministry was overwhelmingly rejected by the UK Parliament, causing great uncertainty and leading to postponement of the withdrawal date to avoid a no-deal Brexit. The UK officially left the European Union on 31 January 2020 after a withdrawal deal was passed by Parliament, but continued to participate in many EU institutions (including the single market and customs union) during an eleven-month transition period during which it was hoped that details of the post-Brexit relationship could be agreed and implemented. Trade deal negotiations continued within days of the scheduled end of the transition period, and the EU–UK Trade and Cooperation Agreement was signed on 30 December 2020. The effects of Brexit in the UK are in part determined by the cooperation agreement, which provisionally applied from 1 January 2021, until it formally came into force on 1 May 2021.[2]"
+    ],
+    "readingLinks": [
+      "https://en.wikipedia.org/wiki/Brexit",
+      "https://en.wikipedia.org/wiki/European_Union",
+      "https://en.wikipedia.org/wiki/European_Union_(Withdrawal)_Act_2018",
+      "https://en.wikipedia.org/wiki/Parliament_of_the_United_Kingdom"
+    ],
+    "quiz": {
+      "id": "historical-dictatorships",
+      "rewardXp": 30,
+      "questions": [
+        {
+          "id": "dictatorships-q1",
+          "answer": "Lorem ipsum answer B",
+          "options": [
+            "Lorem ipsum answer A",
+            "Lorem ipsum answer B",
+            "Lorem ipsum answer C"
+          ],
+          "question": "Lorem ipsum dolor sit amet, which answer is most relevant?"
+        },
+        {
+          "id": "dictatorships-q2",
+          "answer": "Suspendisse option C",
+          "options": [
+            "Suspendisse option A",
+            "Suspendisse option B",
+            "Suspendisse option C"
+          ],
+          "question": "Suspendisse in lacus sit amet dui viverra means what in this filler quiz?"
+        },
+        {
+          "id": "dictatorships-q3",
+          "answer": "Mauris response A",
+          "options": [
+            "Mauris response A",
+            "Mauris response B",
+            "Mauris response C"
+          ],
+          "question": "Mauris viverra pharetra lorem sed maximus points to which idea?"
+        },
+        {
+          "id": "dictatorships-q4",
+          "answer": "Cras choice B",
+          "options": [
+            "Cras choice A",
+            "Cras choice B",
+            "Cras choice C"
+          ],
+          "question": "Cras euismod imperdiet nulla is best matched with which option?"
+        },
+        {
+          "id": "dictatorships-q5",
+          "answer": "Final filler answer C",
+          "options": [
+            "Final filler answer A",
+            "Final filler answer B",
+            "Final filler answer C"
+          ],
+          "question": "Final question: which filler answer completes the GK check?"
+        }
+      ]
+    }
+  }
+}

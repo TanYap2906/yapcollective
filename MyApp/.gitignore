@@ -2,6 +2,8 @@
 
 # dependencies
 node_modules/
+node_modules-sdk57-backup/
+package-lock-sdk57-backup.json
 
 # Expo
 .expo/

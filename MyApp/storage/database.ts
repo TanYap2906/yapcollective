@@ -1,214 +1,121 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { createUserWithEmailAndPassword, EmailAuthProvider, reauthenticateWithCredential, signInWithEmailAndPassword, signOut, updatePassword, updateProfile } from 'firebase/auth';
+import { firebaseAuth } from '../services/firebase';
+import { AccountError, accountRequest } from '../services/accountApi';
+import { legacyUser, migrationPayload, removeMigratedLocalData } from './localMigration';
+import type { LeaderboardUser, MotionFeedback, UserProfile } from '../data/userTypes';
+export type { MotionFeedback, UserProfile } from '../data/userTypes';
 
-const USERS_KEY = 'users';
-const CURRENT_USER_KEY = 'currentUser';
-const MOTION_ARGUMENTS_KEY = 'motionArguments';
-const MOTION_FEEDBACK_KEY = 'motionFeedback';
-
-export type UserProfile = {
-  uid: string;
-  fullName: string;
-  email: string;
-  password: string;
-  createdAt: string;
-  profileImageUri?: string;
-  xp?: number;
-  earnedRewardIds?: string[];
-  submittedMotionIds?: string[];
-  role: 'user';
-};
-
-export type MotionFeedback = {
-  feedback: string;
-  score: number;
-};
-
-export async function getUsers(): Promise<UserProfile[]> {
-  const savedUsers = await AsyncStorage.getItem(USERS_KEY);
-
-  if (!savedUsers) {
-    return [];
+const ready = new Set<string>();
+const preparing = new Map<string, Promise<UserProfile>>();
+function identity(userId: string) {
+  if (firebaseAuth().currentUser?.uid !== userId) throw new Error('Please sign in to this account again.');
+}
+async function prepareAccount(): Promise<UserProfile> {
+  const auth = firebaseAuth(); await auth.authStateReady();
+  const user = auth.currentUser;
+  if (!user) throw new Error('Please sign in.');
+  if (ready.has(user.uid)) return accountRequest<UserProfile>();
+  const existing = preparing.get(user.uid); if (existing) return existing;
+  const operation = (async () => {
+    const legacy = user.email ? await legacyUser(user.email) : undefined;
+    let profile: UserProfile;
+    if (legacy) {
+      profile = await accountRequest<UserProfile>('migrate', await migrationPayload(legacy));
+      await removeMigratedLocalData(legacy);
+    } else {
+      profile = await accountRequest<UserProfile>('create', { fullName: user.displayName || user.email?.split('@')[0] || 'Yapper' });
+    }
+    ready.add(user.uid); return profile;
+  })().finally(() => preparing.delete(user.uid));
+  preparing.set(user.uid, operation); return operation;
+}
+export function accountErrorMessage(error: unknown): string {
+  const code = (error as { code?: string })?.code;
+  const messages: Record<string, string> = {
+    'auth/invalid-credential': 'The email or password is incorrect.',
+    'auth/wrong-password': 'The email or password is incorrect.',
+    'auth/email-already-in-use': 'This email already has a Firebase account. Please log in instead.',
+    'auth/invalid-email': 'Please enter a valid email address.',
+    'auth/weak-password': 'Use a password with at least 6 characters, meeting your project’s password policy.',
+    'auth/operation-not-allowed': 'Enable Email/Password under Firebase Authentication → Sign-in method.',
+    'auth/configuration-not-found': 'Set up Firebase Authentication and enable Email/Password in the Firebase console.',
+    'auth/invalid-api-key': 'Check EXPO_PUBLIC_FIREBASE_API_KEY in .env and restart Expo.',
+    'auth/network-request-failed': 'Could not reach Firebase. Please check your connection.',
+    'auth/too-many-requests': 'Too many sign-in attempts. Please wait and try again.',
+    'auth/requires-recent-login': 'Please log out and log in again before changing your password.',
+  };
+  return messages[code ?? ''] ?? (error instanceof Error ? error.message : 'Please try again.');
+}
+export async function signInUser(email: string, password: string, upgradedPassword?: string): Promise<UserProfile> {
+  const auth = firebaseAuth(), normalized = email.trim().toLowerCase();
+  const legacy = await legacyUser(normalized);
+  try { await signInWithEmailAndPassword(auth, normalized, password); }
+  catch (error) {
+    const code = (error as { code?: string }).code;
+    if (!legacy || legacy.password !== password || !['auth/invalid-credential', 'auth/user-not-found', 'auth/wrong-password'].includes(code ?? '')) throw error;
+    const nextPassword = upgradedPassword || password;
+    if (nextPassword.length < 6) throw new AccountError('Your saved password is too short for Firebase. Enter a new password of at least 6 characters below; your saved data will be kept.', 'migration/new-password');
+    // Never reset an existing cloud account or grant access using just a local match.
+    try { await createUserWithEmailAndPassword(auth, normalized, nextPassword); }
+    catch (creationError) {
+      if ((creationError as { code?: string }).code === 'auth/email-already-in-use') throw new Error('This account already exists in Firebase. Use its Firebase password to sign in; your local data will then be merged.');
+      throw creationError;
+    }
+    await updateProfile(auth.currentUser!, { displayName: legacy.fullName });
   }
-
-  return JSON.parse(savedUsers).map(normalizeUser);
+  return prepareAccount();
 }
-
-export async function saveUser(newUser: UserProfile): Promise<void> {
-  const users = await getUsers();
-  const emailAlreadyExists = users.some((user) => user.email === newUser.email);
-
-  if (emailAlreadyExists) {
-    throw new Error('An account with this email already exists.');
-  }
-
-  const userWithDefaults = normalizeUser(newUser);
-
-  await AsyncStorage.setItem(USERS_KEY, JSON.stringify([...users, userWithDefaults]));
-  await saveCurrentUser(userWithDefaults);
+export async function registerUser(fullName: string, email: string, password: string): Promise<UserProfile> {
+  if (!fullName.trim()) throw new Error('Please enter your name.');
+  if (password.length < 6) throw new Error('Please use a password with at least 6 characters.');
+  const auth = firebaseAuth();
+  await createUserWithEmailAndPassword(auth, email.trim().toLowerCase(), password);
+  await updateProfile(auth.currentUser!, { displayName: fullName.trim() });
+  return prepareAccount();
 }
-
-export async function saveCurrentUser(user: UserProfile): Promise<void> {
-  await AsyncStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
-}
-
 export async function getCurrentUser(): Promise<UserProfile | null> {
-  const savedUser = await AsyncStorage.getItem(CURRENT_USER_KEY);
-
-  if (!savedUser) {
-    return null;
-  }
-
-  return normalizeUser(JSON.parse(savedUser));
+  const auth = firebaseAuth(); await auth.authStateReady();
+  return auth.currentUser ? prepareAccount() : null;
 }
-
 export async function logoutUser(): Promise<void> {
-  await AsyncStorage.removeItem(CURRENT_USER_KEY);
+  await signOut(firebaseAuth()); ready.clear(); preparing.clear();
 }
-
-export async function updateCurrentUserProfile(
-  updates: Partial<Pick<UserProfile, 'fullName' | 'password' | 'profileImageUri'>>
-): Promise<UserProfile | null> {
-  const currentUser = await getCurrentUser();
-
-  if (!currentUser) {
-    return null;
+export async function getUsers(): Promise<LeaderboardUser[]> {
+  return accountRequest<LeaderboardUser[]>(undefined, undefined, 'leaderboard');
+}
+export async function updateCurrentUserProfile(updates: {
+  fullName?: string; password?: string; currentPassword?: string; profileImageUri?: string;
+}): Promise<UserProfile> {
+  const auth = firebaseAuth(); await auth.authStateReady();
+  const user = auth.currentUser; if (!user?.email) throw new Error('Please sign in.');
+  if (updates.password) {
+    if (updates.password.length < 6) throw new Error('Use a new password of at least 6 characters.');
+    if (!updates.currentPassword) throw new Error('Enter your current password to choose a new one.');
+    await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, updates.currentPassword));
+    await updatePassword(user, updates.password);
   }
-
-  const updatedUser: UserProfile = {
-    ...currentUser,
-    ...updates,
+  const profileUpdates = {
+    ...(updates.fullName !== undefined ? { fullName: updates.fullName } : {}),
+    ...(updates.profileImageUri !== undefined ? { profileImageUri: updates.profileImageUri } : {}),
   };
-
-  await saveUpdatedUser(updatedUser);
-  return updatedUser;
-}
-
-export async function awardXpOnce(
-  userId: string,
-  rewardId: string,
-  amount: number
-): Promise<{ awarded: boolean; user: UserProfile | null }> {
-  const users = await getUsers();
-  const user = users.find((savedUser) => savedUser.uid === userId);
-
-  if (!user) {
-    return { awarded: false, user: null };
+  try { return await accountRequest<UserProfile>('profile', profileUpdates); }
+  catch (error) {
+    if (updates.password) throw new Error(`Your password changed, but profile saving failed. ${accountErrorMessage(error)}`);
+    throw error;
   }
-
-  if (user.earnedRewardIds?.includes(rewardId)) {
-    return { awarded: false, user };
-  }
-
-  const updatedUser: UserProfile = {
-    ...user,
-    earnedRewardIds: [...(user.earnedRewardIds ?? []), rewardId],
-    xp: (user.xp ?? 0) + amount,
-  };
-
-  await saveUpdatedUser(updatedUser);
-  return { awarded: true, user: updatedUser };
 }
-
+export async function submitGKQuiz(topicId: string, answers: Record<number, string>) {
+  return accountRequest<{ awarded: boolean; user: UserProfile; score: number; amount: number }>('quiz', { topicId, answers });
+}
 export async function hasSubmittedMotion(userId: string, motionId: string): Promise<boolean> {
-  const users = await getUsers();
-  const user = users.find((savedUser) => savedUser.uid === userId);
-  return user?.submittedMotionIds?.includes(motionId) ?? false;
+  identity(userId); return (await prepareAccount()).submittedMotionIds?.includes(motionId) ?? false;
 }
-
-export async function markMotionSubmitted(userId: string, motionId: string): Promise<UserProfile | null> {
-  const users = await getUsers();
-  const user = users.find((savedUser) => savedUser.uid === userId);
-
-  if (!user) {
-    return null;
-  }
-
-  const updatedUser: UserProfile = {
-    ...user,
-    submittedMotionIds: Array.from(new Set([...(user.submittedMotionIds ?? []), motionId])),
-  };
-
-  await saveUpdatedUser(updatedUser);
-  return updatedUser;
-}
-
 export async function getMotionArgument(userId: string, submissionId: string): Promise<string> {
-  const savedArguments = await AsyncStorage.getItem(MOTION_ARGUMENTS_KEY);
-
-  if (!savedArguments) {
-    return '';
-  }
-
-  const argumentsByUser = JSON.parse(savedArguments);
-  return argumentsByUser[userId]?.[submissionId] ?? '';
+  identity(userId); return (await accountRequest<{ argument?: string }>(undefined, undefined, `motion:${submissionId}`)).argument ?? '';
 }
-
-export async function saveMotionArgument(
-  userId: string,
-  submissionId: string,
-  text: string
-): Promise<void> {
-  const savedArguments = await AsyncStorage.getItem(MOTION_ARGUMENTS_KEY);
-  const argumentsByUser = savedArguments ? JSON.parse(savedArguments) : {};
-  const userArguments = argumentsByUser[userId] ?? {};
-
-  argumentsByUser[userId] = {
-    ...userArguments,
-    [submissionId]: text,
-  };
-
-  await AsyncStorage.setItem(MOTION_ARGUMENTS_KEY, JSON.stringify(argumentsByUser));
+export async function saveMotionArgument(userId: string, submissionId: string, text: string): Promise<void> {
+  identity(userId); await accountRequest('draft', { submissionId, text });
 }
-
-export async function getMotionFeedback(
-  userId: string,
-  submissionId: string
-): Promise<MotionFeedback | null> {
-  const savedFeedback = await AsyncStorage.getItem(MOTION_FEEDBACK_KEY);
-
-  if (!savedFeedback) {
-    return null;
-  }
-
-  const feedbackByUser = JSON.parse(savedFeedback);
-  return feedbackByUser[userId]?.[submissionId] ?? null;
-}
-
-export async function saveMotionFeedback(
-  userId: string,
-  submissionId: string,
-  feedback: MotionFeedback
-): Promise<void> {
-  const savedFeedback = await AsyncStorage.getItem(MOTION_FEEDBACK_KEY);
-  const feedbackByUser = savedFeedback ? JSON.parse(savedFeedback) : {};
-  const userFeedback = feedbackByUser[userId] ?? {};
-
-  feedbackByUser[userId] = {
-    ...userFeedback,
-    [submissionId]: feedback,
-  };
-
-  await AsyncStorage.setItem(MOTION_FEEDBACK_KEY, JSON.stringify(feedbackByUser));
-}
-
-async function saveUpdatedUser(updatedUser: UserProfile): Promise<void> {
-  const users = await getUsers();
-  const updatedUsers = users.map((user) => (user.uid === updatedUser.uid ? updatedUser : user));
-  const currentUser = await getCurrentUser();
-
-  await AsyncStorage.setItem(USERS_KEY, JSON.stringify(updatedUsers));
-
-  if (currentUser?.uid === updatedUser.uid) {
-    await saveCurrentUser(updatedUser);
-  }
-}
-
-function normalizeUser(user: UserProfile): UserProfile {
-  return {
-    ...user,
-    earnedRewardIds: user.earnedRewardIds ?? [],
-    profileImageUri: user.profileImageUri,
-    submittedMotionIds: user.submittedMotionIds ?? [],
-    xp: user.xp ?? 0,
-  };
+export async function getMotionFeedback(userId: string, submissionId: string): Promise<MotionFeedback | null> {
+  identity(userId); return (await accountRequest<{ feedback?: MotionFeedback }>(undefined, undefined, `motion:${submissionId}`)).feedback ?? null;
 }

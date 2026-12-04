@@ -1,0 +1,28 @@
+html, body, #root { min-height: 100%; background: #76241f; }
+body { margin: 0; }
+* { box-sizing: border-box; }
+::selection { background: #fac429; color: #171710; }
+[role="button"], button, a { -webkit-tap-highlight-color: transparent; }
+[role="button"] { transition: translate 140ms ease, filter 140ms ease; }
+@media (hover: hover) {
+  [role="button"]:not([aria-disabled="true"]):hover { translate: 0 -2px; filter: brightness(1.025); }
+  [role="button"]:not([aria-disabled="true"]):active { translate: 2px 2px; }
+}
+:focus-visible { outline: 3px dashed #a24332 !important; outline-offset: 5px; }
+input, textarea { caret-color: #a24332; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+[data-comic-heading="true"] { -webkit-text-stroke: 1.5px #171710; paint-order: stroke fill; }
+
+/* Licensed display fonts can also be supplied by the device. Bangers is the screen fallback. */
+@font-face { font-family: 'Off Yer Trolley'; src: local('Off Yer Trolley'), local('OffYerTrolley-Regular'); font-display: swap; }
+@font-face { font-family: Fontropolis; src: local('Fontropolis'), local('Fontropolis Regular'); font-display: swap; }
+
+/* One contour, with no offset copy of the letters. */
+[data-comic-heading="true"] { text-shadow: none !important; -webkit-text-stroke-width: 1.25px; }
+
+[data-comic-outline="strong"] { -webkit-text-stroke-width: 5px; paint-order: stroke fill; }
+
+[data-comic-outline="heavy"] { -webkit-text-stroke: 7px #171710; paint-order: stroke fill; }

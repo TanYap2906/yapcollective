@@ -1,138 +1,45 @@
-import { useEffect, useRef, useState } from 'react';
-import { Animated, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { AccessibilityInfo, Animated, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ComicBurst, ComicButton, Halftone } from './Comic';
+import { comic, inkShadow } from './comicTheme';
 
-type XpPopupProps = {
-  amount: number;
-  message: string;
-  onClose: () => void;
-  visible: boolean;
-};
-
-export function XpPopup({ amount, message, onClose, visible }: XpPopupProps) {
-  const [shouldRender, setShouldRender] = useState(visible);
-  const opacity = useRef(new Animated.Value(0)).current;
-  const scale = useRef(new Animated.Value(0.92)).current;
-
-  useEffect(() => {
-    if (visible) {
-      setShouldRender(true);
-      Animated.parallel([
-        Animated.timing(opacity, {
-          duration: 180,
-          toValue: 1,
-          useNativeDriver: true,
-        }),
-        Animated.spring(scale, {
-          friction: 7,
-          tension: 90,
-          toValue: 1,
-          useNativeDriver: true,
-        }),
-      ]).start();
-      return;
-    }
-
-    Animated.parallel([
-      Animated.timing(opacity, {
-        duration: 150,
-        toValue: 0,
-        useNativeDriver: true,
-      }),
-      Animated.timing(scale, {
-        duration: 150,
-        toValue: 0.94,
-        useNativeDriver: true,
-      }),
-    ]).start(() => setShouldRender(false));
-  }, [opacity, scale, visible]);
-
-  const handleClose = () => {
-    Animated.parallel([
-      Animated.timing(opacity, {
-        duration: 150,
-        toValue: 0,
-        useNativeDriver: true,
-      }),
-      Animated.timing(scale, {
-        duration: 150,
-        toValue: 0.94,
-        useNativeDriver: true,
-      }),
-    ]).start(onClose);
-  };
-
-  if (!shouldRender) {
-    return null;
-  }
-
-  return (
-    <Animated.View style={[styles.overlay, { opacity }]} pointerEvents="box-none">
-      <TouchableOpacity activeOpacity={1} onPress={handleClose}>
-        <Animated.View style={[styles.popupShadow, { transform: [{ scale }] }]}>
-          <Animated.View style={styles.popupCard}>
-          <Text style={styles.message}>{message}</Text>
-          <Text style={styles.earned}>You earned:</Text>
-          <View style={styles.amountBox}>
-            <Text style={styles.amountText}>{amount} xp</Text>
-          </View>
-          </Animated.View>
-        </Animated.View>
-      </TouchableOpacity>
-    </Animated.View>
-  );
+type XpPopupProps = { amount: number; message: string; onClose: () => void; visible: boolean };
+export function XpPopup(props: XpPopupProps) {
+  return props.visible ? <RewardCard {...props} /> : null;
 }
-
+function RewardCard({ amount, message, onClose }: XpPopupProps) {
+  const [scale] = useState(() => new Animated.Value(1));
+  useEffect(() => {
+    let active = true;
+    let animation: Animated.CompositeAnimation | undefined;
+    AccessibilityInfo.isReduceMotionEnabled().then((reduced) => {
+      if (!active || reduced) return;
+      scale.setValue(0.8);
+      animation = Animated.spring(scale, { toValue: 1, friction: 6, tension: 100, useNativeDriver: true });
+      animation.start();
+    });
+    return () => { active = false; animation?.stop(); };
+  }, [scale]);
+  return <Modal transparent visible animationType="none" onRequestClose={onClose}>
+    <View style={styles.overlay}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Dismiss reward" style={styles.backdrop} onPress={onClose} />
+      <Animated.View accessibilityViewIsModal style={[styles.card, { transform: [{ scale }] }]}>
+        <Halftone opacity={0.13} style={{ top: 0, right: -60 }} />
+        <ComicBurst>+{amount}</ComicBurst>
+        <Text style={styles.headline}>You earned:</Text>
+        <Text style={styles.message}>{message}</Text>
+        <View style={styles.reward}><Text style={styles.amount}>+{amount} XP</Text></View>
+        <ComicButton onPress={onClose}>Continue</ComicButton>
+      </Animated.View>
+    </View>
+  </Modal>;
+}
 const styles = StyleSheet.create({
-  overlay: {
-    ...StyleSheet.absoluteFillObject,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 34,
-  },
-  popupShadow: {
-    backgroundColor: '#eab8b9',
-    borderRadius: 18,
-    paddingBottom: 10,
-    paddingRight: 10,
-    shadowColor: '#3a2b3e',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.3,
-    shadowRadius: 10,
-    elevation: 8,
-  },
-  popupCard: {
-    alignItems: 'center',
-    backgroundColor: '#64385c',
-    borderRadius: 15,
-    minWidth: 256,
-    paddingHorizontal: 20,
-    paddingVertical: 30,
-  },
-  message: {
-    color: '#f9eeee',
-    fontFamily: 'Alata_400Regular',
-    fontSize: 23,
-    lineHeight: 31,
-    marginBottom: 12,
-    textAlign: 'center',
-  },
-  earned: {
-    color: '#eab8b9',
-    fontFamily: 'Alata_400Regular',
-    fontSize: 18,
-    marginBottom: 10,
-    textAlign: 'center',
-  },
-  amountBox: {
-    alignItems: 'center',
-    backgroundColor: '#cb8ba6',
-    borderRadius: 13,
-    minWidth: 220,
-    paddingVertical: 10,
-  },
-  amountText: {
-    color: '#f9eeee',
-    fontFamily: 'Alata_400Regular',
-    fontSize: 22,
-  },
+  overlay: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 28 },
+  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(39,34,33,0.65)' },
+  card: { width: '100%', maxWidth: 400, padding: 26, borderWidth: 4, borderColor: comic.ink, backgroundColor: comic.yellow, alignItems: 'center', gap: 18, ...inkShadow },
+  headline: { fontFamily: comic.display, fontWeight: '400', color: comic.ink, fontSize: 36 },
+  message: { fontFamily: comic.body, fontSize: 17, lineHeight: 26, color: comic.ink, textAlign: 'center' },
+  reward: { backgroundColor: comic.white, borderWidth: 3, borderColor: comic.ink, paddingVertical: 12, paddingHorizontal: 30, transform: [{ rotate: '-4deg' }], marginBottom: 8 },
+  amount: { fontFamily: comic.display, fontWeight: '400', fontSize: 42, color: comic.red },
 });

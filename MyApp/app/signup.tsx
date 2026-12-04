@@ -1,3 +1,5 @@
+import { ComicBackdrop, ComicHeading } from '@/components/Comic';
+import { comic, comicStyles } from '@/components/comicTheme';
 import React, { useState } from 'react';
 import {
   SafeAreaView,
@@ -10,7 +12,9 @@ import {
   Alert,
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import { saveUser, UserProfile } from '@/storage/database';
+import { accountErrorMessage, registerUser } from '@/storage/database';
+import { ComicFooter } from '@/components/ComicFooter';
+import { PasswordInput } from '@/components/PasswordInput';
 
 export default function SignupScreen() {
   const router = useRouter();
@@ -31,48 +35,33 @@ export default function SignupScreen() {
       Alert.alert('Error', 'Passwords do not match.');
       return;
     }
+    if (password.length < 6) { Alert.alert('Password too short', 'Please use at least 6 characters.'); return; }
 
     setLoading(true);
 
     try {
-      // Simulate unique ID generation for user assignment matching
-      const mockUid = Math.random().toString(36).substring(2, 15);
-
-      const newUser: UserProfile = {
-        uid: mockUid,
-        fullName: name.trim(),
-        email: email.trim().toLowerCase(),
-        password,
-        createdAt: new Date().toISOString(),
-        earnedRewardIds: [],
-        submittedMotionIds: [],
-        xp: 0,
-        role: 'user',
-      };
-
-      await saveUser(newUser);
+      await registerUser(name, email, password);
 
       Alert.alert('Success', 'Account created. Welcome to Yap Collective.');
       router.replace('/home');
 
-    } catch (error: any) {
-      Alert.alert('Signup Error', error.message || 'Could not save user data.');
+    } catch (error) {
+      Alert.alert('Signup Error', accountErrorMessage(error));
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <SafeAreaView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <Text style={styles.heading}>Create Account</Text>
-        <Text style={styles.subheading}>Join Yap Collective and start debating</Text>
+    <SafeAreaView style={styles.container}><ComicBackdrop />
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+        <ComicHeading style={styles.heading}>Create Account</ComicHeading>
 
         <View style={styles.card}>
           <TextInput
             style={styles.input}
             placeholder="Full Name"
-            placeholderTextColor="#64385c"
+            placeholderTextColor="#272221"
             value={name}
             onChangeText={setName}
             editable={!loading}
@@ -80,27 +69,27 @@ export default function SignupScreen() {
           <TextInput
             style={styles.input}
             placeholder="Email"
-            placeholderTextColor="#64385c"
+            placeholderTextColor="#272221"
             keyboardType="email-address"
             autoCapitalize="none"
             value={email}
             onChangeText={setEmail}
             editable={!loading}
           />
-          <TextInput
+          <PasswordInput
             style={styles.input}
             placeholder="Password"
-            placeholderTextColor="#64385c"
-            secureTextEntry
+            placeholderTextColor="#272221"
+            textContentType="newPassword"
             value={password}
             onChangeText={setPassword}
             editable={!loading}
           />
-          <TextInput
+          <PasswordInput
             style={styles.input}
             placeholder="Confirm Password"
-            placeholderTextColor="#64385c"
-            secureTextEntry
+            placeholderTextColor="#272221"
+            textContentType="newPassword"
             value={confirmPassword}
             onChangeText={setConfirmPassword}
             editable={!loading}
@@ -118,9 +107,9 @@ export default function SignupScreen() {
         </View>
 
         <View style={styles.loginRow}>
-          <Text style={styles.loginText}>Already have an account?</Text>
-          <TouchableOpacity onPress={() => router.push('/login')} disabled={loading}>
-            <Text style={styles.loginLink}> Login</Text>
+          <ComicFooter style={{ marginTop: 0, marginBottom: 0 }}>Already have an account?</ComicFooter>
+          <TouchableOpacity accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center' }} onPress={() => router.dismissTo('/login')} disabled={loading}>
+            <ComicFooter style={{ marginTop: 0, marginBottom: 0, color: comic.yellow, textDecorationLine: 'underline' }}>Log in</ComicFooter>
           </TouchableOpacity>
         </View>
       </ScrollView>
@@ -128,7 +117,7 @@ export default function SignupScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create(comicStyles({
   container: { flex: 1, backgroundColor: '#3a2b3e' },
   content: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 24, paddingVertical: 40 },
   heading: { fontSize: 34, fontFamily: 'Alata_400Regular', color: '#f9eeee', textAlign: 'center', marginBottom: 10 },
@@ -137,7 +126,7 @@ const styles = StyleSheet.create({
   input: { backgroundColor: '#eab8b9', height: 56, borderRadius: 18, paddingHorizontal: 18, marginBottom: 14, color: '#3a2b3e', fontSize: 16, fontFamily: 'Alata_400Regular' },
   signupButton: { backgroundColor: '#3a2b3e', height: 56, borderRadius: 18, justifyContent: 'center', alignItems: 'center', marginTop: 8 },
   signupButtonText: { color: '#f9eeee', fontSize: 18, fontFamily: 'Alata_400Regular' },
-  loginRow: { flexDirection: 'row', justifyContent: 'center', marginTop: 28 },
+  loginRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', columnGap: 6, rowGap: 4, marginTop: 28 },
   loginText: { color: '#eab8b9', fontSize: 15, fontFamily: 'Alata_400Regular' },
   loginLink: { color: '#f9eeee', fontSize: 15, fontFamily: 'Alata_400Regular' },
-});
+}, 'signup'));

@@ -12,11 +12,24 @@ type GoogleSpeechResult = {
 type GoogleSpeechResponse = {
   error?: {
     message?: string;
+    status?: string;
+    details?: { reason?: string }[];
   };
   results?: GoogleSpeechResult[];
 };
 
 const GOOGLE_SPEECH_API_KEY = process.env.EXPO_PUBLIC_GOOGLE_SPEECH_API_KEY;
+
+export function formatSpeechApiError(httpStatus: number, error?: GoogleSpeechResponse['error']) {
+  const reason = error?.details?.find((detail) => detail.reason)?.reason;
+  const code = [`HTTP ${httpStatus}`, error?.status, reason].filter(Boolean).join(', ');
+  if (httpStatus === 401 || httpStatus === 403 || reason === 'API_KEY_INVALID') {
+    return `Google Speech-to-Text denied access (${code}). The saved recording was read successfully; this is a Google service or credential issue. Check that Cloud Speech-to-Text is enabled, billing is active, and the speech API key is allowed to use speech.googleapis.com.`;
+  }
+  const message = error?.message ?? 'Google could not transcribe this recording.';
+  const safeMessage = GOOGLE_SPEECH_API_KEY ? message.split(GOOGLE_SPEECH_API_KEY).join('[REDACTED]') : message;
+  return `Google Speech-to-Text rejected the request (${code}). ${safeMessage}`;
+}
 
 function getRecognitionConfig() {
   if (Platform.OS === 'web') {
@@ -44,8 +57,16 @@ export async function transcribeWithGoogleSpeech(recordingUri: string) {
     throw new Error('Missing EXPO_PUBLIC_GOOGLE_SPEECH_API_KEY in your Expo environment.');
   }
 
-  const recordingFile = new File(recordingUri);
-  const audioContent = await recordingFile.base64();
+  let audioContent: string;
+  try {
+    const recordingFile = new File(recordingUri);
+    audioContent = await recordingFile.base64();
+  } catch {
+    throw new Error('Could not read the saved microphone recording. This failed before contacting Google Speech-to-Text.');
+  }
+  if (!audioContent.trim()) {
+    throw new Error('The saved recording is empty. No audio was sent to Google Speech-to-Text. Please record again.');
+  }
 
   const response = await fetch(
     `https://speech.googleapis.com/v1/speech:recognize?key=${GOOGLE_SPEECH_API_KEY}`,
@@ -71,7 +92,7 @@ export async function transcribeWithGoogleSpeech(recordingUri: string) {
   const result = (await response.json()) as GoogleSpeechResponse;
 
   if (!response.ok) {
-    throw new Error(result.error?.message ?? 'Google could not transcribe this recording.');
+    throw new Error(formatSpeechApiError(response.status, result.error));
   }
 
   const transcript = result.results

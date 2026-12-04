@@ -1,3 +1,4 @@
+import { comic, comicStyles } from '@/components/comicTheme';
 import { useRouter } from 'expo-router';
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
@@ -13,7 +14,7 @@ export function UserProfileBadge({ initials, profileImageUri, xp }: UserProfileB
   return (
     <View style={styles.profileRow}>
       <View style={styles.xpPill}>
-        <Text style={styles.xpText}>{xp} xp</Text>
+        <Text style={styles.xpText}>{xp} XP</Text>
       </View>
       <TouchableOpacity
         accessibilityLabel="Open settings"
@@ -31,7 +32,7 @@ export function UserProfileBadge({ initials, profileImageUri, xp }: UserProfileB
   );
 }
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create(comicStyles({
   profileRow: {
     alignItems: 'center',
     flexDirection: 'row',
@@ -48,17 +49,17 @@ const styles = StyleSheet.create({
   },
   xpText: {
     color: '#eab8b9',
-    fontFamily: 'Alata_400Regular',
-    fontSize: 18,
+    fontFamily: comic.strong,
+    fontSize: 17,
   },
   profileCircle: {
     alignItems: 'center',
     backgroundColor: '#eab8b9',
     borderRadius: 26,
-    height: 52,
+    height: 48,
     justifyContent: 'center',
     overflow: 'hidden',
-    width: 52,
+    width: 48,
   },
   profileImage: {
     height: '100%',
@@ -69,4 +70,4 @@ const styles = StyleSheet.create({
     fontFamily: 'Alata_400Regular',
     fontSize: 18,
   },
-});
+}, 'UserProfileBadge'));

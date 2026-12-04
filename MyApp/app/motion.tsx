@@ -1,3 +1,5 @@
+import { ComicBackdrop, ComicHeading } from '@/components/Comic';
+import { comicStyles } from '@/components/comicTheme';
 import { Ionicons } from '@expo/vector-icons';
 import {
   AudioQuality,
@@ -21,41 +23,33 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useContent } from '@/services/content';
+import { featuredContent } from '@/data/contentTypes';
 import { UserProfileBadge } from '@/components/UserProfileBadge';
 import { XpPopup } from '@/components/XpPopup';
 import { judgeDebateArgument } from '@/services/openaiJudge';
-import { transcribeWithGoogleSpeech } from '@/services/googleSpeech';
+import { transcribeSpeech } from '@/services/speech';
 import {
-  awardXpOnce,
   getCurrentUser,
   getMotionArgument,
   getMotionFeedback,
   hasSubmittedMotion,
-  markMotionSubmitted,
   MotionFeedback,
-  saveMotionFeedback,
-  saveMotionArgument,
   UserProfile,
 } from '@/storage/database';
 
-const infoSlideText =
-  'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse in lacus sit amet dui viverra volutpat quis nec augue. Mauris viverra pharetra lorem sed maximus.';
-const practiceMotion = 'THS amnesty for dictators';
-const MOTION_ID = 'ths-amnesty-for-dictators';
-const PROPOSITION_SUBMISSION_ID = `${MOTION_ID}-proposition`;
-const OPPOSITION_SUBMISSION_ID = `${MOTION_ID}-opposition`;
 type ArgumentSide = 'opposition' | 'proposition';
 const SPEECH_RECORDING_OPTIONS: RecordingOptions = {
   android: {
-    audioEncoder: 'amr_nb',
+    audioEncoder: 'aac',
     audioSource: 'voice_recognition',
-    extension: '.3gp',
-    outputFormat: '3gp',
-    sampleRate: 8000,
+    extension: '.m4a',
+    outputFormat: 'mpeg4',
+    sampleRate: 44100,
   },
-  bitRate: 12800,
-  extension: Platform.OS === 'web' ? '.webm' : Platform.OS === 'android' ? '.3gp' : '.wav',
+  bitRate: 128000,
+  extension: Platform.OS === 'web' ? '.webm' : Platform.OS === 'android' ? '.m4a' : '.wav',
   ios: {
     audioQuality: AudioQuality.HIGH,
     extension: '.wav',
@@ -66,7 +60,7 @@ const SPEECH_RECORDING_OPTIONS: RecordingOptions = {
     sampleRate: 16000,
   },
   numberOfChannels: 1,
-  sampleRate: Platform.OS === 'android' ? 8000 : 16000,
+  sampleRate: Platform.OS === 'android' ? 44100 : 16000,
   web: {
     bitsPerSecond: 128000,
     mimeType: 'audio/webm;codecs=opus',
@@ -74,6 +68,13 @@ const SPEECH_RECORDING_OPTIONS: RecordingOptions = {
 };
 
 export default function WeeklyMotionScreen() {
+  const catalog = useContent();
+  const { motionId } = useLocalSearchParams<{ motionId?: string }>();
+  const motion = catalog.motions[motionId ?? ''] ?? featuredContent(catalog.motions);
+  const practiceMotion = motion.title;
+  const infoSlideText = motion.infoSlide;
+  const PROPOSITION_SUBMISSION_ID = `${motion.id}-proposition`;
+  const OPPOSITION_SUBMISSION_ID = `${motion.id}-opposition`;
   const router = useRouter();
   const audioRecorder = useAudioRecorder(SPEECH_RECORDING_OPTIONS);
   const recorderState = useAudioRecorderState(audioRecorder);
@@ -94,28 +95,33 @@ export default function WeeklyMotionScreen() {
   const [xpPopup, setXpPopup] = useState<{ amount: number; message: string } | null>(null);
 
   useEffect(() => {
+    let active = true;
     async function loadUser() {
       const savedUser = await getCurrentUser();
+      if (!active) return;
 
       if (savedUser) {
+        const [oppSubmitted, propSubmitted, propText, oppText, oppFeedback, propFeedback] = await Promise.all([
+          hasSubmittedMotion(savedUser.uid, OPPOSITION_SUBMISSION_ID),
+          hasSubmittedMotion(savedUser.uid, PROPOSITION_SUBMISSION_ID),
+          getMotionArgument(savedUser.uid, PROPOSITION_SUBMISSION_ID),
+          getMotionArgument(savedUser.uid, OPPOSITION_SUBMISSION_ID),
+          getMotionFeedback(savedUser.uid, OPPOSITION_SUBMISSION_ID),
+          getMotionFeedback(savedUser.uid, PROPOSITION_SUBMISSION_ID),
+        ]);
+        if (!active) return;
         setUser(savedUser);
-        setSubmittedSides({
-          opposition: await hasSubmittedMotion(savedUser.uid, OPPOSITION_SUBMISSION_ID),
-          proposition: await hasSubmittedMotion(savedUser.uid, PROPOSITION_SUBMISSION_ID),
-        });
-        setProposition(await getMotionArgument(savedUser.uid, PROPOSITION_SUBMISSION_ID));
-        setOpposition(await getMotionArgument(savedUser.uid, OPPOSITION_SUBMISSION_ID));
-        setFeedbackBySide({
-          opposition: await getMotionFeedback(savedUser.uid, OPPOSITION_SUBMISSION_ID),
-          proposition: await getMotionFeedback(savedUser.uid, PROPOSITION_SUBMISSION_ID),
-        });
+        setSubmittedSides({ opposition: oppSubmitted, proposition: propSubmitted });
+        setProposition(propText); setOpposition(oppText);
+        setFeedbackBySide({ opposition: oppFeedback, proposition: propFeedback });
       } else {
         router.replace('/login');
       }
     }
 
-    loadUser();
-  }, [router]);
+    loadUser().catch(() => { if (active) Alert.alert('Could not load practice', 'Please reopen this motion to load your saved arguments.'); });
+    return () => { active = false; };
+  }, [router, PROPOSITION_SUBMISSION_ID, OPPOSITION_SUBMISSION_ID]);
 
   useEffect(() => {
     async function prepareRecorder() {
@@ -154,25 +160,21 @@ export default function WeeklyMotionScreen() {
       return;
     }
 
-    const submissionId = side === 'proposition' ? PROPOSITION_SUBMISSION_ID : OPPOSITION_SUBMISSION_ID;
-
     try {
       setJudgingSide(side);
       const judgeResult = await judgeDebateArgument({
         argument: text,
         infoSlide: infoSlideText,
         motion: practiceMotion,
+        motionId: motion.id,
         side,
         userId: user.uid,
       });
 
-      await saveMotionArgument(user.uid, submissionId, text);
-      await saveMotionFeedback(user.uid, submissionId, judgeResult);
-      await markMotionSubmitted(user.uid, submissionId);
       setFeedbackBySide((currentFeedback) => ({ ...currentFeedback, [side]: judgeResult }));
       setSubmittedSides((currentSides) => ({ ...currentSides, [side]: true }));
 
-      const result = await awardXpOnce(user.uid, `motion-submit-${submissionId}`, judgeResult.score);
+      const result = judgeResult;
 
       if (result.user) {
         setUser(result.user);
@@ -224,7 +226,7 @@ export default function WeeklyMotionScreen() {
         }
 
         setTranscribingSide(sideToUpdate);
-        const transcript = await transcribeWithGoogleSpeech(audioRecorder.uri);
+        const transcript = await transcribeSpeech(audioRecorder.uri);
         appendTranscript(sideToUpdate, transcript);
         return;
       }
@@ -244,7 +246,7 @@ export default function WeeklyMotionScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container}><ComicBackdrop />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={styles.keyboardView}
@@ -252,14 +254,13 @@ export default function WeeklyMotionScreen() {
         <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
           <View style={styles.topBar}>
             <TouchableOpacity style={styles.iconButton} activeOpacity={0.8} onPress={() => router.back()}>
-              <Ionicons name="chevron-back" size={34} color="#cb8ba6" />
+              <Ionicons name="chevron-back" size={34} color="#272221" />
             </TouchableOpacity>
 
             <UserProfileBadge initials={initials} profileImageUri={user?.profileImageUri} xp={user?.xp ?? 0} />
           </View>
-
           <View style={styles.motionCard}>
-            <Text style={styles.motionHeading}>{"This week's practice motion is:"}</Text>
+            <ComicHeading style={styles.motionHeading}>{"This week's practice motion is:"}</ComicHeading>
             <View style={styles.motionBox}>
               <Text style={styles.motionText}>{practiceMotion}</Text>
             </View>
@@ -344,7 +345,7 @@ function ArgumentInput({
 
   return (
     <View style={[styles.inputCard, darker && styles.inputCardDark]}>
-      <Text style={styles.inputTitle}>{title}</Text>
+      <ComicHeading style={styles.inputTitle}>{title}</ComicHeading>
       {submitted ? (
         <>
           <TextInput
@@ -362,7 +363,7 @@ function ArgumentInput({
           <TextInput
             multiline
             placeholder="Start brainstorming..."
-            placeholderTextColor="#eab8b9"
+            placeholderTextColor="#272221"
             style={styles.textInput}
             textAlignVertical="top"
             value={value}
@@ -379,7 +380,7 @@ function ArgumentInput({
               disabled={isSpeechDisabled && !isRecording}
               onPress={onSpeechPress}
             >
-              <Ionicons name={isRecording ? 'stop' : 'mic'} size={15} color="#f9eeee" />
+              <Ionicons name={isRecording ? 'stop' : 'mic'} size={15} color="#272221" />
               <Text style={styles.speechText}>{speechLabel}</Text>
             </TouchableOpacity>
 
@@ -390,7 +391,7 @@ function ArgumentInput({
               onPress={onSubmit}
             >
               <Text style={styles.submitText}>{submitLabel}</Text>
-              <Ionicons name="arrow-forward" size={15} color="#f9eeee" />
+              <Ionicons name="arrow-forward" size={15} color="#272221" />
             </TouchableOpacity>
           </View>
         </>
@@ -407,12 +408,12 @@ function JudgeFeedback({ feedback }: { feedback: MotionFeedback }) {
       <Text style={styles.feedbackScore}>Score: {feedback.score}/100 xp</Text>
 
       <View style={styles.feedbackCard}>
-        <Text style={styles.feedbackTitle}>What you did well</Text>
+        <ComicHeading style={styles.feedbackTitle}>What you did well</ComicHeading>
         <Text style={styles.feedbackText}>{sections.doneWell}</Text>
       </View>
 
       <View style={styles.feedbackCard}>
-        <Text style={styles.feedbackTitle}>What you can do better</Text>
+        <ComicHeading style={styles.feedbackTitle}>What you can do better</ComicHeading>
         <Text style={styles.feedbackText}>{sections.improve}</Text>
       </View>
     </View>
@@ -464,7 +465,7 @@ function getInitials(name?: string) {
     .toUpperCase();
 }
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create(comicStyles({
   container: { flex: 1, backgroundColor: '#3a2b3e' },
   keyboardView: { flex: 1 },
   content: {
@@ -656,4 +657,4 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
   },
-});
+}, 'motion'));

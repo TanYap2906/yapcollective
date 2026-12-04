@@ -1,3 +1,5 @@
+import { ComicBackdrop, ComicHeading } from '@/components/Comic';
+import { comicStyles } from '@/components/comicTheme';
 import { Ionicons } from '@expo/vector-icons';
 import React, { useEffect, useState } from 'react';
 import {
@@ -8,23 +10,18 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useContent } from '@/services/content';
+import { featuredContent } from '@/data/contentTypes';
+import { ComicFooter } from '@/components/ComicFooter';
+import { ReadingScroller } from '@/components/ReadingScroller';
 import { UserProfileBadge } from '@/components/UserProfileBadge';
 import { getCurrentUser, UserProfile } from '@/storage/database';
 
-const readingLinks = [
-  'https://en.wikipedia.org/wiki/Dictatorship',
-  'https://en.wikipedia.org/wiki/Totalitarianism',
-  'https://en.wikipedia.org/wiki/Authoritarianism',
-  'https://en.wikipedia.org/wiki/History_of_democracy',
-  'https://en.wikipedia.org/wiki/Political_science',
-  'https://en.wikipedia.org/wiki/Civil_liberties',
-];
-
-const loremText =
-  'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse in lacus sit amet dui viverra volutpat quis nec augue. Mauris viverra pharetra lorem sed maximus. Morbi lacinia aliquet augue id interdum. Cras euismod imperdiet nulla at hendrerit. Quisque sed iaculis elit. Fusce pellentesque augue purus, sit amet lacinia nisl semper sed. Nunc viverra fringilla est, sed lacinia turpis egestas vitae. Nulla dictum eros id purus venenatis fringilla. Nunc consequat nisi id nunc vehicula aliquam. Nam id accumsan dui. Praesent vitae libero at orci facilisis dignissim. Integer euismod, augue id suscipit vulputate, ipsum neque cursus lectus, vitae posuere risus ante vel risus.';
-
 export default function GeneralKnowledgeScreen() {
+  const catalog = useContent();
+  const { topicId } = useLocalSearchParams<{ topicId?: string }>();
+  const topic = catalog.gk[topicId ?? ''] ?? featuredContent(catalog.gk);
   const router = useRouter();
   const [user, setUser] = useState<UserProfile | null>(null);
 
@@ -45,56 +42,56 @@ export default function GeneralKnowledgeScreen() {
   const initials = getInitials(user?.fullName);
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container}><ComicBackdrop />
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.topBar}>
           <TouchableOpacity style={styles.iconButton} activeOpacity={0.8} onPress={() => router.back()}>
-            <Ionicons name="chevron-back" size={34} color="#cb8ba6" />
+            <Ionicons name="chevron-back" size={34} color="#272221" />
           </TouchableOpacity>
 
           <UserProfileBadge initials={initials} profileImageUri={user?.profileImageUri} xp={user?.xp ?? 0} />
         </View>
-
         <View style={styles.topicCard}>
-          <Text style={styles.topicHeading}>{"This week's general knowledge topic is:"}</Text>
+          <ComicHeading style={styles.topicHeading}>{"This week's general knowledge topic is:"}</ComicHeading>
           <View style={styles.topicBox}>
-            <Text style={styles.topicTitle}>Historical Dictatorships</Text>
+            <Text style={styles.topicTitle}>{topic.title}</Text>
           </View>
         </View>
 
-        <ScrollView style={styles.articleCard} nestedScrollEnabled showsVerticalScrollIndicator>
-          <Text style={styles.articleText}>{loremText}</Text>
-          <Text style={styles.articleText}>{loremText}</Text>
-        </ScrollView>
+        <View style={styles.articleCard}>
+          <ReadingScroller key={`article-${topic.id}`} maxHeight={280} label="General knowledge article, scroll to read more">
+          {topic.articles.map((article, index) => <Text key={`${topic.id}-${index}`} style={styles.articleText}>{article}</Text>)}
+          </ReadingScroller>
+        </View>
 
         <View style={styles.linksCard}>
-          <Text style={styles.linksHeading}>Other reading materials:</Text>
-          <ScrollView style={styles.linksList} nestedScrollEnabled showsVerticalScrollIndicator>
-            {readingLinks.map((link) => (
+          <ComicHeading style={styles.linksHeading}>Other reading materials:</ComicHeading>
+          <ReadingScroller key={`links-${topic.id}`} maxHeight={110} label="Other reading materials, scroll for more links">
+            {topic.readingLinks.map((link) => (
               <View key={link} style={styles.linkRow}>
                 <Text style={styles.bullet}>-</Text>
                 <Text style={styles.linkText}>{link}</Text>
               </View>
             ))}
-          </ScrollView>
+          </ReadingScroller>
         </View>
 
         <View style={styles.quizIntroCard}>
-          <Text style={styles.quizIntroTitle}>General Knowledge Quiz</Text>
+          <ComicHeading numberOfLines={1} style={[styles.quizIntroTitle, { fontSize: 22, lineHeight: 28, letterSpacing: 0 }]}>General Knowledge Quiz</ComicHeading>
           <View style={styles.quizTopicBox}>
-            <Text style={styles.quizTopicText}>Historical Dictatorships</Text>
+            <Text style={styles.quizTopicText}>{topic.title}</Text>
           </View>
           <TouchableOpacity
             style={styles.enterQuizButton}
             activeOpacity={0.85}
-            onPress={() => router.push('/gk-quiz')}
+            onPress={() => router.push({ pathname: '/gk-quiz', params: { topicId: topic.id } })}
           >
             <Text style={styles.enterQuizText}>Enter Quiz</Text>
-            <Ionicons name="arrow-forward" size={22} color="#f9eeee" />
+            <Ionicons name="arrow-forward" size={22} color="#272221" />
           </TouchableOpacity>
         </View>
 
-        <Text style={styles.rewardText}>Read GK topics for extra rewards!</Text>
+        <ComicFooter>Read GK topics for extra rewards!</ComicFooter>
       </ScrollView>
     </SafeAreaView>
   );
@@ -113,7 +110,7 @@ function getInitials(name?: string) {
     .toUpperCase();
 }
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create(comicStyles({
   container: { flex: 1, backgroundColor: '#3a2b3e' },
   content: {
     alignSelf: 'center',
@@ -179,7 +176,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#64385c',
     borderRadius: 20,
     marginBottom: 12,
-    maxHeight: 358,
     padding: 15,
   },
   articleText: {
@@ -273,4 +269,4 @@ const styles = StyleSheet.create({
     fontSize: 16,
     textAlign: 'center',
   },
-});
+}, 'gk'));

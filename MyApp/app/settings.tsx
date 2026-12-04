@@ -1,5 +1,8 @@
+import { ComicBackdrop, ComicHeading } from '@/components/Comic';
+import { comicStyles } from '@/components/comicTheme';
 import { Ionicons } from '@expo/vector-icons';
-import { Directory, File, Paths } from 'expo-file-system';
+import { cloudProfilePhoto } from '@/services/profilePhoto';
+import { PasswordInput } from '@/components/PasswordInput';
 import * as ImagePicker from 'expo-image-picker';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
@@ -18,6 +21,7 @@ import {
   getCurrentUser,
   logoutUser,
   updateCurrentUserProfile,
+  accountErrorMessage,
   UserProfile,
 } from '@/storage/database';
 
@@ -26,6 +30,7 @@ export default function SettingsScreen() {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [fullName, setFullName] = useState('');
   const [password, setPassword] = useState('');
+  const [currentPassword, setCurrentPassword] = useState('');
   const [profileImageUri, setProfileImageUri] = useState<string | undefined>();
   const [isSaving, setIsSaving] = useState(false);
   const [isSavingPhoto, setIsSavingPhoto] = useState(false);
@@ -41,11 +46,10 @@ export default function SettingsScreen() {
 
       setUser(savedUser);
       setFullName(savedUser.fullName);
-      setPassword(savedUser.password);
       setProfileImageUri(savedUser.profileImageUri);
     }
 
-    loadUser();
+    loadUser().catch(error => Alert.alert('Profile', accountErrorMessage(error)));
   }, [router]);
 
   const initials = getInitials(fullName);
@@ -71,8 +75,7 @@ export default function SettingsScreen() {
       if (selectedUri) {
         try {
           setIsSavingPhoto(true);
-          const savedImageUri = saveProfilePictureLocally(selectedUri);
-          setProfileImageUri(savedImageUri);
+          const savedImageUri = await cloudProfilePhoto(selectedUri);
 
           const updatedUser = await updateCurrentUserProfile({
             profileImageUri: savedImageUri,
@@ -80,10 +83,11 @@ export default function SettingsScreen() {
 
           if (updatedUser) {
             setUser(updatedUser);
+            setProfileImageUri(updatedUser.profileImageUri);
             Alert.alert('Profile picture saved', 'Your new profile picture has been updated.');
           }
-        } catch {
-          Alert.alert('Photo error', 'Could not save that profile picture. Please try another image.');
+        } catch (error) {
+          Alert.alert('Photo error', accountErrorMessage(error));
         } finally {
           setIsSavingPhoto(false);
         }
@@ -97,8 +101,8 @@ export default function SettingsScreen() {
       return;
     }
 
-    if (password.length < 4) {
-      Alert.alert('Password too short', 'Please use at least 4 characters.');
+    if (password && password.length < 6) {
+      Alert.alert('Password too short', 'Please use at least 6 characters.');
       return;
     }
 
@@ -108,15 +112,17 @@ export default function SettingsScreen() {
       const updatedUser = await updateCurrentUserProfile({
         fullName: fullName.trim(),
         password,
+        currentPassword,
         profileImageUri,
       });
 
       if (updatedUser) {
         setUser(updatedUser);
+        setPassword(''); setCurrentPassword('');
         Alert.alert('Profile saved', 'Your profile has been updated.');
       }
-    } catch {
-      Alert.alert('Profile error', 'Could not save your profile.');
+    } catch (error) {
+      Alert.alert('Profile error', accountErrorMessage(error));
     } finally {
       setIsSaving(false);
     }
@@ -129,7 +135,7 @@ export default function SettingsScreen() {
 
   if (!user) {
     return (
-      <SafeAreaView style={styles.container}>
+      <SafeAreaView style={styles.container}><ComicBackdrop />
         <View style={styles.centerContent}>
           <Text style={styles.loadingText}>Loading...</Text>
         </View>
@@ -138,15 +144,14 @@ export default function SettingsScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+    <SafeAreaView style={styles.container}><ComicBackdrop />
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
         <View style={styles.topBar}>
           <TouchableOpacity style={styles.iconButton} activeOpacity={0.8} onPress={() => router.back()}>
-            <Ionicons name="chevron-back" size={34} color="#cb8ba6" />
+            <Ionicons name="chevron-back" size={34} color="#272221" />
           </TouchableOpacity>
-          <Text style={styles.title}>Settings</Text>
+          <ComicHeading style={styles.title}>Settings</ComicHeading>
         </View>
-
         <View style={styles.profileHeader}>
           <TouchableOpacity
             style={styles.avatarButton}
@@ -160,7 +165,7 @@ export default function SettingsScreen() {
               <Text style={styles.avatarInitials}>{initials}</Text>
             )}
             <View style={styles.editIcon}>
-              <Ionicons name="camera" size={17} color="#f9eeee" />
+              <Ionicons name="camera" size={17} color="#272221" />
             </View>
           </TouchableOpacity>
 
@@ -170,13 +175,13 @@ export default function SettingsScreen() {
         </View>
 
         <View style={styles.formCard}>
-          <Text style={styles.sectionTitle}>Profile</Text>
+          <ComicHeading style={styles.sectionTitle}>Profile</ComicHeading>
 
           <Text style={styles.label}>Username</Text>
           <TextInput
             style={styles.input}
             placeholder="Username"
-            placeholderTextColor="#64385c"
+            placeholderTextColor="#272221"
             value={fullName}
             onChangeText={setFullName}
           />
@@ -185,15 +190,16 @@ export default function SettingsScreen() {
           <TextInput editable={false} style={[styles.input, styles.disabledInput]} value={user.email} />
 
           <Text style={styles.label}>Password</Text>
-          <TextInput
-            secureTextEntry
+          <PasswordInput
             style={styles.input}
-            placeholder="Password"
-            placeholderTextColor="#64385c"
+            placeholder="New password (optional)"
+            autoCapitalize="none"
+            placeholderTextColor="#272221"
             value={password}
             onChangeText={setPassword}
           />
 
+          {password.length > 0 && <PasswordInput style={styles.input} placeholder="Current password" value={currentPassword} onChangeText={setCurrentPassword} />}
           <TouchableOpacity
             style={[styles.saveButton, isSaving && styles.disabledButton]}
             activeOpacity={0.85}
@@ -205,7 +211,7 @@ export default function SettingsScreen() {
         </View>
 
         <TouchableOpacity style={styles.logoutButton} activeOpacity={0.85} onPress={handleLogout}>
-          <Ionicons name="log-out-outline" size={22} color="#f9eeee" />
+          <Ionicons name="log-out-outline" size={22} color="#272221" />
           <Text style={styles.logoutText}>Logout</Text>
         </TouchableOpacity>
       </ScrollView>
@@ -222,20 +228,7 @@ function getInitials(name: string) {
     .toUpperCase();
 }
 
-function saveProfilePictureLocally(uri: string) {
-  const sourceFile = new File(uri);
-  const profileDirectory = new Directory(Paths.document, 'profile-pictures');
-
-  profileDirectory.create({ idempotent: true, intermediates: true });
-
-  const fileExtension = sourceFile.extension || '.jpg';
-  const savedFile = new File(profileDirectory, `profile-${Date.now()}${fileExtension}`);
-
-  sourceFile.copy(savedFile);
-  return savedFile.uri;
-}
-
-const styles = StyleSheet.create({
+const styles = StyleSheet.create(comicStyles({
   container: { flex: 1, backgroundColor: '#3a2b3e' },
   centerContent: { alignItems: 'center', flex: 1, justifyContent: 'center' },
   loadingText: {
@@ -385,4 +378,4 @@ const styles = StyleSheet.create({
     fontFamily: 'Alata_400Regular',
     fontSize: 18,
   },
-});
+}, 'settings'));

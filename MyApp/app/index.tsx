@@ -1,128 +1,36 @@
 import React, { useEffect, useState } from 'react';
-import {
-  ActivityIndicator,
-  SafeAreaView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { ActivityIndicator, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { getCurrentUser } from '@/storage/database';
+import { ComicButton, Halftone, ComicBackdrop, ComicHeading } from '@/components/Comic';
+import { comic, inkShadow } from '@/components/comicTheme';
 
 export default function WelcomeScreen() {
   const router = useRouter();
   const [checkingUser, setCheckingUser] = useState(true);
-
   useEffect(() => {
-    async function checkSavedLogin() {
-      const savedUser = await getCurrentUser();
-
-      if (savedUser) {
-        router.replace('/home');
-      } else {
-        setCheckingUser(false);
-      }
-    }
-
-    checkSavedLogin();
+    let active = true;
+    getCurrentUser().then((user) => {
+      if (!active) return;
+      if (user) router.replace('/home'); else setCheckingUser(false);
+    }).catch(() => { if (active) setCheckingUser(false); });
+    return () => { active = false; };
   }, [router]);
-
-  if (checkingUser) {
-    return (
-      <SafeAreaView style={styles.container}>
-        <View style={styles.content}>
-          <ActivityIndicator color="#f9eeee" size="large" />
-        </View>
-      </SafeAreaView>
-    );
-  }
-
-  return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.content}>
-        <View style={styles.logoContainer}>
-          <Text style={styles.logoText}>YAP</Text>
-        </View>
-
-        <Text style={styles.title}>yap collective</Text>
-        <Text style={styles.tagline}>learning debate made easy</Text>
-
-        <TouchableOpacity
-          style={styles.button}
-          activeOpacity={0.85}
-          onPress={() => router.push('/login')}
-        >
-          <Text style={styles.buttonText}>Get Started</Text>
-        </TouchableOpacity>
-      </View>
-    </SafeAreaView>
-  );
+  if (checkingUser) return <View style={styles.loading}><ActivityIndicator color={comic.yellow} /></View>;
+  return <SafeAreaView style={styles.screen}><ComicBackdrop /><View style={styles.content}>
+    <View style={styles.logoPanel}>
+      <Halftone opacity={0.25} style={{ left: -100, top: -40 }} />
+      <ComicHeading style={styles.logo}>YAP</ComicHeading>
+    </View>
+    <ComicHeading style={styles.title}>yap collective</ComicHeading>
+    <ComicButton style={styles.button} onPress={() => router.push('/login')}>Log in / Sign up</ComicButton>
+  </View></SafeAreaView>;
 }
-
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#3a2b3e',
-  },
-
-  content: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 30,
-  },
-
-  logoContainer: {
-    width: 150,
-    height: 150,
-    borderRadius: 35,
-    backgroundColor: '#eab8b9',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 40,
-  },
-
-  logoText: {
-    fontSize: 44,
-    fontFamily: 'Alata_400Regular',
-    color: '#3a2b3e',
-  },
-
-  title: {
-    fontSize: 36,
-    fontFamily: 'Alata_400Regular',
-    color: '#f9eeee',
-    textTransform: 'lowercase',
-    marginBottom: 12,
-  },
-
-  tagline: {
-    fontSize: 18,
-    fontFamily: 'Alata_400Regular',
-    color: '#f9eeee',
-    textAlign: 'center',
-    marginBottom: 70,
-  },
-
-  button: {
-    width: '100%',
-    backgroundColor: '#cb8ba6',
-    paddingVertical: 18,
-    borderRadius: 24,
-    alignItems: 'center',
-    shadowOpacity: 0.15,
-    shadowRadius: 8,
-    shadowOffset: {
-      width: 0,
-      height: 4,
-    },
-    elevation: 4,
-  },
-
-  buttonText: {
-    fontSize: 18,
-    fontFamily: 'Alata_400Regular',
-    color: '#3a2b3e',
-  },
+  screen: { flex: 1 }, loading: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  content: { flex: 1, justifyContent: 'center', alignItems: 'center', alignSelf: 'center', width: '100%', maxWidth: 430, paddingHorizontal: 30, paddingVertical: 45 },
+  logoPanel: { width: 170, height: 160, backgroundColor: comic.yellow, borderWidth: 5, borderColor: comic.ink, alignItems: 'center', justifyContent: 'center', marginBottom: 32, overflow: 'hidden', transform: [{ rotate: '-5deg' }], ...inkShadow },
+  logo: { fontFamily: comic.display, fontWeight: '400', fontSize: 72, color: comic.ink, fontStyle: 'italic', textShadowColor: comic.white, textShadowOffset: { width: 3, height: 2 }, textShadowRadius: 0 },
+  title: { fontFamily: comic.display, fontWeight: '400', textTransform: 'uppercase', fontSize: 39, lineHeight: 47, textAlign: 'center', color: comic.white, marginBottom: 44, textShadowColor: comic.ink, textShadowOffset: { width: 3, height: 3 }, textShadowRadius: 0 },
+  button: { width: '100%' },
 });

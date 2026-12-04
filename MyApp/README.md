@@ -45,6 +45,12 @@ npm run reset-project
 
 This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
 
+## Published content and Firebase
+
+See [FIREBASE_SETUP.md](./FIREBASE_SETUP.md) for Firebase configuration, content schemas, API endpoints, initial upload, updates and current scope. Published content is separate from the existing local user/progress store.
+
+Run `node scripts/check-content.cjs` to check content validation, publishing, caching and Firestore mapping without cloud credentials.
+
 ## Learn more
 
 To learn more about developing your project with Expo, look at the following resources:

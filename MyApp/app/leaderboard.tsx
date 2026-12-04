@@ -1,26 +1,17 @@
+import { ComicBackdrop, ComicHeading } from '@/components/Comic';
+import { ComicFooter } from '@/components/ComicFooter';
+import { comicStyles } from '@/components/comicTheme';
 import { Ionicons } from '@expo/vector-icons';
 import React, { useEffect, useState } from 'react';
-import { SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { UserProfileBadge } from '@/components/UserProfileBadge';
 import { getCurrentUser, getUsers, UserProfile } from '@/storage/database';
 
-const sampleLeaders = [
-  { id: 'sample-1', name: 'jimmy123', xp: 760 },
-  { id: 'sample-2', name: 'john6767', xp: 670 },
-  { id: 'sample-3', name: 'timmytan67', xp: 540 },
-  { id: 'sample-4', name: 'john-tan', xp: 420 },
-  { id: 'sample-5', name: 'jimmytuffknuckles', xp: 360 },
-  { id: 'sample-6', name: 'timmythefirst', xp: 280 },
-  { id: 'sample-7', name: 'jimjimbob', xp: 190 },
-  { id: 'sample-8', name: 'timmyjimmy', xp: 90 },
-  { id: 'sample-9', name: 'jimmythesecond', xp: 10 },
-];
-
 export default function LeaderboardScreen() {
   const router = useRouter();
   const [user, setUser] = useState<UserProfile | null>(null);
-  const [leaders, setLeaders] = useState(sampleLeaders);
+  const [leaders, setLeaders] = useState<{ id: string; name: string; xp: number }[]>([]);
 
   useEffect(() => {
     async function loadUser() {
@@ -34,32 +25,31 @@ export default function LeaderboardScreen() {
           name: savedAppUser.fullName.replace(/\s+/g, '').toLowerCase(),
           xp: savedAppUser.xp ?? 0,
         }));
-        setLeaders([...userLeaders, ...sampleLeaders].sort((a, b) => b.xp - a.xp));
+        setLeaders(userLeaders.sort((a, b) => b.xp - a.xp));
       } else {
         router.replace('/login');
       }
     }
 
-    loadUser();
+    loadUser().catch(() => Alert.alert('Leaderboard', 'Could not load the leaderboard. Please reopen this page to retry.'));
   }, [router]);
 
   const initials = getInitials(user?.fullName);
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container}><ComicBackdrop />
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.topBar}>
           <TouchableOpacity style={styles.iconButton} activeOpacity={0.8} onPress={() => router.back()}>
-            <Ionicons name="menu" size={36} color="#cb8ba6" />
+            <Ionicons name="menu" size={36} color="#272221" />
           </TouchableOpacity>
 
           <UserProfileBadge initials={initials} profileImageUri={user?.profileImageUri} xp={user?.xp ?? 0} />
         </View>
-
         <View style={styles.leaderboardCard}>
           <View style={styles.titleRow}>
-            <Ionicons name="trophy" size={34} color="#64385c" />
-            <Text style={styles.title}>Leaderboard</Text>
+            <Ionicons name="trophy" size={34} color="#272221" />
+            <Text accessibilityRole="header" style={styles.title}>Leaderboard</Text>
           </View>
 
           {leaders.map((leader, index) => {
@@ -81,9 +71,9 @@ export default function LeaderboardScreen() {
           })}
         </View>
 
-        <Text style={styles.footerText}>
+        <ComicFooter style={{ marginTop: 40 }}>
           Complete lessons, read general knowledge pages, and submit cases for practice motions to gain xp!
-        </Text>
+        </ComicFooter>
       </ScrollView>
     </SafeAreaView>
   );
@@ -102,7 +92,7 @@ function getInitials(name?: string) {
     .toUpperCase();
 }
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create(comicStyles({
   container: { flex: 1, backgroundColor: '#3a2b3e' },
   content: {
     alignSelf: 'center',
@@ -153,6 +143,7 @@ const styles = StyleSheet.create({
     color: '#3a2b3e',
     fontFamily: 'Alata_400Regular',
     fontSize: 24,
+    lineHeight: 31,
   },
   rankRow: {
     alignItems: 'center',
@@ -204,8 +195,8 @@ const styles = StyleSheet.create({
     color: '#eab8b9',
     fontFamily: 'Alata_400Regular',
     fontSize: 18,
-    lineHeight: 26,
+    lineHeight: 29,
     marginTop: 40,
     textAlign: 'center',
   },
-});
+}, 'leaderboard'));
