@@ -1,8 +1,9 @@
 import { createUserWithEmailAndPassword, EmailAuthProvider, reauthenticateWithCredential, signInWithEmailAndPassword, signOut, updatePassword, updateProfile } from 'firebase/auth';
-import { firebaseAuth } from '../services/firebase';
+import { firebaseAuth, configureLoginPersistence } from '../services/firebase';
 import { AccountError, accountRequest } from '../services/accountApi';
 import { legacyUser, migrationPayload, removeMigratedLocalData } from './localMigration';
 import type { LeaderboardUser, MotionFeedback, UserProfile } from '../data/userTypes';
+import { clearHomePreview } from './homePreview';
 export type { MotionFeedback, UserProfile } from '../data/userTypes';
 
 const ready = new Set<string>();
@@ -46,8 +47,9 @@ export function accountErrorMessage(error: unknown): string {
   };
   return messages[code ?? ''] ?? (error instanceof Error ? error.message : 'Please try again.');
 }
-export async function signInUser(email: string, password: string, upgradedPassword?: string): Promise<UserProfile> {
+export async function signInUser(email: string, password: string, upgradedPassword?: string, keepSignedIn = true): Promise<UserProfile> {
   const auth = firebaseAuth(), normalized = email.trim().toLowerCase();
+  await configureLoginPersistence(keepSignedIn);
   const legacy = await legacyUser(normalized);
   try { await signInWithEmailAndPassword(auth, normalized, password); }
   catch (error) {
@@ -65,10 +67,11 @@ export async function signInUser(email: string, password: string, upgradedPasswo
   }
   return prepareAccount();
 }
-export async function registerUser(fullName: string, email: string, password: string): Promise<UserProfile> {
+export async function registerUser(fullName: string, email: string, password: string, keepSignedIn = true): Promise<UserProfile> {
   if (!fullName.trim()) throw new Error('Please enter your name.');
   if (password.length < 6) throw new Error('Please use a password with at least 6 characters.');
   const auth = firebaseAuth();
+  await configureLoginPersistence(keepSignedIn);
   await createUserWithEmailAndPassword(auth, email.trim().toLowerCase(), password);
   await updateProfile(auth.currentUser!, { displayName: fullName.trim() });
   return prepareAccount();
@@ -77,8 +80,14 @@ export async function getCurrentUser(): Promise<UserProfile | null> {
   const auth = firebaseAuth(); await auth.authStateReady();
   return auth.currentUser ? prepareAccount() : null;
 }
+export async function getSignedInUserId(): Promise<string | null> {
+  const auth = firebaseAuth(); await auth.authStateReady();
+  return auth.currentUser?.uid ?? null;
+}
 export async function logoutUser(): Promise<void> {
+  const uid = firebaseAuth().currentUser?.uid;
   await signOut(firebaseAuth()); ready.clear(); preparing.clear();
+  if (uid) await clearHomePreview(uid).catch(() => undefined);
 }
 export async function getUsers(): Promise<LeaderboardUser[]> {
   return accountRequest<LeaderboardUser[]>(undefined, undefined, 'leaderboard');

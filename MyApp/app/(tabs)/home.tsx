@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Animated, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, Animated, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Halftone, ComicBackdrop, ComicHeading } from '@/components/Comic';
@@ -7,12 +7,12 @@ import { comic } from '@/components/comicTheme';
 import { LearningProgressBar } from '@/components/LearningProgressBar';
 import { UserProfileBadge } from '@/components/UserProfileBadge';
 import { getLearningOverview } from '@/storage/learning';
-import { getCurrentUser, type UserProfile } from '@/storage/database';
+import { getCurrentUser, getSignedInUserId } from '@/storage/database';
+import { readHomePreview, saveHomePreview, type HomePreview } from '@/storage/homePreview';
 import { units } from '@/data/units';
 import { useContent } from '@/services/content';
 import { featuredContent } from '@/data/contentTypes';
 
-type Overview = Awaited<ReturnType<typeof getLearningOverview>>;
 const drawerWidth = 320;
 export default function HomeScreen() {
   const catalog = useContent();
@@ -20,24 +20,41 @@ export default function HomeScreen() {
   const motion = featuredContent(catalog.motions);
   const router = useRouter();
   const { width } = useWindowDimensions();
-  const [state, setState] = useState<{ user: UserProfile; learning: Overview } | null>(null);
+  const [state, setState] = useState<HomePreview | null>(null);
+  const [loadError, setLoadError] = useState('');
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  const [refreshing, setRefreshing] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [drawerX] = useState(() => new Animated.Value(-drawerWidth));
   useFocusEffect(useCallback(() => {
     let active = true;
+    setLoadError('');
     (async () => {
+      const uid = await getSignedInUserId();
+      if (!active) return;
+      if (!uid) { setState(null); router.replace('/login'); return; }
+      setState(previous => previous?.user.uid === uid ? previous : null);
+      const preview = await readHomePreview(uid);
+      if (!active) return;
+      if (preview) setState(preview);
+      setRefreshing(true);
       const user = await getCurrentUser();
-      if (!user) { router.replace('/login'); return; }
+      if (!active) return;
+      if (!user || user.uid !== uid) { setState(null); router.replace('/login'); return; }
       const learning = await getLearningOverview(user.uid);
-      if (active) setState({ user, learning });
-    })().catch(() => { if (active) Alert.alert('Could not load progress', 'Please reopen the home screen to try again.'); });
+      if (active) {
+        setState({ user, learning });
+        void saveHomePreview({ user, learning }).catch(() => undefined);
+      }
+    })().catch(() => { if (active) setLoadError('Could not refresh progress. Check your connection and try again.'); })
+      .finally(() => { if (active) setRefreshing(false); });
     return () => { active = false; };
-  }, [router, catalog]));
+  }, [router, catalog, loadAttempt]));
   useEffect(() => {
     const animation = Animated.timing(drawerX, { duration: 240, toValue: isDrawerOpen ? 0 : -drawerWidth, useNativeDriver: true });
     animation.start(); return () => animation.stop();
   }, [drawerX, isDrawerOpen]);
-  if (!state) return <SafeAreaView style={styles.loading}><ComicBackdrop /><ActivityIndicator color={comic.yellow} /><Text style={styles.loadingText}>Loading...</Text></SafeAreaView>;
+  if (!state) return <SafeAreaView style={styles.loading}><ComicBackdrop />{!loadError && <ActivityIndicator color={comic.yellow} />}<Text style={styles.loadingText}>{loadError || 'Loading your account. The server may be waking up...'}</Text>{Boolean(loadError) && <Action label="Try again" onPress={() => setLoadAttempt(value => value + 1)} />}</SafeAreaView>;
   const { user, learning } = state;
   const available = units.filter((unit) => unit.totalLessons > 0 && learning.access.units[unit.id]?.unlocked);
   if (!available.length) return <SafeAreaView style={styles.loading}><ComicBackdrop /><Text style={styles.loadingText}>Loading your unlocked units...</Text><Action label="View Units" onPress={() => router.push('/unit-dashboard')} /></SafeAreaView>;
@@ -52,9 +69,10 @@ export default function HomeScreen() {
   const hour = new Date().getHours();
   const greeting = hour < 12 ? 'Good Morning,' : hour < 18 ? 'Good Afternoon,' : 'Good Evening,';
   const openUnit = () => router.push({ pathname: '/unit', params: { unitId: featured.id } });
-  const navigate = (path: '/unit-dashboard' | '/leaderboard' | '/settings') => { setIsDrawerOpen(false); router.push(path); };
+  const navigate = (path: '/unit-dashboard' | '/leaderboard' | '/settings' | '/parents') => { setIsDrawerOpen(false); router.push(path); };
   return <SafeAreaView style={styles.screen}><ComicBackdrop />
     <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      {Boolean(refreshing || loadError) && <View style={styles.refreshNotice}><Text style={styles.refreshText}>{loadError || 'Showing saved progress while checking for updates...'}</Text>{Boolean(loadError) && <Action label="Retry" onPress={() => setLoadAttempt(value => value + 1)} />}</View>}
       <View style={styles.topBar}>
         <Pressable accessibilityRole="button" accessibilityLabel="Open menu" onPress={() => setIsDrawerOpen(true)} style={styles.iconButton}><Ionicons name="menu" size={30} color={comic.yellow} /></Pressable>
         <UserProfileBadge initials={initials} profileImageUri={user.profileImageUri} xp={user.xp ?? 0} />
@@ -99,6 +117,7 @@ export default function HomeScreen() {
       <View style={styles.drawerTop}><Text style={styles.drawerTitle}>Menu</Text><Pressable accessibilityRole="button" accessibilityLabel="Close menu" onPress={() => setIsDrawerOpen(false)} style={styles.iconButton}><Ionicons name="close" size={30} color={comic.yellow} /></Pressable></View>
       <DrawerItem label="Units & Lessons" icon="library-outline" onPress={() => navigate('/unit-dashboard')} />
       <DrawerItem label="Leaderboard" icon="trophy-outline" onPress={() => navigate('/leaderboard')} />
+      <DrawerItem label="Note to parents" icon="people-outline" onPress={() => navigate('/parents')} />
       <DrawerItem label="Settings" icon="options-outline" onPress={() => navigate('/settings')} />
     </Animated.View>
   </SafeAreaView>;
@@ -111,6 +130,8 @@ function DrawerItem({ label, icon, onPress }: { label: string; icon: React.Compo
 }
 const styles = StyleSheet.create({
   screen: { flex: 1 }, loading: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 14 }, loadingText: { fontFamily: comic.body, color: comic.white },
+  refreshNotice: { backgroundColor: comic.white, borderWidth: 2, borderColor: comic.ink, padding: 10, marginBottom: 12, gap: 10 },
+  refreshText: { fontFamily: comic.body, color: comic.ink, fontSize: 14, lineHeight: 20 },
   content: { width: '100%', maxWidth: 740, alignSelf: 'center', paddingHorizontal: 20, paddingTop: 22, paddingBottom: 32 },
   topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 14, marginBottom: 12 },
   iconButton: { width: 40, height: 40, backgroundColor: comic.ink, borderWidth: 3, borderColor: comic.yellow, justifyContent: 'center', alignItems: 'center', boxShadow: '3px 3px 0px #171710' },

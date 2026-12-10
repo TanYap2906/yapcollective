@@ -9,9 +9,10 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { getLessonById, getUnitById, type Page } from '@/data/units';
-import { assessPage, writingReady, type Answer } from '@/data/assessment';
+import { assessPage, type Answer } from '@/data/assessment';
+import { MAX_WRITING_LENGTH, type WritingAssessment } from '@/data/writingAssessment';
 import { getCurrentUser, type UserProfile } from '@/storage/database';
-import { completePage, getLearningOverview, getLessonRecord, rememberUnit, type LessonRecord } from '@/storage/learning';
+import { completePage, getLearningOverview, getLessonRecord, markWritingAnswer, rememberUnit, type LessonRecord } from '@/storage/learning';
 import { LearningProgressBar } from '@/components/LearningProgressBar';
 import { LessonReading } from '@/components/LessonReading';
 import { OrderingCards } from '@/components/OrderingCards';
@@ -35,7 +36,7 @@ export default function LessonScreen() {
   const [record, setRecord] = useState<LessonRecord>({ completedPageIds: [], answers: {} });
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState<Answer>({});
-  const [checked, setChecked] = useState<{ correct: boolean; feedback: string } | null>(null);
+  const [checked, setChecked] = useState<({ correct: boolean; feedback: string } & Partial<Pick<WritingAssessment, 'criteria'>>) | null>(null);
   const [reviewing, setReviewing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [draggingOrder, setDraggingOrder] = useState(false);
@@ -85,6 +86,13 @@ export default function LessonScreen() {
     setIndex(next); setAnswer(initialAnswer(nextPage, saved.answers[nextPage.id]));
     setChecked(null); setReviewing(false); scroll.current?.scrollTo({ y: 0, animated: false });
   }
+  async function markWriting() {
+    if (!user || !lesson || !page || busy || !answer.text?.trim()) return;
+    setBusy(true); setChecked(null); setReviewing(false);
+    try { setChecked(await markWritingAnswer(user.uid, lesson.id, page.id, answer)); }
+    catch (error) { Alert.alert('Could not mark your answer', error instanceof Error ? error.message : 'Please try again. Your answer has not passed yet.'); }
+    finally { setBusy(false); }
+  }
   async function next() {
     if (!user || !lesson || !page || busy) return;
     if (page.type === 'content' && panelIndex < panels.length - 1) {
@@ -92,8 +100,7 @@ export default function LessonScreen() {
       scroll.current?.scrollTo({ y: 0, animated: false });
       return;
     }
-    if (writing && !writingReady(page, answer)) { Alert.alert('Check your response', 'Write a response and check each point after reviewing the example.'); return; }
-    if (!writing && page.type !== 'content' && !checked?.correct) return;
+    if (page.type !== 'content' && !checked?.correct) return;
     setBusy(true);
     try {
       const saved = await completePage(user.uid, lesson, page.id, answer);
@@ -101,8 +108,9 @@ export default function LessonScreen() {
       if (index + 1 === lesson.pages.length) {
         Alert.alert('Lesson completed', saved.xp ? `You earned ${saved.xp} XP. Your progress has been saved.` : 'Your progress has been saved. You can review this lesson again.', [{ text: 'Back to lessons', onPress: () => router.dismissTo({ pathname: '/unit', params: { unitId: unit!.id } }) }]);
       } else moveTo(index + 1, saved.record);
-    } catch {
-      Alert.alert('Could not finish saving', 'Stay on this page and try again. Any reward already saved will not be awarded twice.');
+    } catch (error) {
+      if (writing) setChecked(null);
+      Alert.alert('Could not finish saving', error instanceof Error ? error.message : 'Stay on this page and try again. Any reward already saved will not be awarded twice.');
     } finally { setBusy(false); }
   }
 
@@ -117,7 +125,7 @@ export default function LessonScreen() {
     <TouchableOpacity accessibilityRole="button" disabled={busy} onPress={() => router.dismissTo({ pathname: '/unit', params: { unitId: unit.id } })}><Text style={styles.back}>← {unit.title}</Text></TouchableOpacity>
     <Text style={styles.lessonNumber}>Lesson {lesson['lesson number']}</Text>
     <ComicHeading style={styles.lessonLabel}>{lesson['lesson name']}</ComicHeading>
-    <Text style={styles.caption}>Page {index + 1} of {lesson.pages.length} · {page.section}{page.extension ? ' · Extension' : ''}</Text>
+    <Text style={styles.caption}>Page {index + 1} of {lesson.pages.length} · {writing ? 'AI-marked practice' : page.section}{page.extension ? ' · Extension' : ''}</Text>
     <LearningProgressBar progress={completedPages / lesson.pages.length * 100} label="Lesson completion" style={styles.lessonProgress} />
     <Text style={styles.completionCount}>{completedPages}/{lesson.pages.length} pages completed</Text>
     </View></View>
@@ -129,7 +137,7 @@ export default function LessonScreen() {
         onSelect={(nextPanel) => { setReading({ pageId: page.id, index: nextPanel }); scroll.current?.scrollTo({ y: 0, animated: false }); }} />
       {panelIndex === panels.length - 1 && page.example1 && <View style={styles.feedback}><LessonReading text={page.example1} light /></View>}
     </> : <>
-      <ComicHeading style={styles.title}>{page.type === 'reflection' ? 'Your turn' : page.section}</ComicHeading>
+      <ComicHeading style={styles.title}>{writing ? 'AI-marked practice' : page.section}</ComicHeading>
       <QuestionCard text={page.question} />
       {page.type === 'multi-select' && <ComicFooter>Select all answers that apply.</ComicFooter>}
       {(page.type === 'mcq' || page.type === 'multi-select') && options.map((option) => {
@@ -148,20 +156,28 @@ export default function LessonScreen() {
         {checked && <AnswerIndicator status={matchingStatus(page, answer, option['option number'])} label={matchingStatus(page, answer, option['option number']) === 'correct' ? 'Correct match' : `Incorrect — correct match: ${option['correct match']}`} />}
       </View>)}
       {writing && <>
-        <TextInput accessibilityLabel="Your written response" value={answer.text ?? ''} onChangeText={(text) => { setAnswer({ text, checks: [] }); setReviewing(false); }} editable={!busy} multiline textAlignVertical="top" style={styles.input} placeholder="Write your response here…" placeholderTextColor="#705a70" />
-        <ComicFooter>This is a self-assessment task. Your writing is saved on this device; it is not automatically graded.</ComicFooter>
-        {!reviewing ? <Button label="Review my response" disabled={busy || !answer.text?.trim()} onPress={() => setReviewing(true)} /> : <>
-          <View style={styles.feedback}><ComicHeading style={styles.feedbackTitle}>One possible response</ComicHeading><LessonReading text={page['model answer']} light /><View style={styles.readingGap} /><LessonReading text={page.explanation} light /></View>
-          <Text style={styles.question}>Check your response. Revise it if a point is missing.</Text>
-          {page.rubric?.map((point, i) => <TouchableOpacity key={point} disabled={busy} accessibilityRole="checkbox" accessibilityState={{ checked: answer.checks?.includes(i) ?? false }} style={styles.option} onPress={() => setAnswer({ ...answer, checks: answer.checks?.includes(i) ? answer.checks.filter((n) => n !== i) : [...(answer.checks ?? []), i] })}><Text style={styles.body}>{answer.checks?.includes(i) ? '✓ ' : '○ '}<LessonText text={point} /></Text></TouchableOpacity>)}
-        </>}
+        <ComicHeading style={styles.feedbackTitle}>What your answer needs</ComicHeading>
+        {page.rubric?.map((point, i) => <View key={i} style={styles.option}><LessonText style={styles.body} text={String(i + 1) + '. ' + point} /></View>)}
+        <TextInput accessibilityLabel="Your written response" value={answer.text ?? ''} onChangeText={(text) => { changeAnswer({ text }); setReviewing(false); }} editable={!busy} maxLength={MAX_WRITING_LENGTH} multiline textAlignVertical="top" style={styles.input} placeholder="Write your response here." placeholderTextColor="#705a70" />
+        <ComicFooter>Your answer must meet every criterion before you can continue.</ComicFooter>
+        {!checked?.correct && <Button label={busy ? 'Marking your answer...' : checked ? 'Try again' : 'Mark my answer'} disabled={busy || !answer.text?.trim()} onPress={markWriting} />}
+        {checked && <View accessibilityLiveRegion="polite" style={[styles.feedback, checked.correct ? answerColors.correct : answerColors.incorrect]}>
+          <AnswerIndicator status={checked.correct ? 'correct' : 'incorrect'} label={checked.correct ? 'Passed — every criterion met' : 'Not yet — improve your answer and try again'} />
+          <LessonReading text={checked.feedback} />
+          {checked.criteria?.map((criterion, i) => <View key={i} style={[styles.card, criterion.met ? answerColors.correct : answerColors.incorrect]}>
+            <AnswerIndicator status={criterion.met ? 'correct' : 'incorrect'} label={(criterion.met ? 'Met: ' : 'Needs work: ') + criterion.criterion} />
+            <LessonReading text={criterion.feedback} />
+          </View>)}
+        </View>}
+        {checked?.correct && <Button label={reviewing ? 'Hide example' : 'View example'} disabled={busy} onPress={() => setReviewing(!reviewing)} />}
+        {checked?.correct && reviewing && <View style={styles.feedback}><ComicHeading style={styles.feedbackTitle}>One possible response</ComicHeading><LessonReading text={page['model answer']} /><View style={styles.readingGap} /><LessonReading text={page.explanation} /></View>}
       </>}
       {!writing && checked && <View accessibilityLiveRegion="polite" style={[styles.feedback, checked.correct ? answerColors.correct : answerColors.incorrect]}><AnswerIndicator status={checked.correct ? 'correct' : 'incorrect'} label={checked.correct ? 'Correct — well done!' : 'Not quite — review the corrections below'} /><View style={styles.readingGap} /><LessonReading text={checked.feedback} /></View>}
       {!writing && !checked?.correct && <Button label="Check answer" disabled={busy || draggingOrder} onPress={() => setChecked(assessPage(page, answer))} />}
     </>}
     <View style={styles.navigation}>
       <Button label="Previous" disabled={busy || draggingOrder || index === 0} onPress={() => moveTo(index - 1)} />
-      {(page.type === 'content' || checked?.correct || (writing && reviewing)) && <Button label={busy ? 'Saving…' : index + 1 === lesson.pages.length && (page.type !== 'content' || panelIndex === panels.length - 1) ? 'Finish lesson' : 'Next'} disabled={busy || (writing && !writingReady(page, answer))} onPress={next} />}
+      {(page.type === 'content' || checked?.correct) && <Button label={busy ? 'Saving…' : index + 1 === lesson.pages.length && (page.type !== 'content' || panelIndex === panels.length - 1) ? 'Finish lesson' : 'Next'} disabled={busy} onPress={next} />}
     </View>
     </ComicReveal>
   </ScrollView></View>;

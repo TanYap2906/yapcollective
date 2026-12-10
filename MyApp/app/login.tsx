@@ -15,6 +15,7 @@ import { useRouter } from 'expo-router';
 import { accountErrorMessage, signInUser } from '@/storage/database';
 import { ComicFooter } from '@/components/ComicFooter';
 import { PasswordInput } from '@/components/PasswordInput';
+import { RememberLogin, useRememberLogin } from '@/components/RememberLogin';
 
 export default function LoginScreen() {
   const router = useRouter();
@@ -22,6 +23,7 @@ export default function LoginScreen() {
   const [email, setEmail] = useState<string>('');
   const [password, setPassword] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
+  const [remember, setRemember] = useRememberLogin();
   const [upgradeRequired, setUpgradeRequired] = useState(false);
   const [newPassword, setNewPassword] = useState('');
   const [confirmNewPassword, setConfirmNewPassword] = useState('');
@@ -38,7 +40,7 @@ export default function LoginScreen() {
     setLoading(true);
 
     try {
-      await signInUser(email, password, upgradeRequired ? newPassword : undefined);
+      await signInUser(email, password, upgradeRequired ? newPassword : undefined, remember);
       router.replace('/home');
     } catch (error) {
       if ((error as { code?: string }).code === 'migration/new-password') setUpgradeRequired(true);
@@ -78,6 +80,7 @@ export default function LoginScreen() {
             <PasswordInput style={styles.input} placeholder="New password (at least 6 characters)" textContentType="newPassword" value={newPassword} onChangeText={setNewPassword} editable={!loading} />
             <PasswordInput style={styles.input} placeholder="Confirm new password" textContentType="newPassword" value={confirmNewPassword} onChangeText={setConfirmNewPassword} editable={!loading} />
           </>}
+          <RememberLogin checked={remember} onChange={setRemember} disabled={loading} />
           <TouchableOpacity
             style={[styles.loginButton, loading && { opacity: 0.7 }]}
             onPress={handleLogin}

@@ -7,6 +7,12 @@
       "environment": "production",
       "android": {
         "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://yapcollective.onrender.com",
+        "EXPO_PUBLIC_FIREBASE_API_KEY": "AIzaSyB5YxUgyt1ZzQf5_ZczNaZZYbqnGwPNedY",
+        "EXPO_PUBLIC_FIREBASE_PROJECT_ID": "yap-collective-d71c1",
+        "EXPO_PUBLIC_FIREBASE_APP_ID": "1:841564341422:web:31e84c4575a0b34b59993f"
       }
     },
     "preview": {

@@ -15,7 +15,7 @@ export async function accountRequest<T>(operation?: string, payload?: unknown, s
       method: operation ? 'POST' : 'GET',
       headers: { Authorization: `Bearer ${token}`, ...(operation ? { 'Content-Type': 'application/json' } : {}) },
       body: operation ? JSON.stringify({ operation, payload }) : undefined,
-      signal: AbortSignal.timeout(operation === 'judgeMotion' ? 180000 : 90000),
+      signal: AbortSignal.timeout(operation === 'judgeMotion' || operation === 'gradeWriting' ? 180000 : 90000),
     });
   } catch { throw new AccountError('Could not reach your account server. Check your connection and try again; the server may be waking up. Your saved data has not been deleted.', 'account/network'); }
   const result = await response.json().catch(() => null);

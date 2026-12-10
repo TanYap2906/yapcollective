@@ -3,6 +3,7 @@ import { firebaseAuth } from '@/services/firebase';
 import { unitData, type Lesson } from '@/data/units';
 import type { Answer } from '@/data/assessment';
 import { learningAccess } from '@/data/progression';
+import type { WritingAssessment } from '@/data/writingAssessment';
 
 export type LessonRecord = { completedPageIds: string[]; answers: Record<string, Answer> };
 type Records = Record<string, Record<string, LessonRecord>>;
@@ -72,4 +73,9 @@ export function completePage(userId: string, lesson: Lesson, pageId: string, ans
   });
   writes = operation;
   return operation;
+}
+export async function markWritingAnswer(userId: string, lessonId: string, pageId: string, answer: Answer) {
+  await writes.catch(() => undefined);
+  identity(userId);
+  return accountRequest<WritingAssessment>('gradeWriting', { lessonId, pageId, answer: { text: answer.text } });
 }

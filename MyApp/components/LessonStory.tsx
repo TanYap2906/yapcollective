@@ -4,7 +4,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { comic, inkShadow } from './comicTheme';
 import { ComicHeading, ComicReveal, Halftone } from './Comic';
 import { LessonReading } from './LessonReading';
-import { LessonText } from './LessonText';
 
 export function LessonStory({ panels, index, onSelect, question, example, heading }: {
   panels: string[]; index: number; onSelect: (index: number) => void; question: boolean; example: boolean; heading: string;
@@ -24,7 +23,7 @@ export function LessonStory({ panels, index, onSelect, question, example, headin
           <ComicHeading style={styles.caption}>{heading}</ComicHeading>
         </View>
         <View style={styles.reading}>
-          {question ? <LessonText selectable style={styles.openingQuestion} text={panel} /> : <LessonReading text={panel} />}
+          <LessonReading text={panel} />
         </View>
         <View style={styles.corner}><Halftone color={comic.red} opacity={0.4} style={{ width: 100, height: 90 }} /></View>
       </View>

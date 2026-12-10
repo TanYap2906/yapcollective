@@ -3,6 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { LessonText } from './LessonText';
+import { readingPoints } from '../data/readingSentences';
 
 // Only presentation changes: every block comes directly from the lesson text.
 export function readingBlocks(text: string) {
@@ -10,9 +11,8 @@ export function readingBlocks(text: string) {
 }
 
 function Emphasis({ text, light }: { text: string; light: boolean }) {
-  const prefix = text.match(/^([^\n]{1,75}?(?: - |: ))/);
   return <Text selectable style={[styles.body, light && styles.light]}>
-    {prefix ? <><Text style={styles.emphasis}>{prefix[0]}</Text><LessonText text={text.slice(prefix[0].length)} /></> : <LessonText text={text} />}
+    <LessonText text={text} />
   </Text>;
 }
 
@@ -38,21 +38,27 @@ export function LessonReading({ text, light = false }: { text?: string; light?: 
         })}
       </View>;
     }
-    const numbered = block.match(/^(\d+\.)(\s+)([\s\S]*)$/);
+    const numbered = block.match(/^(\d+[.)])(\s+)([\s\S]*)$/);
     if (numbered) return <View key={index} style={[styles.step, light && styles.stepLight]}>
       <View style={styles.number}><Text style={styles.numberText}>{numbered[1]}</Text></View>
-      <View style={styles.stepBody}><Emphasis text={numbered[3]} light={light} /></View>
+      <View style={styles.stepBody}>{readingPoints(numbered[3]).map((point, i) => <Emphasis key={i} text={point} light={light} />)}</View>
     </View>;
     const note = /^Note:/.test(block);
-    return <View key={index} style={[styles.paragraph, note && styles.note]}>
+    return <View key={index} style={[styles.pointGroup, note && styles.note]}>
       {note && <Ionicons name="bulb-outline" size={23} color={light ? '#272221' : '#272221'} />}
-      <View style={styles.stepBody}><Emphasis text={block} light={light} /></View>
+      <View style={styles.pointList}>{readingPoints(block).map((point, i) => <View key={i} style={styles.paragraph} testID="lesson-reading-point">
+        <View style={styles.bullet} />
+        <View style={styles.stepBody}><Emphasis text={point.replace(/^[\u2022*-]\s+/, '')} light={light} /></View>
+      </View>)}</View>
     </View>;
   })}</View>;
 }
 
 const styles = StyleSheet.create(comicStyles({
   blocks: { gap: 16 },
+  pointGroup: { flexDirection: 'row', gap: 10 },
+  pointList: { flex: 1, minWidth: 0, gap: 14 },
+  bullet: { width: 8, height: 8, borderRadius: 4, backgroundColor: comic.red, marginTop: 11, flexShrink: 0 },
   paragraph: { flexDirection: 'row', gap: 10 },
   body: { fontFamily: comic.body, fontSize: 21, lineHeight: 30, color: '#3a2b3e' },
   light: { color: '#f9eeee' },
@@ -60,7 +66,7 @@ const styles = StyleSheet.create(comicStyles({
   note: { borderLeftWidth: 3, borderLeftColor: '#cb8ba6', paddingLeft: 12 },
   step: { flexDirection: 'row', gap: 12, backgroundColor: '#f5dfe3', borderRadius: 16, padding: 14 },
   stepLight: { backgroundColor: '#523149' },
-  stepBody: { flex: 1, minWidth: 0 },
+  stepBody: { flex: 1, minWidth: 0, gap: 14 },
   number: { alignItems: 'center', justifyContent: 'center', width: 32, height: 32, borderRadius: 11, backgroundColor: '#64385c' },
   numberText: { color: '#f9eeee', fontFamily: 'Alata_400Regular', fontSize: 15 },
   timeline: { backgroundColor: '#3a2b3e', borderRadius: 20, padding: 12 },

@@ -15,6 +15,7 @@ import { useRouter } from 'expo-router';
 import { accountErrorMessage, registerUser } from '@/storage/database';
 import { ComicFooter } from '@/components/ComicFooter';
 import { PasswordInput } from '@/components/PasswordInput';
+import { RememberLogin, useRememberLogin } from '@/components/RememberLogin';
 
 export default function SignupScreen() {
   const router = useRouter();
@@ -24,6 +25,7 @@ export default function SignupScreen() {
   const [password, setPassword] = useState<string>('');
   const [confirmPassword, setConfirmPassword] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
+  const [remember, setRemember] = useRememberLogin();
 
   const handleSignup = async (): Promise<void> => {
     if (!name || !email || !password || !confirmPassword) {
@@ -40,7 +42,7 @@ export default function SignupScreen() {
     setLoading(true);
 
     try {
-      await registerUser(name, email, password);
+      await registerUser(name, email, password, remember);
 
       Alert.alert('Success', 'Account created. Welcome to Yap Collective.');
       router.replace('/home');
@@ -95,6 +97,7 @@ export default function SignupScreen() {
             editable={!loading}
           />
 
+          <RememberLogin checked={remember} onChange={setRemember} disabled={loading} />
           <TouchableOpacity
             style={[styles.signupButton, loading && { opacity: 0.7 }]}
             onPress={handleSignup}

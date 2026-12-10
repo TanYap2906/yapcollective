@@ -5,6 +5,20 @@ import { getAuth, initializeAuth, type Auth, type Persistence } from 'firebase/a
 import { Platform } from 'react-native';
 
 let auth: Auth | undefined;
+const LOGIN_PREFERENCE = 'keepSignedIn.v1';
+export async function readLoginPreference(): Promise<boolean> {
+  try { return (await AsyncStorage.getItem(LOGIN_PREFERENCE)) !== 'false'; }
+  catch { return true; }
+}
+export async function configureLoginPersistence(keepSignedIn: boolean): Promise<void> {
+  const instance = firebaseAuth();
+  await instance.authStateReady();
+  const native = FirebaseAuth as unknown as { getReactNativePersistence: (storage: typeof AsyncStorage) => Persistence };
+  const persistence = !keepSignedIn ? FirebaseAuth.inMemoryPersistence
+    : Platform.OS === 'web' ? FirebaseAuth.browserLocalPersistence : native.getReactNativePersistence(AsyncStorage);
+  await FirebaseAuth.setPersistence(instance, persistence);
+  await AsyncStorage.setItem(LOGIN_PREFERENCE, String(keepSignedIn)).catch(() => undefined);
+}
 export function firebaseAuth(): Auth {
   if (auth) return auth;
   const apiKey = process.env.EXPO_PUBLIC_FIREBASE_API_KEY;

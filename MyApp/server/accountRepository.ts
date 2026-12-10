@@ -1,5 +1,8 @@
-import { firebaseDatabase, readContent } from './contentRepository';
-import { assessPage, writingReady, type Answer } from '../data/assessment';
+import { firebaseDatabase, readContent, contentEtag } from './contentRepository';
+import { assessPage, type Answer } from '../data/assessment';
+import { MAX_WRITING_LENGTH, type WritingAssessment } from '../data/writingAssessment';
+import { markLessonAnswer, type LessonMarkingInput } from './lessonMarker';
+import type { Lesson, Page } from '../data/units';
 import { learningAccess } from '../data/progression';
 import type { UserProfile } from '../data/userTypes';
 import { judgeDebateArgument } from './openaiJudge';
@@ -77,6 +80,7 @@ export async function accountWrite(user: Identity, operation: string, payload: a
     await ref.update({ recentUnitId: payload.unitId }); return { saved: true };
   }
   if (operation === 'completePage') return complete(user, payload);
+  if (operation === 'gradeWriting') return gradeWriting(user, payload);
   if (operation === 'quiz') return quiz(user, payload);
   if (operation === 'judgeMotion') return judge(user, payload);
   if (operation === 'draft') {
@@ -97,7 +101,9 @@ async function complete(user: Identity, payload: any) {
   const page = lesson?.pages.find(page => page.id === payload?.pageId);
   check(unit && lesson && page, 'Lesson page not found.');
   const answer = payload.answer as Answer; check(answer && typeof answer === 'object', 'Provide an answer.');
-  if (page.type === 'writing' || page.type === 'reflection') check(writingReady(page, answer), 'Review your writing before continuing.');
+  const writing = page.type === 'writing' || page.type === 'reflection';
+  const marking = writing ? writingInput(lesson, page, answer) : undefined;
+  if (writing) check(marking, 'Write an answer before continuing.');
   else if (page.type !== 'content') check(assessPage(page, answer).correct, 'Check your answer before continuing.');
   const db = database(), ref = db.doc(`users/${user.uid}`), lessonRef = ref.collection('lessons').doc(lesson.id);
   return db.runTransaction(async tx => {
@@ -109,7 +115,15 @@ async function complete(user: Identity, payload: any) {
     const previous = records[lesson.id] ?? { completedPageIds: [], answers: {} };
     const index = lesson.pages.findIndex(item => item.id === page.id);
     check(lesson.pages.slice(0, index).every(item => previous.completedPageIds.includes(item.id)), 'Finish the earlier pages first.');
-    const record = { completedPageIds: union(previous.completedPageIds, [page.id]), answers: { ...previous.answers, [page.id]: answer } };
+    if (marking) {
+      const grade = (await tx.get(ref.collection('lessonGrades').doc(page.id))).data();
+      check(grade?.fingerprint === contentEtag(marking) && grade.assessment?.correct === true
+        && grade.assessment.criteria?.length === marking.criteria.length
+        && grade.assessment.criteria.every((item: any, i: number) => item.met === true && item.criterion === marking.criteria[i]),
+      'Your current answer must pass AI marking for every criterion before continuing.');
+    }
+    const savedAnswer = writing ? { text: marking!.answer } : answer;
+    const record = { completedPageIds: union(previous.completedPageIds, [page.id]), answers: { ...previous.answers, [page.id]: savedAnswer } };
     const requests = [{ id: `learning-v1:${page.id}`, amount: page.xp }];
     if (lesson.pages.every(item => record.completedPageIds.includes(item.id))) requests.push({ id: `lesson-v1:${lesson.id}`, amount: 25 });
     const rewardRefs = requests.map(item => ref.collection('rewards').doc(item.id));
@@ -124,6 +138,50 @@ async function complete(user: Identity, payload: any) {
     tx.set(lessonRef, record); tx.set(ref, updated); tx.set(db.doc(`leaderboard/${user.uid}`), board(updated));
     return { record, xp };
   });
+}
+function writingInput(lesson: Lesson, page: Page, answer: Answer): LessonMarkingInput {
+  check(typeof answer?.text === 'string' && answer.text.trim().length > 0 && answer.text.length <= MAX_WRITING_LENGTH, 'Write an answer of up to 12,000 characters.');
+  check(page.question && page.rubric?.length, 'This question is missing its marking criteria.');
+  const index = lesson.pages.findIndex(item => item.id === page.id);
+  const context = lesson.pages.slice(0, index).filter(item => item.type === 'content').map(item => [item.header1, item.content1, item.example1].filter(Boolean).join('\n')).join('\n\n');
+  return { question: page.question, criteria: page.rubric, answer: answer.text.trim(),
+    lessonContext: `${lesson['lesson name']}\n${context}`.slice(0, 18000), referenceAnswer: page['model answer'] ?? '' };
+}
+const markingRequests = new Map<string, Promise<WritingAssessment>>();
+const markingUsers = new Set<string>();
+async function gradeWriting(user: Identity, payload: any): Promise<WritingAssessment> {
+  const units = await readContent('lessons');
+  const lesson = Object.values(units).flatMap(unit => unit.lessons).find(item => item.id === payload?.lessonId);
+  const page = lesson?.pages.find(item => item.id === payload?.pageId);
+  check(lesson && page && ['writing', 'reflection'].includes(page.type), 'Written question not found.');
+  const input = writingInput(lesson, page, payload.answer);
+  const db = database(), ref = db.doc(`users/${user.uid}`), lessonRef = ref.collection('lessons').doc(lesson.id);
+  const gradeRef = ref.collection('lessonGrades').doc(page.id);
+  const [profile, lessons, previousGrade] = await Promise.all([ref.get(), ref.collection('lessons').get(), gradeRef.get()]);
+  check(profile.exists, 'Profile not found.');
+  const records = Object.fromEntries(lessons.docs.map(doc => [doc.id, doc.data() as RecordData]));
+  const access = learningAccess(units, records).lessons[lesson.id]; check(access?.unlocked, access?.reason ?? 'Lesson locked.');
+  const previous = records[lesson.id] ?? { completedPageIds: [], answers: {} };
+  check(lesson.pages.slice(0, lesson.pages.indexOf(page)).every(item => previous.completedPageIds.includes(item.id)), 'Finish the earlier pages first.');
+  const fingerprint = contentEtag(input);
+  if (previousGrade.data()?.fingerprint === fingerprint) return previousGrade.data()!.assessment as WritingAssessment;
+  const requestKey = `${user.uid}:${page.id}:${fingerprint}`;
+  const pending = markingRequests.get(requestKey); if (pending) return pending;
+  if (markingUsers.has(user.uid)) throw new UserDataError('Your previous answer is still being marked. Please wait and try again.', 429, 'lesson/marking-busy');
+  markingUsers.add(user.uid);
+  const operation = (async () => {
+    let assessment: WritingAssessment;
+    try { assessment = await markLessonAnswer(input); }
+    catch { throw new UserDataError('AI marking is temporarily unavailable. Your answer has not passed yet. Please try marking it again.', 503, 'lesson/marking-unavailable'); }
+    await db.runTransaction(async tx => {
+      const saved = (await tx.get(lessonRef)).data() as RecordData | undefined;
+      if (!saved?.completedPageIds.includes(page.id)) tx.set(lessonRef, { completedPageIds: saved?.completedPageIds ?? [], answers: { ...saved?.answers, [page.id]: { text: input.answer } } });
+      tx.set(gradeRef, { fingerprint, assessment, markedAt: new Date().toISOString() });
+    });
+    return assessment;
+  })().finally(() => { markingRequests.delete(requestKey); markingUsers.delete(user.uid); });
+  markingRequests.set(requestKey, operation);
+  return operation;
 }
 async function quiz(user: Identity, payload: any) {
   const topics = await readContent('gk'), topic = topics[payload?.topicId]; check(topic, 'Quiz not found.');

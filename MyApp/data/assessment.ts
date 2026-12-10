@@ -28,6 +28,3 @@ export function assessPage(page: Page, answer: Answer): { correct: boolean; feed
   return { correct, feedback: [page.explanation, !correct && solution ? `Answer guidance:\n${solution}` : ''].filter(Boolean).join('\n\n') };
 }
 
-export function writingReady(page: Page, answer: Answer) {
-  return Boolean(answer.text?.trim()) && (page.rubric ?? []).every((_, i) => answer.checks?.includes(i));
-}

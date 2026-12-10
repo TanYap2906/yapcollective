@@ -1,4 +1,6 @@
-// Debate concepts, rather than generic words such as "good" or "important".
+import { readingSentences } from './readingSentences';
+
+// Debate concepts and learning actions, rather than generic linking words.
 // Longest phrases match first so "reply speech" stays one readable unit.
 const groups = [
   ['motion', 'motions', 'motion type', 'motion types'],
@@ -33,6 +35,41 @@ const groups = [
   ['Not true'], ['Even if'], ['So what'], ['Furthermore'],
   ['clash', 'clashes'], ['new material'], ['claim', 'claims'],
   ['evidence'], ['reasoning'], ['comparison', 'comparative', 'weighing'],
+  ['support', 'supports', 'supporting'], ['oppose', 'opposes', 'opposing'],
+  ['define', 'defines', 'defining'], ['explain', 'explains', 'explaining'],
+  ['identify', 'identifies', 'identifying'], ['compare', 'compares', 'comparing'],
+  ['evaluate', 'evaluates', 'evaluating'], ['justify', 'justifies', 'justifying'],
+  ['prove', 'proves', 'proving'], ['challenge', 'challenges', 'challenging'],
+  ['argue', 'argues', 'arguing'], ['analyse', 'analyze', 'analysing', 'analyzing'],
+  ['persuade', 'persuades', 'persuading'], ['respond', 'responds', 'responding'],
+  ['develop', 'develops', 'developing'], ['present', 'presents', 'presented', 'presenting'],
+  ['cause', 'causes', 'causing'], ['affect', 'affects', 'affecting'],
+  ['increase', 'increases', 'increasing'], ['reduce', 'reduces', 'reducing'],
+  ['prevent', 'prevents', 'preventing'], ['protect', 'protects', 'protecting'],
+  ['ban', 'bans', 'banned', 'banning'], ['weigh', 'weighs'],
+  ['accept', 'accepts', 'accepting'], ['reject', 'rejects', 'rejecting'],
+  ['listen', 'listens', 'listening'], ['choose', 'chooses', 'choosing'],
+  ['practise', 'practice', 'practising', 'practicing'], ['learn', 'learns', 'learnt', 'learning'],
+  ['benefit', 'benefits'], ['harm', 'harms'], ['reason', 'reasons'],
+  ['problem', 'problems'], ['solution', 'solutions'],
+  ['debate', 'debates', 'debating'], ['argument', 'arguments'],
+  ['speaker', 'speakers', 'speaker roles'], ['speech', 'speeches', 'speech timings'],
+  ['topic', 'topics'], ['rules'], ['conclusion'], ['decision', 'decisions'],
+  ['framework'], ['primary education'], ['extra hour'], ['interested in'],
+  ['feedback'], ['improvement', 'improve', 'improves', 'improving'],
+  ['steps', 'step'], ['structure', 'structured'], ['skills'],
+  ['brainstorm', 'brainstorming'], ['think', 'thinking'],
+  ['check', 'checks', 'checking'], ['remember'], ['notice'],
+  ['imagine', 'imagining'], ['act', 'acts', 'acting'],
+  ['create', 'creates', 'creating'], ['show', 'shows', 'showing'],
+  ['use', 'uses', 'using'], ['cover', 'covers', 'covered'],
+  ['guide', 'guides', 'guiding'], ['supervise', 'supervising'],
+  ['control', 'controlling'], ['differ', 'differs'], ['look like'],
+  ['change', 'changes', 'changing'], ['join', 'joining'],
+  ['illustrate', 'illustrates', 'illustrating'], ['link', 'links', 'linking'],
+  ['assumes', 'assume'], ['care'], ['look'], ['disprove', 'disproves'],
+  ['discussion'], ['theory'], ['individual preferences'], ['consider', 'considering'],
+  ['features', 'habits', 'personality'],
 ];
 const concepts = new Map(groups.flatMap((terms, group) => terms.map(term => [term.toLowerCase(), group] as const)));
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -40,13 +77,17 @@ const pattern = groups.flat().sort((a, b) => b.length - a.length).map(escape).jo
 export type KeywordSegment = { text: string; emphasized: boolean };
 
 export function lessonKeywordSegments(text: string): KeywordSegment[] {
+  return readingSentences(text).flatMap(sentence => sentenceKeywordSegments(sentence));
+}
+
+function sentenceKeywordSegments(text: string): KeywordSegment[] {
   const matches = new RegExp(`(^|[^A-Za-z0-9_])(${pattern})(?=$|[^A-Za-z0-9_])`, 'gi');
   const segments: KeywordSegment[] = [];
   const seen = new Set<number>();
   let cursor = 0;
   for (const match of text.matchAll(matches)) {
     const concept = concepts.get(match[2].toLowerCase())!;
-    // Emphasize each concept once per text block and keep long paragraphs calm.
+    // Repeat important terms in new sentences, without underlining every occurrence.
     if (seen.has(concept) || seen.size >= 5) continue;
     seen.add(concept);
     const start = match.index! + match[1].length;

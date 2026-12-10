@@ -135,11 +135,65 @@ for (const type of ['mcq','multi-select','ordering','matching']) {
 }
 console.log('Rendered ' + rendered + ' real lesson screens covering correct and incorrect states for every quiz type.');
 
+let markedWritingScreens = 0;
+for (const unit of Object.values(unitData)) for (const lesson of unit.lessons) for (let index = 0; index < lesson.pages.length; index++) {
+  const page = lesson.pages[index];
+  if (!['writing', 'reflection'].includes(page.type)) continue;
+  for (const outcome of ['unmarked', 'failed', 'passed']) {
+    const checked = outcome === 'unmarked' ? null : { correct: outcome === 'passed', feedback: 'Explain the link more clearly.',
+      criteria: page.rubric.map((criterion, i) => ({ criterion, met: outcome === 'passed' || i > 0, feedback: 'Explain your reasoning.' })) };
+    lessonFixture = { params: { unitId: unit.id, lessonId: lesson.id }, states: [fixture.user,
+      { completedPageIds: [], answers: {} }, index, { text: 'A draft answer.' }, checked, outcome === 'failed', false, false, { pageId: page.id, index: 0 }, lesson.id] };
+    lessonStateIndex = 0;
+    const markup = ReactDOMServer.renderToStaticMarkup(React.createElement(LessonScreen));
+    assert.ok(markup.includes('AI-marked practice'));
+    assert.ok(!markup.includes('self-assessment task'));
+    assert.ok(!markup.includes('role="checkbox"'), 'Students cannot self-certify criteria');
+    assert.equal(/>Next<|>Finish lesson</.test(markup), outcome === 'passed', 'Only a passing assessment may expose Next');
+    if (outcome === 'failed') assert.ok(markup.includes('Needs work:'));
+    if (outcome === 'passed') assert.ok(markup.includes('Passed'));
+    markedWritingScreens++;
+  }
+}
+console.log(`Verified ${markedWritingScreens} unmarked, failed and passed screens across all 32 AI-marked tasks; Next stays locked until passing.`);
+
 lessonFixture = { params: {unitId:feature.id} };
 const UnitScreen = load('app/unit.tsx').default;
 const unitMarkup = ReactDOMServer.renderToStaticMarkup(React.createElement(UnitScreen));
 fs.writeFileSync(path.join(root,'.expo',`comic-unit-fixture-${fixtureWidth}.html`), `<!doctype html><html><head><meta charset="utf-8">${ReactDOMServer.renderToStaticMarkup(getStyleElement())}<style>${custom}html,body,#root{height:100%;}body{margin:0;width:${fixtureWidth}px;}#root{display:flex;width:${fixtureWidth}px;}</style></head><body><div id="root">${unitMarkup}</div></body></html>`);
 console.log('Rendered unit lesson list for visual checking.');
+
+const { LessonReading } = load('components/LessonReading.tsx');
+const { readingPoints } = load('data/readingSentences.ts');
+const readingSample = Object.values(unitData)[0].lessons[0].pages.find(page => page.header1 === 'Explanation').content1;
+const readingMarkup = ReactDOMServer.renderToStaticMarkup(React.createElement(LessonReading, { text: readingSample }));
+assert.equal((readingMarkup.match(/data-testid="lesson-reading-point"/g) ?? []).length, readingPoints(readingSample).length);
+assert.ok(readingMarkup.includes('data-testid="lesson-keyword"'));
+assert.ok(readingPoints(readingSample).length > 5, 'Long explanation should be broken into short points');
+fs.writeFileSync(path.join(root, '.expo', `comic-reading-fixture-${fixtureWidth}.html`), `<!doctype html><html><head><meta charset="utf-8">${ReactDOMServer.renderToStaticMarkup(getStyleElement())}<style>${custom}body{margin:0;padding:24px;box-sizing:border-box;width:${fixtureWidth}px;background:#f2f0da;}</style></head><body>${readingMarkup}</body></html>`);
+console.log('Rendered a full lesson explanation as individually spaced, underlined reading points.');
+
+const { RememberLogin } = load('components/RememberLogin.tsx');
+let rememberedChoice;
+const rememberControl = RememberLogin({ checked: true, onChange: value => { rememberedChoice = value; } });
+assert.equal(rememberControl.props.accessibilityRole, 'checkbox');
+assert.equal(rememberControl.props.accessibilityState.checked, true);
+rememberControl.props.onPress();
+assert.equal(rememberedChoice, false);
+assert.equal(RememberLogin({ checked: false, onChange() {}, disabled: true }).props.disabled, true);
+for (const screen of ['login', 'signup']) {
+  const AuthScreen = load(`app/${screen}.tsx`).default;
+  const authMarkup = ReactDOMServer.renderToStaticMarkup(React.createElement(AuthScreen));
+  assert.ok(authMarkup.includes('Keep me signed in'));
+  assert.ok(authMarkup.includes('aria-checked="true"'));
+}
+const ParentsScreen = load('app/parents.tsx').default;
+const parentMarkup = ReactDOMServer.renderToStaticMarkup(React.createElement(ParentsScreen));
+assert.ok(parentMarkup.includes('A note to parents'));
+assert.ok(parentMarkup.includes('Lorem ipsum dolor sit amet'));
+assert.ok(parentMarkup.includes('Go back'));
+fs.writeFileSync(path.join(root, '.expo', `comic-parents-fixture-${fixtureWidth}.html`), `<!doctype html><html><head><meta charset="utf-8">${ReactDOMServer.renderToStaticMarkup(getStyleElement())}<style>${custom}html,body,#root{height:100%;}body{margin:0;width:${fixtureWidth}px;}#root{display:flex;width:${fixtureWidth}px;}</style></head><body><div id="root">${parentMarkup}</div></body></html>`);
+console.log('Verified remember-login control on both auth screens and rendered the parent note without sign-in.');
 
 const contentModule = load('services/content.ts');
 const originalCatalog = load('data/bundledContent.ts').bundledContent;
